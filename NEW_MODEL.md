@@ -609,6 +609,45 @@ Production follows the blood flow, not ICP. It rises in hypercapnia and falls in
 **Fig. 8.** Three 3-min inhalations of 5 % CO2 (end-tidal-shaped placeholder input), constant production (solid) vs Ursino's law
 (dashed). Bottom panel: volume changes of both runs.
 
+### 4.11 Limits of validity (`python run.py new --limits`)
+
+To find where the model stops working, one input at a time is moved from rest (10-s ramp) and held for 30 min: mean arterial
+pressure 20–300 mmHg, $P_{aCO_2}$ 15–100 mmHg, lumbar infusion 0–20 mL/min and sinus pressure 0–40 mmHg; arterial pressure and
+infusion also with Ursino's production law. The range is deliberately wider than physiology. The model is not changed; every run is
+checked on its 1-s output grid for three classes of events:
+1. **the model breaks:** the solver fails or stalls (more than 150 000 right-hand-side evaluations; normal runs need 5 000–55 000),
+   NaN, a conservation check fails (rigid skull, algebraic residual, CSF bookkeeping), a symmetric input gives an asymmetric solution,
+   or a switch of the algebraic solve contradicts its own solution;
+2. **an assumption is violated:** a compliance at its lower bound, a volume at its floor, a flow against its assumed direction
+   (e.g. blood flowing back out of the arterial inlet), a switch flipping more than 4 times;
+3. **outside physiology** (information only): CBF more than ±10 % from rest, ICP above 40 mmHg, perfusion pressure below 50 mmHg.
+
+The boundaries between valid and failing grid values are located by bisection.
+
+![limits](outputs/new/new_model_limits.png)
+
+**Fig. 9.** Steady output at the end of the hold against the input. Shaded: not valid; x: the model breaks; circles: not settled
+after 30 min; dotted: the analytic steady ICP.
+
+| Input (range tested) | Valid range | What fails first | The model still runs up to |
+| ------ | ------ | ------ | ------ |
+| arterial pressure 20–300 mmHg | whole range | nothing (CBF −99 % at 20, +4.8 % at 300 mmHg) | whole range |
+| $P_{aCO_2}$ 15–100 mmHg | ≥ 19.4 ± 0.6 mmHg | the venous-outlet and resorption switches chatter | 18.1 ± 0.6 mmHg (below: left–right symmetry breaks, then the solver stalls) |
+| infusion 0–20 mL/min | ≤ 9.7 ± 0.3 mL/min (10.3 with Ursino's law) | arterial inflow reverses: ICP has reached the arterial node pressure (≈ 96 mmHg) | 12.8 ± 0.3 mL/min (13.4) |
+| sinus pressure 0–40 mmHg | whole range | nothing (at ≥ 30 mmHg ICP is not settled after 30 min) | whole range |
+
+What this shows:
+1. **No upper limit of autoregulation within 300 mmHg.** CBF rises by only 4.8 % at 300 mmHg while the arteriolar compliance falls
+   to 0.16 of its resting value. With Ursino's $\text{sat}_1$ = 7 the constriction never saturates; only the numerical lower bound
+   $C_{min}$ = 0.05 $C_n$ would end it (estimated near 580 mmHg). Below about 80 mmHg the dilation is saturated and CBF falls steeply.
+2. **The hypocapnia limit comes from the veins.** Constriction removes 6–7 mL of blood; CSF from the spinal canal takes its place and
+   ICP falls to the sinus pressure. There the collapsible venous outlet and the resorption threshold, both at the sinus pressure,
+   switch every second, and CBF oscillates by about ±4 %. A smooth version of these two switches would probably remove it.
+3. **The infusion limit is ICP reaching the arterial pressure at the circle of Willis**: then the arteries can no longer be filled,
+   CBF is zero and blood is pushed back out through the inlets. Up to that point the ICP plateau follows $P_{vs} + (S_1 + I)/\alpha$
+   within 0.005 mmHg. Further up the collapsing arteries make the equations so stiff that the solver stalls.
+4. **The compliance lower bound was never reached** in any run (smallest $C/C_n$ = 0.16), and the conservation checks never failed.
+
 ## 5. Limitations and open questions
 
 1. **No patient data.** All parameters are from Ursino, Vaněk and Štěpáník. The results show direction and size, not
@@ -650,6 +689,7 @@ from `mat_models/` takes the same flags).
 | `python run.py new --all` | default + calibrate + sensitivity + options + fit + params | 20 min |
 | `python run.py new --etco2` | only (not in `--all`): repeated 5 % CO2 with the end-tidal-shaped input (placeholder shape), the 10 s ramps for comparison, sweeps of $\tau$ and of the air interval; 51 checks; volume balance table; figures (with a volume panel) `new_model_etco2.png` and `new_model_etco2_cycle1.png` (Section 4.2.1) | 30 s |
 | `python run.py new --csf-production` | only (not in `--all`): constant CSF production vs Ursino's law in sustained 5 % CO2, the LIT, 3 × 5 % CO2 and an MCA occlusion; 63 checks (Q0–Q8); figures `new_model_csf_production.png` and `new_model_csf_production_scenarios.png` (Section 4.10) | 80 s |
+| `python run.py new --limits` | only (not in `--all`): limits of validity, one input swept at a time, every run classified, thresholds by bisection; 9 checks; figure `new_model_limits.png` (Section 4.11); 8 processes | 5 min |
 | `python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180` | only: the model driven by a measured end-tidal curve (CSV with the header `time_s, etco2`; unit `mmHg`, `kPa` or `percent`, never guessed; onsets in the file's own time); figure `new_model_etco2_csv.png` | |
 | `python tests/test_regression.py` | re-runs every command and compares with the golden outputs exactly | 25–40 min |
 
@@ -698,4 +738,5 @@ runs, as regression bounds). Further stages add their own checks: calibration (K
 (S0–S2) and fit (F1–F4). The opt-in end-tidal run has E0–E6 (input function, CSV reader, conservation
 in every run, graded and repeatable response, recovery) and E7–E8 (informational: response times). The opt-in production
 comparison has Q0–Q8 (resting state, sustained CO2, LIT plateau and 3 cycles against formulas and predictions, conservation in every
-run, the default path unchanged).
+run, the default path unchanged). The limits study (`--limits`) has L0–L5 (every run classified, the resting points clean, the
+autoregulation point at 80 mmHg, the infusion plateaus against their formula).

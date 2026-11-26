@@ -274,3 +274,42 @@ def plot_csf_production(cols, path, title):
     ax[0, 0].legend(fontsize=8)
     fig.suptitle(title, fontsize=10)
     fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
+
+
+def plot_limits(panels, path, title):
+    """Spec 7.23: steady output against the swept input, one panel per sweep.
+    panels: list of (panel title, x label, y label, series, reference), series = list of (label, x, y, status, settled,
+    style) with status per point: 0 valid, 2 an assumption violated, 1 or -1 the model breaks; reference = None or
+    (x, y, label) of an analytic steady line. Points that are not valid are shaded (in the colour of their series, halfway
+    to the neighbouring evaluated points); class 1 is marked x (at the value where the run stopped); open circles: not
+    settled at the end of the hold."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9))
+    for a, (name, xlabel, ylabel, series, ref) in zip(axes.ravel(), panels):
+        if ref is not None:
+            a.plot(ref[0], ref[1], color="0.4", ls=":", lw=1.2, label=ref[2])
+        marked = set()
+        for label, x, y, st, settled, style in series:
+            x, y, st, settled = np.asarray(x, float), np.asarray(y, float), np.asarray(st), np.asarray(settled, bool)
+            a.plot(x, y, label=label, **style)
+            edges = np.concatenate([[x[0]], 0.5 * (x[1:] + x[:-1]), [x[-1]]])
+            bad = np.flatnonzero(st != 0)
+            for n, i in enumerate(bad):
+                a.axvspan(edges[i], edges[i + 1], color=style.get("color", "0.5"), alpha=0.13, lw=0,
+                          label=f"not valid ({label})" if n == 0 else None)
+            br = np.flatnonzero((st == 1) | (st == -1))
+            if len(br):
+                yb = np.where(np.isfinite(y[br]), y[br], np.nanmin(y) if np.any(np.isfinite(y)) else 0.0)
+                a.plot(x[br], yb, "x", color="tab:red", ms=9, mew=2, label=None if "x" in marked else "model breaks (class 1)")
+                marked.add("x")
+            ns = np.flatnonzero(~settled & (st == 0))
+            if len(ns):
+                a.plot(x[ns], y[ns], "o", mfc="none", mec="k", ms=8, label=None if "o" in marked else "not settled at the end")
+                marked.add("o")
+        a.set_title(name, fontsize=10)
+        a.set_xlabel(xlabel); a.set_ylabel(ylabel); a.grid(alpha=0.3); a.legend(fontsize=7)
+    fig.suptitle(title, fontsize=10)
+    fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)

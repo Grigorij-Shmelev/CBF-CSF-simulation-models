@@ -15,6 +15,7 @@ Usage (from the repository root; the old form `python new_model.py [flags]` from
     python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180
                                         # only: a measured end-tidal curve (CSV header, columns: time_s, etco2)
     python run.py new --csf-production  # only: constant CSF production vs Ursino's law, spec 7.19 (not in --all)
+    python run.py new --limits          # only: limits of validity, one input swept at a time, spec 7.23 (not in --all)
 """
 import os
 from dataclasses import replace
@@ -345,6 +346,9 @@ PARTS = ("rest", "co2", "co2_5pct", "lit", "stroke", "pulsatile", "ica", "cross"
 def main(argv=(), parts=None):
     """argv: the old flags (--calibrate, --fit, ...). parts: subset of PARTS to run of the default run (run.py new
     --rest --lit ...); None = all of it. Stages need the whole default run, so they ignore parts."""
+    if "--limits" in argv:                    # opt-in study of spec 7.23: runs on its own, not with other flags
+        from cbfcsf.checks.limits import main_limits
+        return main_limits(argv, parts)
     if CSF_FLAG in argv:                      # opt-in comparison of spec 7.19: runs on its own, not with other flags
         return main_csf_production(argv, parts)
     if any(a in ETCO2_FLAGS for a in argv):   # opt-in scenario of spec 7.17: runs on its own, not with other flags
