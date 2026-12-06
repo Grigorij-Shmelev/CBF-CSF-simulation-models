@@ -20,8 +20,8 @@ import time
 
 import numpy as np
 from scipy.integrate import Radau
-from scipy.special import gamma, gammainc
 
+from cbfcsf.common.physics import wall_volume
 from cbfcsf.common.report import Report
 from cbfcsf.common.signals import ramp
 from cbfcsf.fit_lit import _one_thread_per_worker
@@ -63,7 +63,9 @@ EXTRA = {    # key: (unused, label, unit, anchor value of the bisection, grid, l
 }
 G_MAP, G_CO2 = np.arange(40.0, 201.0, 20.0), np.arange(20.0, 81.0, 10.0)    # MAP x PaCO2 grid (no bisection)
 ALL = {**SWEEPS, **EXTRA}
-PROTOCOL = {"R": (T_END_R, 0.2, 0.1)}       # kind: (end of the run [s], max_step [s], output spacing [s]); default below
+HOLD_E = 21_600.0                            # hold of the epidural runs [s] (spec 7.27: the spinal relaxation needs hours)
+PROTOCOL = {"R": (T_END_R, 0.2, 0.1),        # kind: (end of the run [s], max_step [s], output spacing [s]); default below
+            "E": (T_ON + RISE + HOLD_E, 5.0, 1.0)}
 OPTIONS = {"R": dict(period=1.0 / F_RESP), "O1": dict(symmetric=False, occluded=0),
            "O2": dict(symmetric=False, occluded=0)}
 
@@ -107,7 +109,7 @@ def make_inputs(kind, value):
     return Inputs(**{SWEEPS[kind][0]: prof})
 
 
-def integrate(m, inp, t_eval, max_step=5.0):
+def integrate(m, inp, t_eval, max_step=5.0, nfev_max=NFEV_MAX, wall=WALL):
     """Radau with the settings of NewModel.simulate() in the scenarios (max_step 5 s, rtol 1e-7, atol 1e-9), stepped by
     hand as solve_ivp() does, so that the output up to the last accepted step survives a failure or a stall.
     Returns (t, Y, message or None, time reached, number of right-hand-side evaluations)."""
@@ -129,11 +131,11 @@ def integrate(m, inp, t_eval, max_step=5.0):
             ys.append(s.dense_output()(t_eval[k:j]))
             ts.append(t_eval[k:j])
             k = j
-        if s.nfev > NFEV_MAX:
-            msg = f"stalled: more than {NFEV_MAX} right-hand-side evaluations"
+        if s.nfev > nfev_max:
+            msg = f"stalled: more than {nfev_max} right-hand-side evaluations"
             break
-        if time.time() - t0 > WALL:
-            msg = f"stalled: wall-clock limit of {WALL:g} s"
+        if time.time() - t0 > wall:
+            msg = f"stalled: wall-clock limit of {wall:g} s"
             break
     if not ts:
         return np.empty(0), np.empty((len(s.y), 0)), msg or "no output", s.t, s.nfev
@@ -149,7 +151,8 @@ def run_point(kind, value, law):
     m = NewModel(csf_production=law)
     inp = make_inputs(kind, value) if kind in SWEEPS else make_inputs_extra(kind, value)
     t_end, max_step, dt = PROTOCOL.get(kind, (T_END, 5.0, 1.0))
-    out = integrate(m, inp, np.arange(0.0, t_end + 0.5 * dt, dt), max_step)
+    scale = max(1.0, t_end / T_END)          # runs longer than the standard one get a proportional budget (spec 7.28)
+    out = integrate(m, inp, np.arange(0.0, t_end + 0.5 * dt, dt), max_step, int(round(NFEV_MAX * scale)), WALL * scale)
     t, Y, msg, res["t_reached"], res["nfev"] = out
     if msg is not None:
         res["events"].append((1, msg, res["t_reached"] - T_ON))
@@ -177,11 +180,8 @@ def run_point(kind, value, law):
 
 
 def spinal_volume(m, u, C0):
-    """Volume of a spinal compartment relative to u = 0 for the wall law C = C0 exp(-r |u|^a), u = P - P_epidural, in
-    closed form (incomplete gamma function). observe() integrates the law numerically, which loses accuracy when u
-    crosses 0 (cusp of |u|^a); used here for T7 and the spinal volume change (spec 7.26)."""
-    a, r = m.a_sp, m.r_sp
-    return np.sign(u) * C0 / a * r ** (-1.0 / a) * gamma(1.0 / a) * gammainc(1.0 / a, r * np.abs(u) ** a)
+    """Volume of a spinal compartment relative to u = 0 (u = P - P_epidural), closed form (spec 7.26, 7.27)."""
+    return wall_volume(C0, m.r_sp, m.a_sp, u)
 
 
 def _first(t, mask):
@@ -641,7 +641,8 @@ def figure_extra(results, path):
     cbf = np.array([[100 * results[("G", (float(a), float(c)), "constant")].get("CBF_end", np.nan) for a in G_MAP]
                     for c in G_CO2])
     plot_limits_extra(panels, (G_MAP, G_CO2, st, cbf), path,
-                      "New model, limits of validity, second part (120 s rest, 10-s ramp, hold 1800 s; respiration 300 s). "
+                      "New model, limits of validity, second part (120 s rest, 10-s ramp, hold 1800 s; epidural 6 h; "
+                      "respiration 300 s). "
                       "Shaded: not valid; x: the model breaks")
 
 
@@ -649,7 +650,8 @@ def step_limits_extra():
     """python run.py new --limits-extra (spec 7.25)."""
     t0 = time.time()
     print("=== Limits of validity, second part (spec 7.25). Opt-in: not part of the default run, not part of --all ===")
-    print(f"Protocol as --limits (spec 7.23): {T_ON:g} s rest, {RISE:g}-s ramp, hold {HOLD:g} s; respiration: oscillation of "
+    print(f"Protocol as --limits (spec 7.23): {T_ON:g} s rest, {RISE:g}-s ramp, hold {HOLD:g} s (epidural pressure: "
+          f"{HOLD_E:g} s, spec 7.27); respiration: oscillation of "
           f"P_vs and the epidural pressures,\n{F_RESP:g} Hz, hold {HOLD_R:g} s, output every 0.1 s, max_step 0.2 s. The left "
           f"MCA is occluded by R_MCA,L x 1000. Same classes and criteria;\nadded: spinal transmural pressure < 0 (class 2).")
     results, thresholds = run_all(EXTRA, extra_keys=extra_keys())

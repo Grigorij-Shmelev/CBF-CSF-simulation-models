@@ -32,7 +32,7 @@ import numpy as np
 from scipy.integrate import solve_ivp, cumulative_trapezoid
 from scipy.special import expit
 
-from cbfcsf.common.physics import hagen_poiseuille, wall_compliance
+from cbfcsf.common.physics import hagen_poiseuille, wall_compliance, wall_volume
 
 
 NAMES = ("mL", "rL", "mR", "rR")
@@ -331,15 +331,21 @@ class NewModel:
         r["r_MCA"] = self.r_MCA_n * (np.log(x_p) / self.k_MCA + 1.0)
         r["v_MCA"] = r["q_in"][:, [0, 2]] / (np.pi * r["r_MCA"] ** 2)      # [cm/s], columns: left, right
         # Spinal CSF volume: dV = C(u) du with u = P_i - P_epidural, so the volume is a function of u alone.
-        # Integrate the wall law exactly (Gauss-Legendre) instead of integrating flows on the output grid,
-        # which loses volume at abrupt events.
+        # Integrate the wall law (Gauss-Legendre) instead of integrating flows on the output grid, which loses volume at
+        # abrupt events. The rule is exact to round-off away from u = 0, but |u|^a has a cusp at 0: where the interval
+        # [u_0, u] reaches within 0.5 mmHg of 0 (or crosses it) the closed-form volume is used instead (spec 7.27).
         xi, wi = np.polynomial.legendre.leggauss(32)
         r["dVspinal"] = np.zeros(len(t))
         for P, C0, f in ((r["P3"], self.C3C0, inp.PC), (r["P4"], self.C4T0, inp.PT), (r["P5"], self.C5L0, inp.PL)):
             u = P - np.array([f(ti) for ti in t])
             half = (u - u[0]) / 2.0
             nodes = u[0] + half[:, None] * (xi[None, :] + 1.0)
-            r["dVspinal"] += half * (wall_compliance(C0, self.r_sp, self.a_sp, nodes) @ wi)
+            dv = half * (wall_compliance(C0, self.r_sp, self.a_sp, nodes) @ wi)
+            near = (u * u[0] <= 0.0) | (np.minimum(np.abs(u), abs(u[0])) < 0.5)
+            if np.any(near):
+                dv[near] = (wall_volume(C0, self.r_sp, self.a_sp, u[near])
+                            - wall_volume(C0, self.r_sp, self.a_sp, u[0]))
+            r["dVspinal"] += dv
         I = np.array([np.asarray(inp.infusion(ti), float) for ti in t])
         r["I_total"] = I.sum(axis=1)
         r["dVcsf"] = (r["V1"] + r["V2"]) - (r["V1"][0] + r["V2"][0]) + r["dVspinal"]

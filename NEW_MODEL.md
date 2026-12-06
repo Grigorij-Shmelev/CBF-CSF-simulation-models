@@ -661,7 +661,7 @@ $P_{aCO_2}$ grid with its CBF change.
 
 | Input (range tested) | Valid range (30-min exposure) | What fails first |
 | ------ | ------ | ------ |
-| mean epidural pressure 0–40 mmHg | ≤ 14.4 ± 0.6 mmHg (steady state: below the resting ICP, 9.47 mmHg) | the spinal sac is squeezed (transmural pressure < 0) |
+| mean epidural pressure 0–40 mmHg | ≤ 9.4 ± 0.6 mmHg in steady state (6-h runs), i.e. below the resting ICP 9.47 mmHg; within 30 min up to 14.4 | the spinal sac is squeezed (transmural pressure < 0) |
 | respiration amplitude 0–20 mmHg | whole range | nothing (ICP oscillates by 1.77 × the amplitude) |
 | arterial pressure 40–200 mmHg, MCA occluded | whole range | nothing (collateral flow 2 % at 40, 29 % at 200 mmHg) |
 | $P_{aCO_2}$ 20–80 mmHg, MCA occluded | ≥ 23.1 ± 0.6 mmHg | the venous switches chatter, then the solver stalls |
@@ -669,10 +669,12 @@ $P_{aCO_2}$ grid with its CBF change.
 
 The occlusion shows a weak steal (collateral flow 12.1 % at 40 mmHg CO2, 11.4 % at ≥ 60 mmHg) and no inverse steal. CO2 has no effect
 on CBF when arterial pressure is ≤ 60 mmHg (flow below half, the CO2 effect is switched off) and no hypercapnic effect at 80 mmHg
-(dilation already used by autoregulation). One check failed: after 30 min at an epidural pressure of 5 mmHg ICP was still 0.47 mmHg
-above its steady value, because the spinal wall is most compliant near zero transmural pressure and the CSF relaxes slowly there.
-Also found: `observe()` integrates the spinal wall law numerically, which is inaccurate when a spinal transmural pressure crosses zero
-(its `dVspinal` output); the checks use the closed-form volume. It does not occur in the other scenarios.
+(dilation already used by autoregulation). The epidural runs are held for 6 h: near zero transmural pressure the spinal wall is at
+its most compliant and the CSF relaxes over hours (after 30 min at 5 mmHg ICP was still 0.47 mmHg above its steady value).
+The spinal volume output of `observe()` uses the closed-form volume of the wall law,
+$V(u) = \text{sign}(u)\,\frac{C_0}{a}\,r^{-1/a}\,\Gamma(1/a)\,P(1/a,\ r|u|^a)$ ($P$: regularized incomplete gamma function),
+wherever the transmural pressure comes within 0.5 mmHg of zero; the quadrature used elsewhere loses accuracy at the cusp of $|u|^a$
+there (up to 0.36 mL over a run). No other scenario comes that close.
 
 ## 5. Limitations and open questions
 
@@ -716,7 +718,7 @@ from `mat_models/` takes the same flags).
 | `python run.py new --etco2` | only (not in `--all`): repeated 5 % CO2 with the end-tidal-shaped input (placeholder shape), the 10 s ramps for comparison, sweeps of $\tau$ and of the air interval; 51 checks; volume balance table; figures (with a volume panel) `new_model_etco2.png` and `new_model_etco2_cycle1.png` (Section 4.2.1) | 30 s |
 | `python run.py new --csf-production` | only (not in `--all`): constant CSF production vs Ursino's law in sustained 5 % CO2, the LIT, 3 × 5 % CO2 and an MCA occlusion; 63 checks (Q0–Q8); figures `new_model_csf_production.png` and `new_model_csf_production_scenarios.png` (Section 4.10) | 80 s |
 | `python run.py new --limits` | only (not in `--all`): limits of validity, one input swept at a time, every run classified, thresholds by bisection; 9 checks; figure `new_model_limits.png` (Section 4.11); 8 processes | 5 min |
-| `python run.py new --limits-extra` | only (not in `--all`): second part of the limits (epidural pressure, respiration, MCA occlusion with arterial pressure or CO2, arterial pressure × CO2); 7 checks, 1 fails by design of the hold (Section 4.11); figure `new_model_limits_extra.png`; 8 processes | 3 min |
+| `python run.py new --limits-extra` | only (not in `--all`): second part of the limits (epidural pressure, respiration, MCA occlusion with arterial pressure or CO2, arterial pressure × CO2); 7 checks (Section 4.11); figure `new_model_limits_extra.png`; 8 processes | 6 min |
 | `python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180` | only: the model driven by a measured end-tidal curve (CSV with the header `time_s, etco2`; unit `mmHg`, `kPa` or `percent`, never guessed; onsets in the file's own time); figure `new_model_etco2_csv.png` | |
 | `python tests/test_regression.py` | re-runs every command and compares with the golden outputs exactly | 25–40 min |
 
