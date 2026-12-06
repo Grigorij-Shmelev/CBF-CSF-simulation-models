@@ -313,3 +313,53 @@ def plot_limits(panels, path, title):
         a.set_xlabel(xlabel); a.set_ylabel(ylabel); a.grid(alpha=0.3); a.legend(fontsize=7)
     fig.suptitle(title, fontsize=10)
     fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
+
+
+def plot_limits_extra(panels, gmap, path, title):
+    """Spec 7.25: four one-input panels and the MAP x PaCO2 map.
+    panels: list of (title, x label, y label, series, reference) with series = list of (label, x, y, status, settled,
+    style, shade): status 0 valid, 2 an assumption violated, 1 or -1 the model breaks; shade = draw the not-valid spans of
+    this series. gmap = (MAP values, PaCO2 values, status [n_CO2 x n_MAP], CBF change in %)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from matplotlib.colors import ListedColormap
+    fig, axes = plt.subplots(2, 3, figsize=(17, 9.5))
+    for a, (name, xlabel, ylabel, series, ref) in zip(axes.ravel()[:4], panels):
+        if ref is not None:
+            a.plot(ref[0], ref[1], color="0.4", ls=":", lw=1.2, label=ref[2])
+        marked = set()
+        for label, x, y, st, settled, style, shade in series:
+            x, y, st, settled = np.asarray(x, float), np.asarray(y, float), np.asarray(st), np.asarray(settled, bool)
+            a.plot(x, y, label=label, **style)
+            if shade:
+                edges = np.concatenate([[x[0]], 0.5 * (x[1:] + x[:-1]), [x[-1]]])
+                for n, i in enumerate(np.flatnonzero(st != 0)):
+                    a.axvspan(edges[i], edges[i + 1], color="tab:red", alpha=0.10, lw=0, label="not valid" if n == 0 else None)
+            br = np.flatnonzero((st == 1) | (st == -1))
+            if len(br):
+                yb = np.where(np.isfinite(y[br]), y[br], np.nanmin(y) if np.any(np.isfinite(y)) else 0.0)
+                a.plot(x[br], yb, "x", color="tab:red", ms=9, mew=2, label=None if "x" in marked else "model breaks (class 1)")
+                marked.add("x")
+            ns = np.flatnonzero(~settled & (st == 0))
+            if len(ns):
+                a.plot(x[ns], y[ns], "o", mfc="none", mec="k", ms=8, label=None if "o" in marked else "not settled at the end")
+                marked.add("o")
+        a.set_title(name, fontsize=10)
+        a.set_xlabel(xlabel); a.set_ylabel(ylabel); a.grid(alpha=0.3); a.legend(fontsize=7)
+    xg, yg, st, cbf = gmap
+    a = axes.ravel()[4]
+    code = np.where(st == 0, 0, np.where(st == 2, 1, 2))
+    a.imshow(code, origin="lower", aspect="auto", cmap=ListedColormap(["#d9f0d3", "#fde0b2", "#f4a6a6"]), vmin=0, vmax=2,
+             extent=(xg[0] - 10, xg[-1] + 10, yg[0] - 5, yg[-1] + 5))
+    for i, c in enumerate(yg):
+        for j, m in enumerate(xg):
+            a.text(m, c, "x" if code[i, j] == 2 else (f"{cbf[i, j]:+.0f}" if np.isfinite(cbf[i, j]) else "-"),
+                   ha="center", va="center", fontsize=7)
+    a.set_xlabel("mean arterial pressure [mmHg]"); a.set_ylabel("arterial CO2 pressure [mmHg]")
+    a.set_title("MAP x PaCO2: CBF change at the end [%]. Green valid, orange assumption violated, red model breaks",
+                fontsize=9)
+    axes.ravel()[5].axis("off")
+    fig.suptitle(title, fontsize=10)
+    fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
