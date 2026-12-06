@@ -1,0 +1,170 @@
+=== Limits of validity of the new model (spec 7.23). Opt-in: not part of the default run, not part of --all ===
+Protocol: 120 s rest, a 10-s ramp from the resting value, the value held for 1800 s; one input at a time. Every run is
+checked on its 1-s output grid (shorter events can be missed). Wall-clock limit per run 120 s. Chatter = more than 4 switch changes in the hold.
+
+test                                                 value  bound                           result
+L0 runs without a classified result                      0  [0, 0]           PASS
+L1 Pa, constant: class-1/2 events at rest value           0  [0, 0]           PASS
+L1 Pa, ursino: class-1/2 events at rest value            0  [0, 0]           PASS
+L1 PaCO2, constant: class-1/2 events at rest value           0  [0, 0]           PASS
+L1 infusion, constant: class-1/2 events at rest value           0  [0, 0]           PASS
+L1 infusion, ursino: class-1/2 events at rest value           0  [0, 0]           PASS
+L1 Pvs, constant: class-1/2 events at rest value           0  [0, 0]           PASS
+L2 CBF change at P_a = 80, 600 s after the ramp    -0.11169  [-0.117, -0.107] rel       PASS
+L3 infusion plateau vs formula, max over 7 valid runs   0.0051791  [0, 0.1] mmHg      PASS
+L5 P_vs >= 10: max |ICP_end - (P_vs + S1/alpha)|      4.4642  [0, 0.1] mmHg      info (OUTSIDE)
+
+9 pass/fail checks, 0 failed; 1 informational
+
+=== mean arterial pressure P_a [mmHg], constant CSF production ===
+status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
+the 1800-s hold. flips: changes of the switches venous collapse / resorption during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
+Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
+  value  st  first class-2 event       first class-1 event                end   CBF %     ICP ICP max   dCBV  flips            C/Cn min  class 3
+     20  ok  -                         -                                 1810   -99.3    7.23    9.47 -14.55  2/2         1.000 ( +1.00)  CBF off +-10 %, CPP < 50, V_v < 0 *
+     40  ok  -                         -                                 1810   -90.2    8.17    9.47 -10.82  2/2         1.000 ( +1.00)  CBF off +-10 %, CPP < 50, V_v < 0 *
+     60  ok  -                         -                                 1810   -62.2    8.92    9.47  -5.53  0/0         1.000 ( +1.00)  CBF off +-10 %
+     80  ok  -                         -                                 1810   -10.8    9.52    9.78  +0.51  0/0         1.000 ( +1.00)  CBF off +-10 %
+    100  ok  -                         -                                 1810    +0.0    9.47    9.47  -0.00  0/0         1.000 ( +1.00)  -
+    120  ok  -                         -                                 1810    +1.5    9.40    9.69  -1.06  0/0         0.720 ( +0.72)  -
+    140  ok  -                         -                                 1810    +2.5    9.35    9.90  -1.83  0/0         0.554 ( +0.55)  -
+    160  ok  -                         -                                 1810    +3.2    9.30   10.11  -2.43  0/0         0.446 ( +0.45)  -
+    180  ok  -                         -                                 1810    +3.6    9.26   10.32  -2.90  0/0         0.368 ( +0.37)  -
+    200  ok  -                         -                                 1810    +4.0    9.23   10.53  -3.29  0/0         0.310 ( +0.31)  -
+    220  ok  -                         -                                 1810    +4.2    9.20   10.73  -3.62  0/0         0.267 ( +0.27)  -
+    240  ok  -                         -                                 1810    +4.4    9.17   10.92  -3.90  0/0         0.232 ( +0.23)  -
+    260  ok  -                         -                                 1810    +4.6    9.15   11.11  -4.15  0/0         0.204 ( +0.20)  -
+    280  ok  -                         -                                 1810    +4.7    9.13   11.29  -4.36  0/0         0.181 ( +0.18)  -
+    300  ok  -                         -                                 1810    +4.8    9.11   11.46  -4.55  0/0         0.162 ( +0.16)  -
+
+=== mean arterial pressure P_a [mmHg], Ursino's CSF production law ===
+status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
+the 1800-s hold. flips: changes of the switches venous collapse / resorption / production during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
+Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
+  value  st  first class-2 event       first class-1 event                end   CBF %     ICP ICP max   dCBV  flips            C/Cn min  class 3
+     20  ok  -                         -                                 1810   -98.8    4.75    9.47 -11.39  1/1/0       1.000 ( +1.00)  CBF off +-10 %, CPP < 50
+     40  ok  -                         -                                 1810   -87.7    5.63    9.47  -9.39  1/1/0       1.000 ( +1.00)  CBF off +-10 %, CPP < 50, V_v < 0
+     60  ok  -                         -                                 1810   -58.7    7.26    9.47  -5.03  0/0/0       1.000 ( +1.00)  CBF off +-10 %
+     80  ok  -                         -                                 1810    -9.8    9.21    9.77  +0.61  0/0/0       1.000 ( +1.00)  -
+    100  ok  -                         -                                 1810    +0.0    9.47    9.47  +0.00  0/0/0       1.000 ( +1.00)  -
+    120  ok  -                         -                                 1810    +1.5    9.45    9.69  -1.06  0/0/0       0.720 ( +0.72)  -
+    140  ok  -                         -                                 1810    +2.5    9.43    9.90  -1.83  0/0/0       0.554 ( +0.55)  -
+    160  ok  -                         -                                 1810    +3.2    9.40   10.12  -2.42  0/0/0       0.446 ( +0.45)  -
+    180  ok  -                         -                                 1810    +3.6    9.38   10.32  -2.90  0/0/0       0.368 ( +0.37)  -
+    200  ok  -                         -                                 1810    +4.0    9.36   10.53  -3.29  0/0/0       0.310 ( +0.31)  -
+    220  ok  -                         -                                 1810    +4.2    9.33   10.73  -3.62  0/0/0       0.267 ( +0.27)  -
+    240  ok  -                         -                                 1810    +4.4    9.32   10.92  -3.90  0/0/0       0.232 ( +0.23)  -
+    260  ok  -                         -                                 1810    +4.6    9.30   11.11  -4.15  0/0/0       0.204 ( +0.20)  -
+    280  ok  -                         -                                 1810    +4.7    9.28   11.29  -4.36  0/0/0       0.181 ( +0.18)  -
+    300  ok  -                         -                                 1810    +4.8    9.27   11.46  -4.55  0/0/0       0.162 ( +0.16)  -
+
+=== arterial CO2 pressure P_aCO2 [mmHg], constant CSF production ===
+status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
+the 1800-s hold. flips: changes of the switches venous collapse / resorption during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
+Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
+  value  st  first class-2 event       first class-1 event                end   CBF %     ICP ICP max   dCBV  flips            C/Cn min  class 3
+     15   1  collapse chatter @ 18 s   T4 symmetry broken @ 40 s          501   -58.2    7.02    9.47  -7.08  156/156     0.377 ( +0.38)  CBF off +-10 % *
+   17.5   1  collapse chatter @ 31 s   T4 symmetry broken @ 79 s          803   -57.9    7.84    9.47  -6.81  178/178     0.513 ( +0.51)  CBF off +-10 % *
+  18.75   2  collapse chatter @ 40 s   -                                 1810   -53.3    8.93    9.47  -6.40  58/58       0.566 ( +0.57)  CBF off +-10 %
+     20  ok  -                         -                                 1810   -52.5    8.94    9.47  -6.29  0/0         0.620 ( +0.62)  CBF off +-10 %
+     25  ok  -                         -                                 1810   -48.5    9.00    9.47  -5.75  0/0         0.650 ( +0.65)  CBF off +-10 %
+     30  ok  -                         -                                 1810   -41.6    9.09    9.47  -4.85  0/0         0.701 ( +0.70)  CBF off +-10 %
+     35  ok  -                         -                                 1810   -24.3    9.27    9.47  -2.74  0/0         0.826 ( +0.83)  CBF off +-10 %
+     40  ok  -                         -                                 1810    +0.0    9.47    9.47  -0.00  0/0         1.000 ( +1.00)  -
+     45  ok  -                         -                                 1810   +21.9    9.60   11.22  +2.34  0/0         1.000 ( +1.00)  CBF off +-10 %
+     50  ok  -                         -                                 1810   +41.3    9.68   13.21  +4.38  0/0         1.000 ( +1.00)  CBF off +-10 %
+     55  ok  -                         -                                 1810   +57.7    9.80   14.39  +6.14  0/0         1.000 ( +1.00)  CBF off +-10 %
+     60  ok  -                         -                                 1810   +61.3    9.92   14.60  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     65  ok  -                         -                                 1810   +61.3    9.92   14.68  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     70  ok  -                         -                                 1810   +61.3    9.92   14.72  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     75  ok  -                         -                                 1810   +61.3    9.92   14.73  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     80  ok  -                         -                                 1810   +61.3    9.92   14.74  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     85  ok  -                         -                                 1810   +61.3    9.92   14.75  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     90  ok  -                         -                                 1810   +61.3    9.92   14.76  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+     95  ok  -                         -                                 1810   +61.3    9.92   14.76  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+    100  ok  -                         -                                 1810   +61.3    9.92   14.76  +6.54  0/0         1.000 ( +1.00)  CBF off +-10 %
+
+=== infusion rate into the lumbar compartment [mL/min], constant CSF production ===
+status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
+the 1800-s hold. flips: changes of the switches venous collapse / resorption during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
+Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
+  value  st  first class-2 event       first class-1 event                end   CBF %     ICP ICP max   dCBV  flips            C/Cn min  class 3
+      0  ok  -                         -                                 1810    +0.0    9.47    9.47  -0.00  0/0         1.000 ( +1.00)  -
+    1.5  ok  -                         -                                 1810    -2.1   23.11   23.11  +0.94  0/0         1.000 ( +1.00)  -
+      3  ok  -                         -                                 1810   -32.6   36.74   36.74  -1.76  0/0         1.000 ( +1.00)  CBF off +-10 %
+      5  ok  -                         -                                 1810   -73.4   54.93   54.93  -7.31  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50
+    7.5  ok  -                         -                                 1810   -96.6   77.65   77.65 -12.87  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+   8.75  ok  -                         -                                 1810   -99.6   89.02   89.02 -14.84  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+  9.375  ok  -                         -                                 1810  -100.0   94.70   94.70 -15.68  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+     10   2  q_in < 0 @ 400 s          -                                 1810  -100.0  100.36  100.36 -16.33  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+   12.5   2  q_in < 0 @ 200 s          -                                 1810  -100.0  123.11  123.11 -16.42  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+ 13.125   1  q_in < 0 @ 182 s          stalled (solver effort) @ 802 s    802  -100.0  128.78  128.78 -16.41  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+  13.75   1  q_in < 0 @ 169 s          stalled (solver effort) @ 672 s    672  -100.0  134.46  134.46 -16.41  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+     15   1  q_in < 0 @ 147 s          stalled (solver effort) @ 1801 s  1801  -100.0  145.83  145.83 -16.42  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+     20   1  q_in < 0 @ 99 s           stalled (solver effort) @ 828 s    827  -100.0  191.29  191.29 -16.42  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+
+=== infusion rate into the lumbar compartment [mL/min], Ursino's CSF production law ===
+status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
+the 1800-s hold. flips: changes of the switches venous collapse / resorption / production during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
+Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
+  value  st  first class-2 event       first class-1 event                end   CBF %     ICP ICP max   dCBV  flips            C/Cn min  class 3
+      0  ok  -                         -                                 1810    +0.0    9.47    9.47  +0.00  0/0/0       1.000 ( +1.00)  -
+    1.5  ok  -                         -                                 1810    -2.1   23.04   23.04  +0.93  0/0/0       1.000 ( +1.00)  -
+      3  ok  -                         -                                 1810   -29.7   35.71   35.71  -1.44  0/0/0       1.000 ( +1.00)  CBF off +-10 %
+      5  ok  -                         -                                 1810   -69.2   52.52   52.52  -6.61  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50
+     10  ok  -                         -                                 1810  -100.0   96.91   96.91 -15.99  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+ 10.625   2  q_in < 0 @ 336 s          -                                 1810  -100.0  102.58  102.58 -16.38  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+  11.25   2  q_in < 0 @ 270 s          -                                 1810  -100.0  108.27  108.27 -16.41  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+   12.5   2  q_in < 0 @ 209 s          -                                 1810  -100.0  119.63  119.63 -16.42  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+ 13.125   2  q_in < 0 @ 189 s          -                                 1810  -100.0  125.32  125.32 -16.42  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+  13.75   1  q_in < 0 @ 174 s          stalled (solver effort) @ 785 s    785  -100.0  130.99  130.99 -16.41  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+     15   1  q_in < 0 @ 150 s          stalled (solver effort) @ 1619 s  1618  -100.0  142.36  142.36 -16.42  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
+     20   1  q_in < 0 @ 100 s          stalled (solver effort) @ 294 s    294  -100.0  187.77  187.77 -16.41  0/0/0       1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0 *
+
+=== dural sinus pressure P_vs [mmHg], constant CSF production ===
+status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
+the 1800-s hold. flips: changes of the switches venous collapse / resorption during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
+Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
+  value  st  first class-2 event       first class-1 event                end   CBF %     ICP ICP max   dCBV  flips            C/Cn min  class 3
+      0  ok  -                         -                                 1810    +0.4    4.89    9.47  -0.28  0/0         0.925 ( +0.93)  -
+      5  ok  -                         -                                 1810    +0.1    8.57    9.47  -0.06  0/0         0.985 ( +0.98)  -
+      6  ok  -                         -                                 1810    +0.0    9.47    9.47  -0.00  0/0         1.000 ( +1.00)  -
+     10  ok  -                         -                                 1810    -0.4   13.40   13.40  +0.26  2/2         1.000 ( +1.00)  -
+     15  ok  -                         -                                 1810    -1.1   18.45   18.45  +0.61  2/2         1.000 ( +1.00)  -
+     20  ok  -                         -                                 1810    -2.2   23.47   23.47  +0.96  2/2         1.000 ( +1.00)  -
+     25  ok  -                         -                                 1810    -7.3   28.38   28.38  +0.85  2/2         1.000 ( +1.00)  -
+     30  ok  -                         -                                 1810   -20.9   32.76   32.76  -0.51  2/2         1.000 ( +1.00)  CBF off +-10 % *
+     35  ok  -                         -                                 1810   -29.3   35.58   35.58  -1.39  2/2         1.000 ( +1.00)  CBF off +-10 % *
+     40  ok  -                         -                                 1810   -38.3   39.01   39.01  -1.20  1/1         1.000 ( +1.00)  CBF off +-10 % *
+ICP at the end - (P_vs + S1/alpha): 0: +1.42, 5: +0.10, 6: +0.00, 10: -0.07, 15: -0.02, 20: -0.00, 25: -0.09, 30: -0.71, 35: -2.89, 40: -4.46
+
+=== Summary: limits of validity (spec 7.23) ===
+valid = no class-1 or class-2 event; runs = no class-1 event. A threshold is the middle of the last bisection interval (+- half its width);
+'none' = nothing failed up to the end of the grid.
+
+mean arterial pressure P_a [mmHg], constant CSF production: grid 20 to 300
+  valid  low end: none;  high end: none
+  runs   low end: none;  high end: none
+
+mean arterial pressure P_a [mmHg], Ursino's CSF production law: grid 20 to 300
+  valid  low end: none;  high end: none
+  runs   low end: none;  high end: none
+
+arterial CO2 pressure P_aCO2 [mmHg], constant CSF production: grid 15 to 100
+  valid  low end: 19.38 +- 0.62 (first: 2: venous collapse switch chatter (> 4 changes) @ 40 s);  high end: none
+  runs   low end: 18.12 +- 0.62 (first: 1: T4 left-right asymmetry > 1e-6 (symmetric input) @ 79 s);  high end: none
+
+infusion rate into the lumbar compartment [mL/min], constant CSF production: grid 0 to 20
+  valid  low end: none;  high end: 9.69 +- 0.31 (first: 2: q_in < 0 (arterial inflow reversed) @ 400 s)
+  runs   low end: none;  high end: 12.81 +- 0.31 (first: 1: stalled: more than 150000 right-hand-side evaluations @ 802 s)
+
+infusion rate into the lumbar compartment [mL/min], Ursino's CSF production law: grid 0 to 20
+  valid  low end: none;  high end: 10.31 +- 0.31 (first: 2: q_in < 0 (arterial inflow reversed) @ 336 s)
+  runs   low end: none;  high end: 13.44 +- 0.31 (first: 1: stalled: more than 150000 right-hand-side evaluations @ 785 s)
+
+dural sinus pressure P_vs [mmHg], constant CSF production: grid 0 to 40
+  valid  low end: none;  high end: none
+  runs   low end: none;  high end: none
+
+Figure saved: new_model_limits.png
+85 runs; limits stage took <T> s

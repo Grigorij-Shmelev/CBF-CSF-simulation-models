@@ -1,0 +1,629 @@
+{
+ "argv": [
+  "@run.py",
+  "new",
+  "--limits"
+ ],
+ "arrays": {
+  "main:fig/00:new_model_limits.png/ax0/line0/x": [
+   "cf0202f88b04b08610fddd6d407d6126fe8135e08a9b98f69b1b88e6637165fa",
+   "<f8",
+   [
+    15
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax0/line0/y": [
+   "d5d778bdec5ce13ff083ae35e2d1e5c5344d24d39ed5798247a5992dfb089e44",
+   "<f8",
+   [
+    15
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax0/line1/x": [
+   "647528ab770e2a0356b92b85e06bdc601c5e121358bb85edbf87eb82d4ab2e70",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax0/line1/y": [
+   "2bde50f0d731bf9271ed33ca5f604698e272627ab6d356dd8452a47321bd3588",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax0/line2/x": [
+   "cf0202f88b04b08610fddd6d407d6126fe8135e08a9b98f69b1b88e6637165fa",
+   "<f8",
+   [
+    15
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax0/line2/y": [
+   "e983e833b2dce13b3dd853063d536d3691e3d82e0324a7247e214f10e5f7cee7",
+   "<f8",
+   [
+    15
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/line0/x": [
+   "a62cc0952df61d155576f486cbecbe0f5048311920ae3573c89b7a5ea9302c55",
+   "<f8",
+   [
+    20
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/line0/y": [
+   "75fbaa5e54e30e8e2c823439d6bedc1f5b5c6dc88cf00e46519cfd9b31b691aa",
+   "<f8",
+   [
+    20
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/line1/x": [
+   "46da0e7458bdfb9183f404e4db2b73eb389933330452673fcd7a026d03aa0e28",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/line1/y": [
+   "b29a7a945624fdd1670d11653b4bddf8225f5eff566b1102a34db052e3556c11",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/patch0/xy": [
+   "7cb51fe015652b0bee84a6c252e415684332213e67799f671007903899489cc8",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/patch1/xy": [
+   "dc5a17efa2d80ee1bc90c01826bb1072da05e0c5f90ed2630cbf63fe20e72c86",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax1/patch2/xy": [
+   "54a0afcb2de6bfc73a0d1902d93eb132289033fe9b11208a8aacbab7d60ff5ed",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line0/x": [
+   "d24547c5b2bd3b9106da1b256e782a23066261a661f5dad76d4f3f56360f280d",
+   "<f8",
+   [
+    200
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line0/y": [
+   "f27a12640c620ad5107bcf205f3642eaecf06f35a512006ff6385130ff3d089a",
+   "<f8",
+   [
+    200
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line1/x": [
+   "4cfe6513dfd52140b525b245ca440bb1566ef29ca5c9fa3372c82433222f5519",
+   "<f8",
+   [
+    13
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line1/y": [
+   "e5f4efe67a8403a75f8d3db2445a486a91c894b1c2814bf542e8a0f3bc6abbce",
+   "<f8",
+   [
+    13
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line2/x": [
+   "cd71ed22fc753fa4ebd06e075171d1ea61f2dc822159042f9f05e0e0b08678dc",
+   "<f8",
+   [
+    4
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line2/y": [
+   "f4eaf230af61a15a1848520a998cb2325a256005e1f50636dc82517244d88119",
+   "<f8",
+   [
+    4
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line3/x": [
+   "de19a7f0ad7d44819f26cb561b682ee4f5027eb5a664eaeb0bea09881b794798",
+   "<f8",
+   [
+    12
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line3/y": [
+   "d9c671db79c669eba0c8fa6315055826e5967c295903675cbdff39c315fcc8b1",
+   "<f8",
+   [
+    12
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line4/x": [
+   "791d5c36cba9c3728128d0ea68a2575be056efc1ca4df69e02f4faad8c54eeee",
+   "<f8",
+   [
+    3
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/line4/y": [
+   "dc8c36afca081ccdce90df44eaa9709433e5f7aa049c4c46e523062e34204377",
+   "<f8",
+   [
+    3
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch0/xy": [
+   "0167bd79bcb6532a1843dd4f05295c4f4f721ff07511843fb82e85082819b182",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch1/xy": [
+   "70192ed24eac2801c9c750228367651282d94a5eb764aecf3d3185983bf8c090",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch10/xy": [
+   "47413c3aa910398c3c7a049a5352e5799d1a6610d34a43a3b5201c7c4cb1709c",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch11/xy": [
+   "c1ad54ac2ded4d09a21ea219ed5ecac5535e8b69117425bbf92c3175770f92cb",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch12/xy": [
+   "e443772382262734abf2c9752368a27bfa092cc94898ebbcd220b71a0d2872e0",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch2/xy": [
+   "a612962450c4e7520924a5b5dd1322f5ebb4faf7e8807493e0cbbbda437a4995",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch3/xy": [
+   "47413c3aa910398c3c7a049a5352e5799d1a6610d34a43a3b5201c7c4cb1709c",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch4/xy": [
+   "c1ad54ac2ded4d09a21ea219ed5ecac5535e8b69117425bbf92c3175770f92cb",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch5/xy": [
+   "e443772382262734abf2c9752368a27bfa092cc94898ebbcd220b71a0d2872e0",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch6/xy": [
+   "93a2f2eb97b1966f8accea6e92eceb2548ca04bc5fa1678fb31455dbd1b56071",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch7/xy": [
+   "9af6af4bfca646d4ef33215fa7a71677f4d98cb12b3edab390e4d906db5b0ee3",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch8/xy": [
+   "1356dec8614b2e02e92035ef7719a057cf95c6ee532fdd2e99e6f9624a0119e7",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch9/xy": [
+   "a612962450c4e7520924a5b5dd1322f5ebb4faf7e8807493e0cbbbda437a4995",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax3/line0/x": [
+   "a9f181057793d4415f92923527cf82092d5019f70bcc2470c2a3141390caebb4",
+   "<f8",
+   [
+    200
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax3/line0/y": [
+   "280b757e2d90aeb625e219b5c22398ed723c3f0bcad95dace39f5e7000e52ca7",
+   "<f8",
+   [
+    200
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax3/line1/x": [
+   "82eefb3447ae25a7227902fd80abc58416d0bc2c0391ea82cc87ed3627b62908",
+   "<f8",
+   [
+    10
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax3/line1/y": [
+   "8d3b1bd2394f5102da180c7dec4ff7ed2366aa5374efd2281da69e9dc7f99b56",
+   "<f8",
+   [
+    10
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax3/line2/x": [
+   "0e56c340c7e069b13b7c45cda28f89d93612e2d2c552b91ac2ecd65580b99c31",
+   "<f8",
+   [
+    3
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax3/line2/y": [
+   "321f63be3b125a7927fbd6ef25585385211d8fd46082f40e9e955c3954b92fb8",
+   "<f8",
+   [
+    3
+   ]
+  ]
+ },
+ "files": {
+  "new_model_limits.png": "71d6fb44940f2d2d5b2caed11a6239490b4b593f6719a6c4836102da6960e213"
+ },
+ "id": "new.limits",
+ "rc": 0,
+ "runtime_s": 387.8,
+ "texts": {
+  "main:fig/00:new_model_limits.png/ax0/axes": {
+   "legend": [
+    "constant CSF production",
+    "not settled at the end",
+    "Ursino's CSF production law"
+   ],
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "mean arterial pressure P_a",
+    ""
+   ],
+   "xlabel": "mean arterial pressure P_a [mmHg]",
+   "ylabel": "CBF at the end of the hold [% change from rest]"
+  },
+  "main:fig/00:new_model_limits.png/ax0/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "constant CSF production",
+   "ls": "-",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 3.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax0/line1/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "not settled at the end",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 8.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax0/line2/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "Ursino's CSF production law",
+   "ls": "--",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 3.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax1/axes": {
+   "legend": [
+    "constant CSF production",
+    "not valid (constant CSF production)",
+    "model breaks (class 1)"
+   ],
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "arterial CO2 pressure P_aCO2",
+    ""
+   ],
+   "xlabel": "arterial CO2 pressure P_aCO2 [mmHg]",
+   "ylabel": "CBF at the end of the hold [% change from rest]"
+  },
+  "main:fig/00:new_model_limits.png/ax1/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "constant CSF production",
+   "ls": "-",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 3.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax1/line1/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "model breaks (class 1)",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "x",
+   "ms": 9.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax1/patch0/style": {
+   "fc": "#1f77b421",
+   "label": "not valid (constant CSF production)",
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax1/patch1/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax1/patch2/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/axes": {
+   "legend": [
+    "steady ICP, constant production: P_vs + (S1 + I)/alpha",
+    "constant CSF production",
+    "not valid (constant CSF production)",
+    "model breaks (class 1)",
+    "Ursino's CSF production law",
+    "not valid (Ursino's CSF production law)"
+   ],
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "infusion rate into the lumbar compartment",
+    ""
+   ],
+   "xlabel": "infusion rate into the lumbar compartment [mL/min]",
+   "ylabel": "ICP at the end of the hold [mmHg]"
+  },
+  "main:fig/00:new_model_limits.png/ax2/line0/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "steady ICP, constant production: P_vs + (S1 + I)/alpha",
+   "ls": ":",
+   "lw": 1.2,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax2/line1/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "constant CSF production",
+   "ls": "-",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 3.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax2/line2/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "model breaks (class 1)",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "x",
+   "ms": 9.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax2/line3/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "Ursino's CSF production law",
+   "ls": "--",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 3.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax2/line4/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "_child17",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "x",
+   "ms": 9.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch0/style": {
+   "fc": "#1f77b421",
+   "label": "not valid (constant CSF production)",
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch1/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch10/style": {
+   "fc": "#ff7f0e21",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch11/style": {
+   "fc": "#ff7f0e21",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch12/style": {
+   "fc": "#ff7f0e21",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch2/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch3/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch4/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch5/style": {
+   "fc": "#1f77b421",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch6/style": {
+   "fc": "#ff7f0e21",
+   "label": "not valid (Ursino's CSF production law)",
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch7/style": {
+   "fc": "#ff7f0e21",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch8/style": {
+   "fc": "#ff7f0e21",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax2/patch9/style": {
+   "fc": "#ff7f0e21",
+   "label": null,
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_limits.png/ax3/axes": {
+   "legend": [
+    "steady ICP: P_vs + S1/alpha",
+    "constant CSF production",
+    "not settled at the end"
+   ],
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "dural sinus pressure P_vs",
+    ""
+   ],
+   "xlabel": "dural sinus pressure P_vs [mmHg]",
+   "ylabel": "ICP at the end of the hold [mmHg]"
+  },
+  "main:fig/00:new_model_limits.png/ax3/line0/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "steady ICP: P_vs + S1/alpha",
+   "ls": ":",
+   "lw": 1.2,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax3/line1/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "constant CSF production",
+   "ls": "-",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 3.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/ax3/line2/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "not settled at the end",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 8.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_limits.png/figure": {
+   "size": [
+    13.0,
+    9.0
+   ],
+   "suptitle": "New model: one input changed at a time (120 s rest, 10-s ramp, 1800-s hold). Shaded: not valid (an assumption of the model violated, or the model breaks)"
+  },
+  "main:fig/00:new_model_limits.png/png_sha256": "71d6fb44940f2d2d5b2caed11a6239490b4b593f6719a6c4836102da6960e213"
+ },
+ "variant": "new",
+ "workers": {
+  "count": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+}

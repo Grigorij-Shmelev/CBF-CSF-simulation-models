@@ -13,6 +13,7 @@ T_FIT = (r"^fit stage took \d+ s$", "fit stage took <T> s")
 T_DPA = (r"^(=== \S+: )[\d.]+( s wall time)", r"\1<T>\2")
 T_NAME_S = (r"^(.+): \d+ s$", r"\1: <T> s")
 T_EXPORT = (r"(ms step\), )\d+( s -> )", r"\1<T>\2")
+T_LIMITS = (r"^(\d+ runs; limits stage took )\d+( s)$", r"\1<T>\2")
 
 
 @dataclass
@@ -59,6 +60,8 @@ COMMANDS = [
                            "--t-off", "900")),
     Cmd("new.all", new(["@run.py", "new", "--all"], NEW, "--all"), masks=(T_FIT,), stderr_unordered=True),
     Cmd("new.etco2", new_only("@run.py", "new", "--etco2")),      # spec 7.17, opt-in (not in --all)
+    Cmd("new.limits", new_only("@run.py", "new", "--limits"), masks=(T_LIMITS,), exclusive=True,
+        stderr_unordered=True),                                     # spec 7.23, opt-in; alone: 8 worker processes
     # ---- Ursino ---------------------------------------------------------------------------------------------------
     Cmd("ursino.baseline", new(["@run.py", "ursino", "--baseline"], M + "ursino_2010_model.py")),
     Cmd("ursino.steal", new(["@run.py", "ursino", "--steal"], M + "urs_steal_test.py")),
