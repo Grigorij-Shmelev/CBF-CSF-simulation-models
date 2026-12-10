@@ -568,7 +568,7 @@ recordings can show the real uncertainty.
 By default CSF production is constant ($S_1$ = 550 mL/day, as in Vaněk). The option `NewModel(csf_production="ursino")` replaces it
 by Ursino's law (Ursino & Giannessi 2010, Eq. 2), production by filtration from the capillaries:
 
-$$q_f = \max\!\Big(0,\ \frac{P_c - P_1}{R_f}\Big),\qquad \dot V_1 = q_f - F_{12} + I_1,\qquad R_f = \frac{P_{c,n} - P_{1,n}}{S_1} = 2286.7\ \text{mmHg·s/mL}.$$
+$$q_f = \max\!\Big(0,\ \frac{P_c - P_1}{R_f}\Big),\qquad \dot V_1 = q_f - F_{12} + I_1,\qquad R_f = \frac{P_{c,n} - P_{1,n}}{S_1} = 2286.7\ \text{mmHg}\cdot\text{s/mL}.$$
 
 Differences from the paper: the ventricular pressure $P_1$ instead of the intracranial pressure (production enters the ventricles),
 $R_f$ calibrated so that production at rest stays 550 mL/day (Ursino: 2380), and the produced CSF is not taken from the capillary
