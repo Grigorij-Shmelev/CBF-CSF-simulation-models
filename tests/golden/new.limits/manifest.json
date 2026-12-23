@@ -13,7 +13,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax0/line0/y": [
-   "d5d778bdec5ce13ff083ae35e2d1e5c5344d24d39ed5798247a5992dfb089e44",
+   "4a048cc42041fcc6e82d15c20fbc685c5d46cf7c9f3abc7f77fef755e6529334",
    "<f8",
    [
     15
@@ -27,7 +27,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax0/line1/y": [
-   "2bde50f0d731bf9271ed33ca5f604698e272627ab6d356dd8452a47321bd3588",
+   "d3e5e6f86e9dac7ae41f3d8dd1a6fc396b1c97e928be4dea14d3c8fb9537ffff",
    "<f8",
    [
     2
@@ -41,7 +41,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax0/line2/y": [
-   "e983e833b2dce13b3dd853063d536d3691e3d82e0324a7247e214f10e5f7cee7",
+   "43b0ffe66977babd3321caa6a43557d1348d0e116f19a686df38a6363c4c0622",
    "<f8",
    [
     15
@@ -55,7 +55,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax1/line0/y": [
-   "75fbaa5e54e30e8e2c823439d6bedc1f5b5c6dc88cf00e46519cfd9b31b691aa",
+   "960c37cc55cbf6e1d4140c852227c75240f6e8c6dfb0bb7db0a8651435250df5",
    "<f8",
    [
     20
@@ -69,7 +69,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax1/line1/y": [
-   "b29a7a945624fdd1670d11653b4bddf8225f5eff566b1102a34db052e3556c11",
+   "a008213bd307bd65cdc295ef4ac3f75b388d6a5a60cb334788871da8808a228a",
    "<f8",
    [
     2
@@ -114,63 +114,35 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/line1/x": [
-   "4cfe6513dfd52140b525b245ca440bb1566ef29ca5c9fa3372c82433222f5519",
+   "25e9fddf872467855183df9f85fe6a7a65b8964f5d3b32ca1428e9f1aeaa6e20",
    "<f8",
    [
-    13
+    10
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/line1/y": [
-   "e5f4efe67a8403a75f8d3db2445a486a91c894b1c2814bf542e8a0f3bc6abbce",
+   "41acb05373b76b30c746bd3e176d7c3d4831d011276704407f4736b257345c22",
    "<f8",
    [
-    13
+    10
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/line2/x": [
-   "cd71ed22fc753fa4ebd06e075171d1ea61f2dc822159042f9f05e0e0b08678dc",
+   "5b7874b05e8617074e2afa0391ca3812daa8b6305182c76502b0dd0885a029fc",
    "<f8",
    [
-    4
+    10
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/line2/y": [
-   "f4eaf230af61a15a1848520a998cb2325a256005e1f50636dc82517244d88119",
+   "1c5e0f9360241c937dbb25a82fb8e80d5f59c825d8abcc225f3778e89aaba523",
    "<f8",
    [
-    4
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/line3/x": [
-   "de19a7f0ad7d44819f26cb561b682ee4f5027eb5a664eaeb0bea09881b794798",
-   "<f8",
-   [
-    12
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/line3/y": [
-   "d9c671db79c669eba0c8fa6315055826e5967c295903675cbdff39c315fcc8b1",
-   "<f8",
-   [
-    12
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/line4/x": [
-   "791d5c36cba9c3728128d0ea68a2575be056efc1ca4df69e02f4faad8c54eeee",
-   "<f8",
-   [
-    3
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/line4/y": [
-   "dc8c36afca081ccdce90df44eaa9709433e5f7aa049c4c46e523062e34204377",
-   "<f8",
-   [
-    3
+    10
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/patch0/xy": [
-   "0167bd79bcb6532a1843dd4f05295c4f4f721ff07511843fb82e85082819b182",
+   "bdc5c7b17b060546ef91fdee98c0fea669a78a70096893bbf11792fc6d11e0ac",
    "<f8",
    [
     5,
@@ -178,31 +150,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/patch1/xy": [
-   "70192ed24eac2801c9c750228367651282d94a5eb764aecf3d3185983bf8c090",
-   "<f8",
-   [
-    5,
-    2
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/patch10/xy": [
-   "47413c3aa910398c3c7a049a5352e5799d1a6610d34a43a3b5201c7c4cb1709c",
-   "<f8",
-   [
-    5,
-    2
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/patch11/xy": [
-   "c1ad54ac2ded4d09a21ea219ed5ecac5535e8b69117425bbf92c3175770f92cb",
-   "<f8",
-   [
-    5,
-    2
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/patch12/xy": [
-   "e443772382262734abf2c9752368a27bfa092cc94898ebbcd220b71a0d2872e0",
+   "6fc5184666c4544fc041745db4a2af814eb9e9b2b9bbb6d132e1674b0e72801e",
    "<f8",
    [
     5,
@@ -210,30 +158,6 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax2/patch2/xy": [
-   "a612962450c4e7520924a5b5dd1322f5ebb4faf7e8807493e0cbbbda437a4995",
-   "<f8",
-   [
-    5,
-    2
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/patch3/xy": [
-   "47413c3aa910398c3c7a049a5352e5799d1a6610d34a43a3b5201c7c4cb1709c",
-   "<f8",
-   [
-    5,
-    2
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/patch4/xy": [
-   "c1ad54ac2ded4d09a21ea219ed5ecac5535e8b69117425bbf92c3175770f92cb",
-   "<f8",
-   [
-    5,
-    2
-   ]
-  ],
-  "main:fig/00:new_model_limits.png/ax2/patch5/xy": [
    "e443772382262734abf2c9752368a27bfa092cc94898ebbcd220b71a0d2872e0",
    "<f8",
    [
@@ -241,7 +165,7 @@
     2
    ]
   ],
-  "main:fig/00:new_model_limits.png/ax2/patch6/xy": [
+  "main:fig/00:new_model_limits.png/ax2/patch3/xy": [
    "93a2f2eb97b1966f8accea6e92eceb2548ca04bc5fa1678fb31455dbd1b56071",
    "<f8",
    [
@@ -249,7 +173,7 @@
     2
    ]
   ],
-  "main:fig/00:new_model_limits.png/ax2/patch7/xy": [
+  "main:fig/00:new_model_limits.png/ax2/patch4/xy": [
    "9af6af4bfca646d4ef33215fa7a71677f4d98cb12b3edab390e4d906db5b0ee3",
    "<f8",
    [
@@ -257,16 +181,24 @@
     2
    ]
   ],
-  "main:fig/00:new_model_limits.png/ax2/patch8/xy": [
-   "1356dec8614b2e02e92035ef7719a057cf95c6ee532fdd2e99e6f9624a0119e7",
+  "main:fig/00:new_model_limits.png/ax2/patch5/xy": [
+   "fb8de069680fddf21c770aa31422f62817c3188d6a106e9305cbc21b804c2c99",
    "<f8",
    [
     5,
     2
    ]
   ],
-  "main:fig/00:new_model_limits.png/ax2/patch9/xy": [
-   "a612962450c4e7520924a5b5dd1322f5ebb4faf7e8807493e0cbbbda437a4995",
+  "main:fig/00:new_model_limits.png/ax2/patch6/xy": [
+   "ea6507ad125a6d28c019a218d47c2b1783542f0dd73f15763a0717785ec820bb",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_limits.png/ax2/patch7/xy": [
+   "e443772382262734abf2c9752368a27bfa092cc94898ebbcd220b71a0d2872e0",
    "<f8",
    [
     5,
@@ -295,7 +227,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax3/line1/y": [
-   "8d3b1bd2394f5102da180c7dec4ff7ed2366aa5374efd2281da69e9dc7f99b56",
+   "2725935af6c4feba1877c2193bd5e653a39774a3b26b2ea0f2a1d62d111ee83c",
    "<f8",
    [
     10
@@ -309,7 +241,7 @@
    ]
   ],
   "main:fig/00:new_model_limits.png/ax3/line2/y": [
-   "321f63be3b125a7927fbd6ef25585385211d8fd46082f40e9e955c3954b92fb8",
+   "55d155822187e8cddf106cc4cef140e8a8cecbbfb47bf74d72370c4f7dc66ebb",
    "<f8",
    [
     3
@@ -317,11 +249,11 @@
   ]
  },
  "files": {
-  "new_model_limits.png": "71d6fb44940f2d2d5b2caed11a6239490b4b593f6719a6c4836102da6960e213"
+  "new_model_limits.png": "34a7051e2b99fce346bdb51c537401c5ab370e89827bb12c169d1f235d1a2afa"
  },
  "id": "new.limits",
  "rc": 0,
- "runtime_s": 387.8,
+ "runtime_s": 144.3,
  "texts": {
   "main:fig/00:new_model_limits.png/ax0/axes": {
    "legend": [
@@ -431,7 +363,6 @@
     "steady ICP, constant production: P_vs + (S1 + I)/alpha",
     "constant CSF production",
     "not valid (constant CSF production)",
-    "model breaks (class 1)",
     "Ursino's CSF production law",
     "not valid (Ursino's CSF production law)"
    ],
@@ -470,32 +401,12 @@
   },
   "main:fig/00:new_model_limits.png/ax2/line2/style": {
    "alpha": null,
-   "color": "#d62728ff",
-   "label": "model breaks (class 1)",
-   "ls": "None",
-   "lw": 1.5,
-   "marker": "x",
-   "ms": 9.0,
-   "zorder": 2.0
-  },
-  "main:fig/00:new_model_limits.png/ax2/line3/style": {
-   "alpha": null,
    "color": "#ff7f0eff",
    "label": "Ursino's CSF production law",
    "ls": "--",
    "lw": 1.5,
    "marker": "s",
    "ms": 3.0,
-   "zorder": 2.0
-  },
-  "main:fig/00:new_model_limits.png/ax2/line4/style": {
-   "alpha": null,
-   "color": "#d62728ff",
-   "label": "_child17",
-   "ls": "None",
-   "lw": 1.5,
-   "marker": "x",
-   "ms": 9.0,
    "zorder": 2.0
   },
   "main:fig/00:new_model_limits.png/ax2/patch0/style": {
@@ -508,57 +419,32 @@
    "label": null,
    "type": "Rectangle"
   },
-  "main:fig/00:new_model_limits.png/ax2/patch10/style": {
-   "fc": "#ff7f0e21",
-   "label": null,
-   "type": "Rectangle"
-  },
-  "main:fig/00:new_model_limits.png/ax2/patch11/style": {
-   "fc": "#ff7f0e21",
-   "label": null,
-   "type": "Rectangle"
-  },
-  "main:fig/00:new_model_limits.png/ax2/patch12/style": {
-   "fc": "#ff7f0e21",
-   "label": null,
-   "type": "Rectangle"
-  },
   "main:fig/00:new_model_limits.png/ax2/patch2/style": {
    "fc": "#1f77b421",
    "label": null,
    "type": "Rectangle"
   },
   "main:fig/00:new_model_limits.png/ax2/patch3/style": {
-   "fc": "#1f77b421",
-   "label": null,
+   "fc": "#ff7f0e21",
+   "label": "not valid (Ursino's CSF production law)",
    "type": "Rectangle"
   },
   "main:fig/00:new_model_limits.png/ax2/patch4/style": {
-   "fc": "#1f77b421",
+   "fc": "#ff7f0e21",
    "label": null,
    "type": "Rectangle"
   },
   "main:fig/00:new_model_limits.png/ax2/patch5/style": {
-   "fc": "#1f77b421",
+   "fc": "#ff7f0e21",
    "label": null,
    "type": "Rectangle"
   },
   "main:fig/00:new_model_limits.png/ax2/patch6/style": {
    "fc": "#ff7f0e21",
-   "label": "not valid (Ursino's CSF production law)",
+   "label": null,
    "type": "Rectangle"
   },
   "main:fig/00:new_model_limits.png/ax2/patch7/style": {
-   "fc": "#ff7f0e21",
-   "label": null,
-   "type": "Rectangle"
-  },
-  "main:fig/00:new_model_limits.png/ax2/patch8/style": {
-   "fc": "#ff7f0e21",
-   "label": null,
-   "type": "Rectangle"
-  },
-  "main:fig/00:new_model_limits.png/ax2/patch9/style": {
    "fc": "#ff7f0e21",
    "label": null,
    "type": "Rectangle"
@@ -619,7 +505,7 @@
    ],
    "suptitle": "New model: one input changed at a time (120 s rest, 10-s ramp, 1800-s hold). Shaded: not valid (an assumption of the model violated, or the model breaks)"
   },
-  "main:fig/00:new_model_limits.png/png_sha256": "71d6fb44940f2d2d5b2caed11a6239490b4b593f6719a6c4836102da6960e213"
+  "main:fig/00:new_model_limits.png/png_sha256": "34a7051e2b99fce346bdb51c537401c5ab370e89827bb12c169d1f235d1a2afa"
  },
  "variant": "new",
  "workers": {

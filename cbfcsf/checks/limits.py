@@ -32,7 +32,7 @@ from cbfcsf.paths import out_dir
 T_ON, RISE, HOLD = 120.0, 10.0, 1800.0       # rest, ramp, hold [s]
 T_END = T_ON + RISE + HOLD
 NFEV_MAX = 150_000                           # more right-hand-side evaluations than this = stalled (class 1);
-#                                              normal runs need 5 000-55 000 (spec 7.24)
+#                                              normal runs need 3 000-14 000 (spec 7.24)
 WALL = 120.0                                 # wall-clock safety net per run [s] (also "stalled")
 FLIP_MAX = 4                                 # more switch changes than this during the hold = chatter (class 2)
 FLOW_TOL = 1e-9                              # a flow below -FLOW_TOL [mL/s] runs against its assumed direction
@@ -109,13 +109,30 @@ def make_inputs(kind, value):
     return Inputs(**{SWEEPS[kind][0]: prof})
 
 
+def jacobian(m, inp):
+    """Forward-difference Jacobian of the right-hand side with a fixed relative step, for the implicit solver. The adaptive
+    one of SciPy shrinks the steps of this model's states down to 1e-13 (relative), where rounding errors dominate the
+    difference; the Newton iteration then converges badly and a run can cost up to 100 times more evaluations.
+    The Jacobian only steers the Newton iteration; the error control is unchanged."""
+    def jac(t, y):
+        f0 = m.rhs(t, y, inp)
+        J = np.empty((len(y), len(y)))
+        for i, yi in enumerate(y):
+            z = y.copy()
+            z[i] += 1e-6 * max(abs(yi), 1e-2)
+            J[:, i] = (m.rhs(t, z, inp) - f0) / (z[i] - yi)
+        return J
+    return jac
+
+
 def integrate(m, inp, t_eval, max_step=5.0, nfev_max=NFEV_MAX, wall=WALL):
     """Radau with the settings of NewModel.simulate() in the scenarios (max_step 5 s, rtol 1e-7, atol 1e-9), stepped by
-    hand as solve_ivp() does, so that the output up to the last accepted step survives a failure or a stall.
+    hand as solve_ivp() does, so that the output up to the last accepted step survives a failure or a stall. The Jacobian
+    is jacobian(), not the numerical one of SciPy.
     Returns (t, Y, message or None, time reached, number of right-hand-side evaluations)."""
     t0 = time.time()
     s = Radau(lambda t, y: m.rhs(t, y, inp), 0.0, m.initial_state(), t_eval[-1], max_step=max_step, rtol=1e-7,
-              atol=1e-9)
+              atol=1e-9, jac=jacobian(m, inp))
     ts, ys, k, msg = [], [], 0, None
     while s.status == "running":
         try:
