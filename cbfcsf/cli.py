@@ -95,6 +95,9 @@ def parser():
                    "bisection; 8 processes, a few min")
     g.add_argument("--limits-extra", action="store_true", help="LE0-LE4: second part (spec 7.25): epidural pressure, "
                    "respiration, left MCA occlusion combined with MAP or PaCO2, MAP x PaCO2 grid; 8 processes, a few min")
+    g.add_argument("--production-sweeps", action="store_true", help="W1-W9: what CSF production depends on (spec 7.29): "
+                   "arterial pressure, ICP and four resistances changed one at a time, autoregulation working and blocked; "
+                   "8 processes")
     for model, flags in SMALL.items():
         p = sub.add_parser(model, help=f"checks of the {model} model", description=f"Checks of the {model} model.")
         for flag, text in flags:
@@ -118,6 +121,7 @@ def show_list():
     print(f"    --{'csf-production':<14} only: constant CSF production vs Ursino's law (spec 7.19; not in --all), about 2 min")
     print(f"    --{'limits':<14}only: limits of validity, one input swept at a time (spec 7.23; not in --all), 8 processes")
     print(f"    --{'limits-extra':<14}only: second part: epidural, respiration, occlusion + MAP/CO2, MAP x CO2 (spec 7.25)")
+    print(f"    --{'production-sweeps':<14} only: what CSF production depends on, one quantity at a time (spec 7.29), 8 processes")
     for model, flags in SMALL.items():
         print(f"python run.py {model} [flags]")
         for flag, text in flags:
@@ -143,6 +147,8 @@ def run_new(a):
         argv.append("--limits")
     if a.limits_extra:
         argv.append("--limits-extra")
+    if a.production_sweeps:
+        argv.append("--production-sweeps")
     for opt in ("etco2_csv", "etco2_unit", "cycles", "cycle_length", "barometric"):
         if getattr(a, opt) is not None:
             argv += [f"--{opt.replace('_', '-')}", getattr(a, opt)]

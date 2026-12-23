@@ -23,6 +23,7 @@ python run.py new --etco2-csv FILE ...  only: the model driven by a measured end
 python run.py new --csf-production      only: constant CSF production vs Ursino's pressure-dependent law (not in --all; ~1.5 min)
 python run.py new --limits              only: limits of validity, one input swept at a time (not in --all; ~2 min, 8 processes)
 python run.py new --limits-extra        only: second part (epidural, respiration, occlusion + MAP/CO2, MAP x CO2; ~4 min)
+python run.py new --production-sweeps   only: what CSF production depends on, one quantity at a time (~20 s, 8 processes)
 python run.py ursino --all              Ursino 2010: baseline, steal figure, node-pressure check
 python run.py vanek --all               Vanek 2015: baseline, lumbar infusion test
 python run.py stepanik --all            Stepanik: baseline, lumbar infusion test

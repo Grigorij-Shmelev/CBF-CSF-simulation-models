@@ -1,0 +1,3436 @@
+{
+ "argv": [
+  "@run.py",
+  "new",
+  "--production-sweeps"
+ ],
+ "arrays": {
+  "main:fig/00:new_model_production_sweeps.png/ax0/line0/x": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line0/y": [
+   "9ab2f9f87a9945cbce1f7ba9e511663aa25f7af0e7f0152ced37bc853401d89d",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line1/x": [
+   "b249cb02371bda675c33db12376393e4eef66d6734e372c658c4c0b658e3bf1e",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line1/y": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line2/x": [
+   "7b72afb86b35b28cdafb45ab3107ea6f2e0ad3682d1035fa918b378c3ed5a266",
+   "<f8",
+   [
+    81
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line2/y": [
+   "f84ef80754794e0657170ef1ed9634be0ea0a47bb68b866e1e3f728f07ea61e6",
+   "<f8",
+   [
+    81
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line3/x": [
+   "8009f95bef9b414a92b866908eb1c8cd3d1d1790de3794c8af9400b10ae45395",
+   "<f8",
+   [
+    17
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line3/y": [
+   "378fbe96b027e7ac25db764d8ffd4ebefcef9f3b67dffe7f31d3bf74e61d6158",
+   "<f8",
+   [
+    17
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line4/x": [
+   "8009f95bef9b414a92b866908eb1c8cd3d1d1790de3794c8af9400b10ae45395",
+   "<f8",
+   [
+    17
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax0/line4/y": [
+   "86cdfb5cd68c7d9de32a8e7721c86babb1389407a0ed00feb98741132d096a8c",
+   "<f8",
+   [
+    17
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line0/x": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line0/y": [
+   "9ab2f9f87a9945cbce1f7ba9e511663aa25f7af0e7f0152ced37bc853401d89d",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line1/x": [
+   "cab09060e4c2514a4ca14b613dc468e9de2876c86ec3c017c41d26b0f5289896",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line1/y": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line2/x": [
+   "4e5cfbef061673f3d8ec334b83f76ebf0b9d9e724cbea2fd698027b325869eca",
+   "<f8",
+   [
+    89
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line2/y": [
+   "607297150271e774854fb398f3dea5e2fc0936ade3fb0929a9a0d8b1cefd050a",
+   "<f8",
+   [
+    89
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line3/x": [
+   "1d41c27a4ced9557b1da64f7476bee0c4dbfb7140a6bdc1d692f8213b9e02ade",
+   "<f8",
+   [
+    11
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line3/y": [
+   "2686829ae5376ecc5c38f81705ceb65d768be10064bf87c2e3f36f1b03266b8f",
+   "<f8",
+   [
+    11
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line4/x": [
+   "1d41c27a4ced9557b1da64f7476bee0c4dbfb7140a6bdc1d692f8213b9e02ade",
+   "<f8",
+   [
+    11
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/line4/y": [
+   "6117b0e5e94d24c51e066d96c0401fcbb4f68ea6eb1d83420820d8716c4ebfe6",
+   "<f8",
+   [
+    11
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax1/patch0/xy": [
+   "01b827fd396c081d326d57399dc07daa312658fe7b1e74bf3ae54fc9188e21ec",
+   "<f8",
+   [
+    5,
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line0/x": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line0/y": [
+   "9ab2f9f87a9945cbce1f7ba9e511663aa25f7af0e7f0152ced37bc853401d89d",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line1/x": [
+   "a1a0085bb1886af788e16daa3c7c455b7bb2f15db6e44c76cbb83d9dc4e78e37",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line1/y": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line2/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line2/y": [
+   "d4e38964bb1815242e74a4c5b8f60cd053e3d6944f2f3f24e6eef431ec3ef91a",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line3/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax2/line3/y": [
+   "1796fcce865b2a3ddb5d91ded1981615758d09a7d3ae9a7e23ccf14543104d88",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line0/x": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line0/y": [
+   "9ab2f9f87a9945cbce1f7ba9e511663aa25f7af0e7f0152ced37bc853401d89d",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line1/x": [
+   "a1a0085bb1886af788e16daa3c7c455b7bb2f15db6e44c76cbb83d9dc4e78e37",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line1/y": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line2/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line2/y": [
+   "e9b8ca33637d2ea55206b07fc553af45e7458f99eb242e679388d2afb3403b28",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line3/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax3/line3/y": [
+   "11d24005c559a6407f7caa63e8dbb2ad53d6879ee883def20bbbfef3d9b642b2",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line0/x": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line0/y": [
+   "9ab2f9f87a9945cbce1f7ba9e511663aa25f7af0e7f0152ced37bc853401d89d",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line1/x": [
+   "a1a0085bb1886af788e16daa3c7c455b7bb2f15db6e44c76cbb83d9dc4e78e37",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line1/y": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line2/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line2/y": [
+   "91d88c9003420aa1313d4813bb14f881c767f685bc5faa2dff909ec6ba617fd6",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line3/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax4/line3/y": [
+   "6c37d11e7e03b2d9c0a2c7bffcec34ed10c4a171c87267df184f3440bfd0fc91",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line0/x": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line0/y": [
+   "9ab2f9f87a9945cbce1f7ba9e511663aa25f7af0e7f0152ced37bc853401d89d",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line1/x": [
+   "a1a0085bb1886af788e16daa3c7c455b7bb2f15db6e44c76cbb83d9dc4e78e37",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line1/y": [
+   "289166d8b463ce86492c51ca3749f2baea330d28687f55b4639462333d560005",
+   "<f8",
+   [
+    2
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line2/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line2/y": [
+   "9fc5596085540b2950d519f459a58231572e2e611adfee69761579d55329c149",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line3/x": [
+   "12a65c4946b1cf908e97a74807e6e0daf2466af5a9eaf9957b9520432ff9279e",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/00:new_model_production_sweeps.png/ax5/line3/y": [
+   "17e3b7a08516196b9267569814825fcfccbcb1653955900c130569754febf2f7",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line0/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line0/y": [
+   "04fdbb25cb56186897a592a096a75a6dee755c7df17816c12e7617c74b7591a7",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line1/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line1/y": [
+   "bc2af312a0992a2e0bc2dcde2eb079281c7daf71c5d158aab238625803e68f0b",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line10/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line10/y": [
+   "a6735c24a2fdf63b000fbaca0d4179e2db987484a1f15112ddf2857f3bdae154",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line11/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line11/y": [
+   "33d7785b0ad95c4a015800c061aa37c40fa4513536a44f08c7adb8e16875a23c",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line12/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line12/y": [
+   "bc9c17c82d07091eb63f7926d26a0dc87bad846ada09acbdf87b7b0bf47b81c5",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line13/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line13/y": [
+   "dbf6e4f9873790fd8d0ad62a3af1fdd71f42cd7ff948e0f1e7b382a07ede7f2c",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line14/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line14/y": [
+   "858608e3f4eee9e5e3a6094070d3bec62316100c9ede288b33ebdf46126e7682",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line15/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line15/y": [
+   "fcfaf57d524f9a8f7f1d3e6e8040bf6e7089baccd3e12a624299f4202add1dbc",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line16/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line16/y": [
+   "7e70b6ab95c55c7978a0eea72cd75b59a26d4a728f97d03b6aae5e7056ded31d",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line2/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line2/y": [
+   "f4f035fc288f7ddf96c64ac748ed3d1a9f528541057ee598b1e5f9482fa3b88e",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line3/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line3/y": [
+   "830ef60c2f1ee67de0c27a25ae2194cba352628bd4311df24d0c69dd9dec21ca",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line4/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line4/y": [
+   "e7bd1368d2ba3697d1e55df9f1931f44d282a92bf96d2ea3814b8231162adf35",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line5/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line5/y": [
+   "7ee2095a1d461ecf33b5ceb907ea448ca03b82a1f2212ba0451fc16572975e6e",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line6/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line6/y": [
+   "72d184bd378d0cb74fe44f2845ea955dc28f827d29db0786433376e665a4200a",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line7/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line7/y": [
+   "4d716886474707b69779b626f344cc01c4825b267d1b1b36556dbc71fd696a7c",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line8/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line8/y": [
+   "4df84e612d24f3c7fba6e385beb89bd5e30eb4fea312219912ff1c0b27704b78",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line9/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line9/y": [
+   "5c088118127d76165c0b89e3d2053553c5035ea3f99cbe98e38ec8bd8dd96033",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line0/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line0/y": [
+   "80246ce676dcbb0705ea5c72646516fe52a2f88ebb6616e05203e622e7959491",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line1/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line1/y": [
+   "37ea81998253c7e2019593488ed81539fb3a3ddfded8bc072be900c653883d4a",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line2/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line2/y": [
+   "4df84e612d24f3c7fba6e385beb89bd5e30eb4fea312219912ff1c0b27704b78",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line3/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line3/y": [
+   "0866f56c01336a275fcf404d17feb18115ca247c57baa9153e973b49931a6a14",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line4/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line4/y": [
+   "73840e10c2191f87e1783353091c85d1845fa64372a48268a0126daa1bdc786e",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line5/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line5/y": [
+   "0e4d685db7af211215de35419368d8d51399f4492e1e7ae2712b8438818c0a97",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line0/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line0/y": [
+   "037ee9e7a48a7f89b18e93defa827513a60b174af609e45202f88fb8727687d7",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line1/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line1/y": [
+   "4df84e612d24f3c7fba6e385beb89bd5e30eb4fea312219912ff1c0b27704b78",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line10/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line10/y": [
+   "4ed5b72c99d685bc0437d70eba9c5fb9c2e41516849933a18429e25b39415024",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line2/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line2/y": [
+   "f61ee066567eb7004623649797df28cc4ac14893bf308dd70d6a5e2a556ff39d",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line3/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line3/y": [
+   "a03839e1a8de45c3cc73fc611867746f947fac9b8b48df485e288b22c203bbf0",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line4/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line4/y": [
+   "cfa5dabf7e607b641048aec636e5f8028b5ae906af18841977fe17592a46ca66",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line5/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line5/y": [
+   "974cbc9deeba0aa499aeb8bbbe8ec9c433d92a34ee7654d5d8694b58da777be8",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line6/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line6/y": [
+   "f591ae8485ca0fb00eaf74b358c62091bebee2f6e8e5aea93f937b87d8eb35f3",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line7/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line7/y": [
+   "e5ea309c36d460eb05643d55391446d4a6581cb3ec36542193ad1071f01abbf8",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line8/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line8/y": [
+   "0c7110cb5e778f2f1b06c52cc0713818405dfd92e9caaa2344c1e6cfb59ef6f7",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line9/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line9/y": [
+   "299a4a9ee9cc28a34b5d820817cca3fc038c8ad893fd537c3c3c5a4b2a488965",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line0/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line0/y": [
+   "1a4531984a93b4f8557aa3802d24de761ddafddfd56f126b19606dab3601fd90",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line1/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line1/y": [
+   "d1114d9f588cc52c2647d15de746cc8a8ac10304d5356f26c57fba314bf62438",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line10/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line10/y": [
+   "5462a44d97196d1ee2173d82324134a8393138be000e94e6aa3fe98128e36059",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line11/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line11/y": [
+   "8fcc18593e3ac60dc51a2b044af940b75fdb988d5211738266c9e60eebe92fcb",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line12/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line12/y": [
+   "7a6d5a277cb7b890417ad3b5200db925a845f08ac1e59211be7bf803f7adb532",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line13/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line13/y": [
+   "290897b651ab80ac8bc6f627980c4589218c7ccb127b3f3efe8df854b79861d2",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line14/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line14/y": [
+   "f7288118ad156af6646e00b5e7a389a4a25d0207861dfdd3942219f0dd6021b0",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line15/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line15/y": [
+   "11bfde64d9305e30e9a46413f01c31a37805b5292b810618e7019d68eead6b17",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line16/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line16/y": [
+   "eb16c370d04988829f1c7f5aab286282c7e94b4339b137520af5d9315a818ff3",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line2/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line2/y": [
+   "25bde83c704cf1749b327c83c223f55c8bce26aed077b33242bdcbc4f5e5d07c",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line3/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line3/y": [
+   "bfd9dc3189896be47fda80b9d1b1843820d48eed712260af2e463774d085037d",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line4/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line4/y": [
+   "ed7d663f254eb86ee0b301ffe4d28c198bdac40199e58c70b5f4ca9d0dd92262",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line5/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line5/y": [
+   "eedc5b1ff03dd71e868b04ee08d61ef16fdbef285e16fb8120cae262446e351d",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line6/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line6/y": [
+   "f482d81d64dd0626a9e41bcfec5f2689fc0eed66246d87055015d7cb1570dafd",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line7/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line7/y": [
+   "dd77b548b810111ba66ae74bc473ace7ccf561b144e9091d4d6c00f8c4902528",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line8/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line8/y": [
+   "ce35cbff309b418857b8a43bc3adb3b4be6d26dabf0b428ff2565829085e9759",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line9/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line9/y": [
+   "66bc0e83a36abed743e9d9ace9d22c4750152a1e9d34627d9b4f0dbc9cc63720",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line0/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line0/y": [
+   "1136f6e6c7fd89a8c9a660d031ee71ad286189adaed975d28eaef8ce21a06068",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line1/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line1/y": [
+   "fda591ace58d0765475506057fc045764207534fff6fa0339f03472a6345af06",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line2/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line2/y": [
+   "ce35cbff309b418857b8a43bc3adb3b4be6d26dabf0b428ff2565829085e9759",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line3/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line3/y": [
+   "c7f990e7e93863f50b5166f82c7171f06aac03e47aa6ed02efc8544d4c5a75c4",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line4/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line4/y": [
+   "a37149700668be811015d923597f9fb19804ffa89b5083c0489f8cb167ae9992",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line5/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line5/y": [
+   "5529044e435dd57fa1aca1aa33bbc4ade0f09d02dd8c1727caf414da28050623",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line0/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line0/y": [
+   "d9efe47f78e0c800d015264e3a0c3502dbc0150ed72581c188dcc1a84fe91b90",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line1/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line1/y": [
+   "ce35cbff309b418857b8a43bc3adb3b4be6d26dabf0b428ff2565829085e9759",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line10/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line10/y": [
+   "b9771436d75981c5649b8cd666a5ad4d35934883ea1a000a88672d17f8d560ab",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line2/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line2/y": [
+   "c5684d401e15c24b87ef54d10fa93dbe633f7e4601c2ff1add427eee74f82694",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line3/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line3/y": [
+   "5644f41e2fcff94ff8a826dbdf6a7709b5d20f8bd796bc930feb3a8ec4338f68",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line4/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line4/y": [
+   "0c89e4957d7c995ed6ff4b9e6de01a3ac7079cd5ac8c44fc9f942fad7532ea18",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line5/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line5/y": [
+   "98027e9b89c754ac23b3a38885282c9c39509e1ccd0b4bf907c784efb4c077e9",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line6/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line6/y": [
+   "b8335549f87efd5936b8437fce6adbacdde867779e16dc6c0f4c527e1578f909",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line7/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line7/y": [
+   "e7e0434e0caa8b968bb4e3762f6863718c83c7627c34a5366766269ddbf8bc69",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line8/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line8/y": [
+   "e7601fce3de3f10889ed005b837aaa8ed03c1525a9a6d70358d92676cc514359",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line9/x": [
+   "b9b81eca835ada8787c378448fce614ca0dcaa0037e47ce9d4116c324ea3d1f6",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line9/y": [
+   "3b090ee4d20e326b3ff5bdc16bcbcfee104c7201859eb25a4d46b007f6358f99",
+   "<f8",
+   [
+    745
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax6/coll0/offsets": [
+   "cca7be044d86d6e5f0dbcb8f8960ca5efd7e62f46a4e972e2cd70f3414e7224a",
+   "<f8",
+   [
+    1,
+    2
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax6/coll1/offsets": [
+   "cca7be044d86d6e5f0dbcb8f8960ca5efd7e62f46a4e972e2cd70f3414e7224a",
+   "<f8",
+   [
+    1,
+    2
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax7/coll0/offsets": [
+   "cca7be044d86d6e5f0dbcb8f8960ca5efd7e62f46a4e972e2cd70f3414e7224a",
+   "<f8",
+   [
+    1,
+    2
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax7/coll1/offsets": [
+   "cca7be044d86d6e5f0dbcb8f8960ca5efd7e62f46a4e972e2cd70f3414e7224a",
+   "<f8",
+   [
+    1,
+    2
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax8/coll0/offsets": [
+   "cca7be044d86d6e5f0dbcb8f8960ca5efd7e62f46a4e972e2cd70f3414e7224a",
+   "<f8",
+   [
+    1,
+    2
+   ]
+  ],
+  "main:fig/01:new_model_production_sweeps_time.png/ax8/coll1/offsets": [
+   "cca7be044d86d6e5f0dbcb8f8960ca5efd7e62f46a4e972e2cd70f3414e7224a",
+   "<f8",
+   [
+    1,
+    2
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line0/x": [
+   "7297eb3ccd094ec7b5f5678acea14d8fc21c3bc91733f36cbc2e62fb45fa80fa",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line0/y": [
+   "c263c6b94e06119a22fe7e1a13e771b50a1d9d2f8202137b38f237c39e01e750",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line1/x": [
+   "7297eb3ccd094ec7b5f5678acea14d8fc21c3bc91733f36cbc2e62fb45fa80fa",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line1/y": [
+   "7ad741ca922daf8a28264e06a2fbff3b6317c0b6d1bcfb2c74228bc377b2d27a",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line2/x": [
+   "2dfd4abbc6256c55ac8cd32838add3d7dc164a5fb1807f2ef15e9ee8a10698b1",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line2/y": [
+   "b7fa30259f657b7c23e00a7605088a6daa3c01071365ec5cd0fda02662a0b12d",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line3/x": [
+   "2dfd4abbc6256c55ac8cd32838add3d7dc164a5fb1807f2ef15e9ee8a10698b1",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line3/y": [
+   "85b8cd7008f74d4afefadfa05d93e2f3b0b9a017cbc6f664e5537a1490dae677",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line4/x": [
+   "197cc275aeb1c6087f9a63603242469ffa0b47ab52358952d06da0757d137810",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line4/y": [
+   "cd3095570caa4134898d5d4e07cb5933647250e39c9a5baf292dcc984954a7d1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line5/x": [
+   "197cc275aeb1c6087f9a63603242469ffa0b47ab52358952d06da0757d137810",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax0/line5/y": [
+   "cf0624de33e06d4c929ec098da05b2e654f91ee025eb067f6ee07330650d1d7f",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line0/x": [
+   "1cfc9e485cc805a62288a28eddec60d7e90122151e04fb0697eae0d27c6c2141",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line0/y": [
+   "c263c6b94e06119a22fe7e1a13e771b50a1d9d2f8202137b38f237c39e01e750",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line1/x": [
+   "ed51edbc33cd63502db8505305fa280b3e93c6e75ebf7c3a3a752ff595e8fe3e",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line1/y": [
+   "7ad741ca922daf8a28264e06a2fbff3b6317c0b6d1bcfb2c74228bc377b2d27a",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line2/x": [
+   "b5982fa90e5484b11f2a5ecb4938fea91fa65c23f43c44483dda10f4079a1350",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line2/y": [
+   "b7fa30259f657b7c23e00a7605088a6daa3c01071365ec5cd0fda02662a0b12d",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line3/x": [
+   "7ba66fc5bd198eb5c16c141831f9a8f60d39aefd93c88feef26c3dcd5b91abaf",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line3/y": [
+   "85b8cd7008f74d4afefadfa05d93e2f3b0b9a017cbc6f664e5537a1490dae677",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line4/x": [
+   "603aaee2736f91a841b4acf446600143f51aaa0b3f3941119d1061b1a88741ba",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line4/y": [
+   "cd3095570caa4134898d5d4e07cb5933647250e39c9a5baf292dcc984954a7d1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line5/x": [
+   "4a6a6e9839d2e77f9b790ca12b76c3af7f21c99cdea4a26f5f48b41aa46f3dc1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax1/line5/y": [
+   "cf0624de33e06d4c929ec098da05b2e654f91ee025eb067f6ee07330650d1d7f",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line0/x": [
+   "5f3b4d40aeadd2b69693f0eb31873ba5e30580bf7fc997941a3f8966355eea5d",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line0/y": [
+   "c263c6b94e06119a22fe7e1a13e771b50a1d9d2f8202137b38f237c39e01e750",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line1/x": [
+   "10a71b7ef50c98d810e0613a2108361afe1e948c71b9ea29e8437c68a1b9d1f2",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line1/y": [
+   "7ad741ca922daf8a28264e06a2fbff3b6317c0b6d1bcfb2c74228bc377b2d27a",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line2/x": [
+   "377e4d9f58749e48eab9ea2bae02a82aef144dfba27dc5d015f940ff999d189a",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line2/y": [
+   "b7fa30259f657b7c23e00a7605088a6daa3c01071365ec5cd0fda02662a0b12d",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line3/x": [
+   "c60cd194ee343f158f125a161de1861c32e927aa5bc92d335478ba583d42f189",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line3/y": [
+   "85b8cd7008f74d4afefadfa05d93e2f3b0b9a017cbc6f664e5537a1490dae677",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line4/x": [
+   "dd3cdcf6ae56bdc6aab07425119de9afb4a5d827b2a03bd5beef2480b0e4f38a",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line4/y": [
+   "cd3095570caa4134898d5d4e07cb5933647250e39c9a5baf292dcc984954a7d1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line5/x": [
+   "9c5930d8b1d395ed3c6298574403b853dbab21622a6c3062180c4d0423eea6c1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax2/line5/y": [
+   "cf0624de33e06d4c929ec098da05b2e654f91ee025eb067f6ee07330650d1d7f",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line0/x": [
+   "73f63bf4226f3152d91386de0de34e5ea933f2023ed80c3025cdd0df9da23c07",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line0/y": [
+   "c263c6b94e06119a22fe7e1a13e771b50a1d9d2f8202137b38f237c39e01e750",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line1/x": [
+   "80b043ae7a7457e2efdbf1029f1fd6d1b2fc0da1450b282c6c1186795ff65655",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line1/y": [
+   "7ad741ca922daf8a28264e06a2fbff3b6317c0b6d1bcfb2c74228bc377b2d27a",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line2/x": [
+   "cfb3b2e23f8d56d43e9a98296a14d7930f68b2e9dc76b76b5ca29f5e4203ff64",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line2/y": [
+   "b7fa30259f657b7c23e00a7605088a6daa3c01071365ec5cd0fda02662a0b12d",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line3/x": [
+   "c6d5566b25b853fb8a659b0e0421ff357145ff03e1005c76156e633c14a61cd9",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line3/y": [
+   "85b8cd7008f74d4afefadfa05d93e2f3b0b9a017cbc6f664e5537a1490dae677",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line4/x": [
+   "4815de66488304b95acd218b402539ce971dacabb33e9454a91b6d12913ab5dd",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line4/y": [
+   "cd3095570caa4134898d5d4e07cb5933647250e39c9a5baf292dcc984954a7d1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line5/x": [
+   "eec40805be53a0a234a2e369e1f3d6e55380855460961b06b1489e7a592ac6a8",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax3/line5/y": [
+   "cf0624de33e06d4c929ec098da05b2e654f91ee025eb067f6ee07330650d1d7f",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line0/x": [
+   "c922533348c03d128f8e9bf85d43f245129e3acbd5e75b44fa2d3a67ee41f428",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line0/y": [
+   "c263c6b94e06119a22fe7e1a13e771b50a1d9d2f8202137b38f237c39e01e750",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line1/x": [
+   "e81ed7118aa7443a0ae41d91369847b8b17a1a1c2f9453c6b22dedab90255455",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line1/y": [
+   "7ad741ca922daf8a28264e06a2fbff3b6317c0b6d1bcfb2c74228bc377b2d27a",
+   "<f8",
+   [
+    28
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line2/x": [
+   "2aeab0a5588ba70f406a925dcee3e1b228d204f94dd7eda285791f67330eee32",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line2/y": [
+   "b7fa30259f657b7c23e00a7605088a6daa3c01071365ec5cd0fda02662a0b12d",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line3/x": [
+   "0635df8913031a2ff3b7fdea500adea5d97602789338b9c1b4a72772b23538b1",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line3/y": [
+   "85b8cd7008f74d4afefadfa05d93e2f3b0b9a017cbc6f664e5537a1490dae677",
+   "<f8",
+   [
+    18
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line4/x": [
+   "4e7d45384994f62a62a0f88684a8afa1181a2afd7102e210e6d7cea0833b5989",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line4/y": [
+   "cd3095570caa4134898d5d4e07cb5933647250e39c9a5baf292dcc984954a7d1",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line5/x": [
+   "0eb71b5a87847e79bde04d9644696ba15988bc230aa48db04d8ba68388132ca4",
+   "<f8",
+   [
+    6
+   ]
+  ],
+  "main:fig/02:new_model_production_correlation.png/ax4/line5/y": [
+   "cf0624de33e06d4c929ec098da05b2e654f91ee025eb067f6ee07330650d1d7f",
+   "<f8",
+   [
+    6
+   ]
+  ]
+ },
+ "files": {
+  "new_model_production_correlation.png": "e54ef02e184c591ab820809537c6ecb1e373e3d5633709f07c093df1f0314888",
+  "new_model_production_sweeps.png": "322c3200ebe3129b9f7d10441c4614b80af1e9e81c16b7ba9f6bb4a6e8974d2f",
+  "new_model_production_sweeps_time.png": "1bb416dd52e84c2fc33ea35c52db4e5b3fc4a7633699dea17efd4200109c7af4"
+ },
+ "id": "new.production_sweeps",
+ "rc": 0,
+ "runtime_s": 17.6,
+ "texts": {
+  "main:fig/00:new_model_production_sweeps.png/ax0/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [
+    "rest: 550 mL/day"
+   ],
+   "title": [
+    "mean arterial pressure P_a",
+    "",
+    ""
+   ],
+   "xlabel": "[mmHg]",
+   "ylabel": "CSF production [mL/day]"
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax0/line0/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax0/line1/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax0/line2/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "vessels rigid (formula, proportional to CPP)",
+   "ls": "--",
+   "lw": 1.5,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax0/line3/style": {
+   "alpha": null,
+   "color": "#257de0ff",
+   "label": "autoregulation working",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "o",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax0/line4/style": {
+   "alpha": null,
+   "color": "#f47230ff",
+   "label": "autoregulation blocked",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "s",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [
+    "ICP below the\nsinus pressure"
+   ],
+   "title": [
+    "ICP, set by infusion or withdrawal",
+    "",
+    ""
+   ],
+   "xlabel": "[mmHg]",
+   "ylabel": ""
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/line0/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/line1/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/line2/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "vessels rigid (formula, proportional to CPP)",
+   "ls": "--",
+   "lw": 1.5,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/line3/style": {
+   "alpha": null,
+   "color": "#257de0ff",
+   "label": "autoregulation working",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "o",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/line4/style": {
+   "alpha": null,
+   "color": "#f47230ff",
+   "label": "autoregulation blocked",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "s",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax1/patch0/style": {
+   "fc": "#efefefff",
+   "label": "",
+   "type": "Rectangle"
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax2/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "arteriolar resistance",
+    "",
+    ""
+   ],
+   "xlabel": "[x rest]",
+   "ylabel": ""
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax2/line0/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax2/line1/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax2/line2/style": {
+   "alpha": null,
+   "color": "#257de0ff",
+   "label": "autoregulation working",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "o",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax2/line3/style": {
+   "alpha": null,
+   "color": "#f47230ff",
+   "label": "autoregulation blocked",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "s",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax3/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "venous resistance (R_pv, R_vs1)",
+    "",
+    ""
+   ],
+   "xlabel": "[x rest]",
+   "ylabel": ""
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax3/line0/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax3/line1/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax3/line2/style": {
+   "alpha": null,
+   "color": "#257de0ff",
+   "label": "autoregulation working",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "o",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax3/line3/style": {
+   "alpha": null,
+   "color": "#f47230ff",
+   "label": "autoregulation blocked",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "s",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax4/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "CSF formation resistance R_f",
+    "",
+    ""
+   ],
+   "xlabel": "[x rest]",
+   "ylabel": ""
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax4/line0/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax4/line1/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax4/line2/style": {
+   "alpha": null,
+   "color": "#257de0ff",
+   "label": "autoregulation working",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "o",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax4/line3/style": {
+   "alpha": null,
+   "color": "#f47230ff",
+   "label": "autoregulation blocked",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "s",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax5/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "CSF outflow resistance R_out",
+    "",
+    ""
+   ],
+   "xlabel": "[x rest]",
+   "ylabel": ""
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax5/line0/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax5/line1/style": {
+   "alpha": null,
+   "color": "#b0b0b0ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 1.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax5/line2/style": {
+   "alpha": null,
+   "color": "#257de0ff",
+   "label": "autoregulation working",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "o",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/ax5/line3/style": {
+   "alpha": null,
+   "color": "#f47230ff",
+   "label": "autoregulation blocked",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "s",
+   "ms": 5.0,
+   "zorder": 3.0
+  },
+  "main:fig/00:new_model_production_sweeps.png/figure": {
+   "size": [
+    16.0,
+    6.4
+   ],
+   "suptitle": "New model, filtration-driven CSF production (Ursino & Giannessi 2010, Eq. 2): steady production when one quantity is changed"
+  },
+  "main:fig/00:new_model_production_sweeps.png/png_sha256": "322c3200ebe3129b9f7d10441c4614b80af1e9e81c16b7ba9f6bb4a6e8974d2f",
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "mean arterial pressure P_a\nautoregulation working",
+    "",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": "CSF production [mL/day]"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line0/style": {
+   "alpha": null,
+   "color": "#0f4a96ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line1/style": {
+   "alpha": null,
+   "color": "#235ca4ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line10/style": {
+   "alpha": null,
+   "color": "#e79c9cff",
+   "label": "_child10",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line11/style": {
+   "alpha": null,
+   "color": "#db8687ff",
+   "label": "_child11",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line12/style": {
+   "alpha": null,
+   "color": "#d07272ff",
+   "label": "_child12",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line13/style": {
+   "alpha": null,
+   "color": "#c35d5eff",
+   "label": "_child13",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line14/style": {
+   "alpha": null,
+   "color": "#b84949ff",
+   "label": "_child14",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line15/style": {
+   "alpha": null,
+   "color": "#ac3334ff",
+   "label": "_child15",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line16/style": {
+   "alpha": null,
+   "color": "#a01f20ff",
+   "label": "_child16",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line2/style": {
+   "alpha": null,
+   "color": "#386eb2ff",
+   "label": "_child2",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line3/style": {
+   "alpha": null,
+   "color": "#4c80bfff",
+   "label": "_child3",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line4/style": {
+   "alpha": null,
+   "color": "#6092ceff",
+   "label": "_child4",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line5/style": {
+   "alpha": null,
+   "color": "#74a4dbff",
+   "label": "_child5",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line6/style": {
+   "alpha": null,
+   "color": "#89b6e9ff",
+   "label": "_child6",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line7/style": {
+   "alpha": null,
+   "color": "#9dc8f7ff",
+   "label": "_child7",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line8/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "_child8",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax0/line9/style": {
+   "alpha": null,
+   "color": "#f3b0b0ff",
+   "label": "_child9",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "arteriolar resistance\nautoregulation working",
+    "",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line0/style": {
+   "alpha": null,
+   "color": "#0f4a96ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line1/style": {
+   "alpha": null,
+   "color": "#9dc8f7ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line2/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "_child2",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line3/style": {
+   "alpha": null,
+   "color": "#f3b0b0ff",
+   "label": "_child3",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line4/style": {
+   "alpha": null,
+   "color": "#c96768ff",
+   "label": "_child4",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax1/line5/style": {
+   "alpha": null,
+   "color": "#a01f20ff",
+   "label": "_child5",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "ICP, set by infusion or withdrawal\nautoregulation working",
+    "",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line0/style": {
+   "alpha": null,
+   "color": "#0f4a96ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line1/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line10/style": {
+   "alpha": null,
+   "color": "#a01f20ff",
+   "label": "_child10",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line2/style": {
+   "alpha": null,
+   "color": "#f3b0b0ff",
+   "label": "_child2",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line3/style": {
+   "alpha": null,
+   "color": "#e99e9eff",
+   "label": "_child3",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line4/style": {
+   "alpha": null,
+   "color": "#de8c8cff",
+   "label": "_child4",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line5/style": {
+   "alpha": null,
+   "color": "#d4797aff",
+   "label": "_child5",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line6/style": {
+   "alpha": null,
+   "color": "#c96768ff",
+   "label": "_child6",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line7/style": {
+   "alpha": null,
+   "color": "#bf5556ff",
+   "label": "_child7",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line8/style": {
+   "alpha": null,
+   "color": "#b54344ff",
+   "label": "_child8",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax2/line9/style": {
+   "alpha": null,
+   "color": "#aa3132ff",
+   "label": "_child9",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "mean arterial pressure P_a\nautoregulation blocked",
+    "",
+    ""
+   ],
+   "xlabel": "time after the start of the change [min]",
+   "ylabel": "CSF production [mL/day]"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line0/style": {
+   "alpha": null,
+   "color": "#0f4a96ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line1/style": {
+   "alpha": null,
+   "color": "#235ca4ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line10/style": {
+   "alpha": null,
+   "color": "#e79c9cff",
+   "label": "_child10",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line11/style": {
+   "alpha": null,
+   "color": "#db8687ff",
+   "label": "_child11",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line12/style": {
+   "alpha": null,
+   "color": "#d07272ff",
+   "label": "_child12",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line13/style": {
+   "alpha": null,
+   "color": "#c35d5eff",
+   "label": "_child13",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line14/style": {
+   "alpha": null,
+   "color": "#b84949ff",
+   "label": "_child14",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line15/style": {
+   "alpha": null,
+   "color": "#ac3334ff",
+   "label": "_child15",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line16/style": {
+   "alpha": null,
+   "color": "#a01f20ff",
+   "label": "_child16",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line2/style": {
+   "alpha": null,
+   "color": "#386eb2ff",
+   "label": "_child2",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line3/style": {
+   "alpha": null,
+   "color": "#4c80bfff",
+   "label": "_child3",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line4/style": {
+   "alpha": null,
+   "color": "#6092ceff",
+   "label": "_child4",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line5/style": {
+   "alpha": null,
+   "color": "#74a4dbff",
+   "label": "_child5",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line6/style": {
+   "alpha": null,
+   "color": "#89b6e9ff",
+   "label": "_child6",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line7/style": {
+   "alpha": null,
+   "color": "#9dc8f7ff",
+   "label": "_child7",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line8/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "_child8",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax3/line9/style": {
+   "alpha": null,
+   "color": "#f3b0b0ff",
+   "label": "_child9",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "arteriolar resistance\nautoregulation blocked",
+    "",
+    ""
+   ],
+   "xlabel": "time after the start of the change [min]",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line0/style": {
+   "alpha": null,
+   "color": "#0f4a96ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line1/style": {
+   "alpha": null,
+   "color": "#9dc8f7ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line2/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "_child2",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line3/style": {
+   "alpha": null,
+   "color": "#f3b0b0ff",
+   "label": "_child3",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line4/style": {
+   "alpha": null,
+   "color": "#c96768ff",
+   "label": "_child4",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax4/line5/style": {
+   "alpha": null,
+   "color": "#a01f20ff",
+   "label": "_child5",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "ICP, set by infusion or withdrawal\nautoregulation blocked",
+    "",
+    ""
+   ],
+   "xlabel": "time after the start of the change [min]",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line0/style": {
+   "alpha": null,
+   "color": "#0f4a96ff",
+   "label": "_child0",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line1/style": {
+   "alpha": null,
+   "color": "#666666ff",
+   "label": "_child1",
+   "ls": "-",
+   "lw": 2.0,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 3.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line10/style": {
+   "alpha": null,
+   "color": "#a01f20ff",
+   "label": "_child10",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line2/style": {
+   "alpha": null,
+   "color": "#f3b0b0ff",
+   "label": "_child2",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line3/style": {
+   "alpha": null,
+   "color": "#e99e9eff",
+   "label": "_child3",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line4/style": {
+   "alpha": null,
+   "color": "#de8c8cff",
+   "label": "_child4",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line5/style": {
+   "alpha": null,
+   "color": "#d4797aff",
+   "label": "_child5",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line6/style": {
+   "alpha": null,
+   "color": "#c96768ff",
+   "label": "_child6",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line7/style": {
+   "alpha": null,
+   "color": "#bf5556ff",
+   "label": "_child7",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line8/style": {
+   "alpha": null,
+   "color": "#b54344ff",
+   "label": "_child8",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax5/line9/style": {
+   "alpha": null,
+   "color": "#aa3132ff",
+   "label": "_child9",
+   "ls": "-",
+   "lw": 1.6,
+   "marker": "None",
+   "ms": 6.0,
+   "zorder": 2.0
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax6/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "function"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "[mmHg]",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax6/coll0/style": {
+   "label": "_child0",
+   "type": "LineCollection"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax6/coll1/style": {
+   "label": "_child1",
+   "type": "QuadMesh"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax7/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "function"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "[x rest]",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax7/coll0/style": {
+   "label": "_child0",
+   "type": "LineCollection"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax7/coll1/style": {
+   "label": "_child1",
+   "type": "QuadMesh"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax8/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "function"
+   ],
+   "texts": [],
+   "title": [
+    "",
+    "[mmHg]",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": ""
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax8/coll0/style": {
+   "label": "_child0",
+   "type": "LineCollection"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/ax8/coll1/style": {
+   "label": "_child1",
+   "type": "QuadMesh"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/figure": {
+   "size": [
+    15.0,
+    8.0
+   ],
+   "suptitle": "New model, filtration-driven CSF production: production over time, one curve per step (the change starts at 0 min; at ICP 5 mmHg the steady state takes hours)"
+  },
+  "main:fig/01:new_model_production_sweeps_time.png/png_sha256": "1bb416dd52e84c2fc33ea35c52db4e5b3fc4a7633699dea17efd4200109c7af4",
+  "main:fig/02:new_model_production_correlation.png/ax0/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "r\u00b2 = 0.31 (all)   r\u00b2 = 0.35 (without R_f)",
+    "",
+    ""
+   ],
+   "xlabel": "P_a [mmHg]",
+   "ylabel": "CSF production [mL/day]"
+  },
+  "main:fig/02:new_model_production_correlation.png/ax0/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "_child0",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax0/line1/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "_child1",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax0/line2/style": {
+   "alpha": null,
+   "color": "#2ca02cff",
+   "label": "_child2",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax0/line3/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "_child3",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax0/line4/style": {
+   "alpha": null,
+   "color": "#9467bdff",
+   "label": "_child4",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax0/line5/style": {
+   "alpha": null,
+   "color": "#8c564bff",
+   "label": "_child5",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "r\u00b2 = 0.09 (all)   r\u00b2 = 0.12 (without R_f)",
+    "",
+    ""
+   ],
+   "xlabel": "ICP [mmHg]",
+   "ylabel": ""
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "_child0",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/line1/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "_child1",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/line2/style": {
+   "alpha": null,
+   "color": "#2ca02cff",
+   "label": "_child2",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/line3/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "_child3",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/line4/style": {
+   "alpha": null,
+   "color": "#9467bdff",
+   "label": "_child4",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax1/line5/style": {
+   "alpha": null,
+   "color": "#8c564bff",
+   "label": "_child5",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "r\u00b2 = 0.43 (all)   r\u00b2 = 0.51 (without R_f)",
+    "",
+    ""
+   ],
+   "xlabel": "CPP = P_a - ICP [mmHg]",
+   "ylabel": ""
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "_child0",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/line1/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "_child1",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/line2/style": {
+   "alpha": null,
+   "color": "#2ca02cff",
+   "label": "_child2",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/line3/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "_child3",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/line4/style": {
+   "alpha": null,
+   "color": "#9467bdff",
+   "label": "_child4",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax2/line5/style": {
+   "alpha": null,
+   "color": "#8c564bff",
+   "label": "_child5",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "r\u00b2 = 0.68 (all)   r\u00b2 = 0.79 (without R_f)",
+    "",
+    ""
+   ],
+   "xlabel": "CBF [% of rest]",
+   "ylabel": "CSF production [mL/day]"
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "_child0",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/line1/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "_child1",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/line2/style": {
+   "alpha": null,
+   "color": "#2ca02cff",
+   "label": "_child2",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/line3/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "_child3",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/line4/style": {
+   "alpha": null,
+   "color": "#9467bdff",
+   "label": "_child4",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax3/line5/style": {
+   "alpha": null,
+   "color": "#8c564bff",
+   "label": "_child5",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/axes": {
+   "legend": null,
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [],
+   "title": [
+    "r\u00b2 = 0.84 (all)   r\u00b2 = 1.00 (without R_f)",
+    "",
+    ""
+   ],
+   "xlabel": "P_c - P_1 [mmHg]",
+   "ylabel": ""
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/line0/style": {
+   "alpha": null,
+   "color": "#1f77b4ff",
+   "label": "_child0",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/line1/style": {
+   "alpha": null,
+   "color": "#ff7f0eff",
+   "label": "_child1",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "o",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/line2/style": {
+   "alpha": null,
+   "color": "#2ca02cff",
+   "label": "_child2",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/line3/style": {
+   "alpha": null,
+   "color": "#d62728ff",
+   "label": "_child3",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "s",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/line4/style": {
+   "alpha": null,
+   "color": "#9467bdff",
+   "label": "_child4",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax4/line5/style": {
+   "alpha": null,
+   "color": "#8c564bff",
+   "label": "_child5",
+   "ls": "None",
+   "lw": 1.5,
+   "marker": "^",
+   "ms": 7.0,
+   "zorder": 3.0
+  },
+  "main:fig/02:new_model_production_correlation.png/ax5/axes": {
+   "legend": [
+    "P_a and ICP sweeps",
+    "arteriolar, venous, outflow R",
+    "formation resistance R_f",
+    "filled: autoregulation working",
+    "open: autoregulation blocked"
+   ],
+   "scale": [
+    "linear",
+    "linear"
+   ],
+   "texts": [
+    "Every point is one run in which a single quantity was changed.\nP_c - P_1 over R_f is the production equation itself, so its\nr\u00b2 = 1 without the R_f points is built in, not a finding.\nThe other r\u00b2 values depend on the chosen grid.\nThis describes the model, not physiology."
+   ],
+   "title": [
+    "",
+    "",
+    ""
+   ],
+   "xlabel": "",
+   "ylabel": ""
+  },
+  "main:fig/02:new_model_production_correlation.png/figure": {
+   "size": [
+    14.0,
+    8.4
+   ],
+   "suptitle": "New model, filtration-driven CSF production: steady production of all 104 runs against five quantities"
+  },
+  "main:fig/02:new_model_production_correlation.png/png_sha256": "e54ef02e184c591ab820809537c6ecb1e373e3d5633709f07c093df1f0314888"
+ },
+ "variant": "new",
+ "workers": {
+  "count": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+}

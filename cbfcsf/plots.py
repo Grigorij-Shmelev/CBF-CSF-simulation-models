@@ -363,3 +363,134 @@ def plot_limits_extra(panels, gmap, path, title):
     axes.ravel()[5].axis("off")
     fig.suptitle(title, fontsize=10)
     fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
+
+
+# ---- sweeps of CSF production (spec 7.29) ------------------------------------------------------------------------------------
+_INK, _INK2, _GRID = "#191919", "#666666", "#e4e4e4"
+_BLUE, _ORANGE, _AQUA = "#257de0", "#f47230", "#00b894"          # palette validated for colour-vision deficiency
+_STATE_STYLE = {"working": dict(color=_BLUE, marker="o", label="autoregulation working"),
+                "blocked": dict(color=_ORANGE, marker="s", label="autoregulation blocked")}
+
+
+def _clean(a):
+    a.grid(color=_GRID, lw=0.8)
+    a.set_axisbelow(True)
+    for side in ("top", "right"):
+        a.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        a.spines[side].set_color("#b0b0b0")
+    a.tick_params(colors=_INK2, labelsize=8)
+
+
+def plot_production_sweeps(curves, rigid, kinds, rest, day, pvs, path, title):
+    """Spec 7.29, the three graphs: P_a, ICP, resistances (four small panels). curves: {(kind, state): (x, mL/day)};
+    rigid: {kind: (x, mL/day)} for vessels that do not react; kinds: {kind: (label, unit)}; rest: resting x of P_a and ICP;
+    day: resting production [mL/day]; pvs: sinus pressure [mmHg]."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(16, 6.4))
+    outer = fig.add_gridspec(1, 3, width_ratios=(1, 1, 1.25), left=0.05, right=0.99, top=0.80, bottom=0.10, wspace=0.17)
+    small = outer[2].subgridspec(2, 2, wspace=0.08, hspace=0.42)
+    axes = {"Pa": fig.add_subplot(outer[0]), "ICP": fig.add_subplot(outer[1])}
+    for i, k in enumerate(("art", "ven", "form", "out")):
+        axes[k] = fig.add_subplot(small[i // 2, i % 2])
+    for k, a in axes.items():
+        big = k in rigid
+        _clean(a)
+        a.axhline(day, color="#b0b0b0", lw=1.0, zorder=1)
+        a.axvline(rest.get(k, 1.0), color="#b0b0b0", lw=1.0, zorder=1)
+        if big:
+            a.plot(*rigid[k], color=_INK2, ls=(0, (6, 4)), lw=1.5, label="vessels rigid (formula, proportional to CPP)", zorder=2)
+        for st, style in _STATE_STYLE.items():
+            a.plot(*curves[(k, st)], lw=2, ms=6 if big else 5, mec="white", mew=0.8, zorder=3, **style)
+        a.set_ylim(0, 1300)
+        label, unit = kinds[k]
+        a.set_title(label, fontsize=11 if big else 9, color=_INK, loc="left")
+        a.set_xlabel(f"[{unit}]", fontsize=9 if big else 8, color=_INK2)
+        if not big and k in ("ven", "out"):
+            a.tick_params(labelleft=False)
+    axes["Pa"].set_ylabel("CSF production [mL/day]", color=_INK2)
+    axes["ICP"].axvspan(3.0, pvs, color="#efefef", lw=0, zorder=0)
+    axes["ICP"].set_xlim(3.0, 52.0)
+    axes["ICP"].annotate("ICP below the\nsinus pressure", (pvs - 0.4, 900), (10, 1050), fontsize=8, color=_INK2,
+                         arrowprops=dict(arrowstyle="-", color="#b0b0b0"))
+    axes["Pa"].annotate(f"rest: {day:.0f} mL/day", (62, day), (0, 4), textcoords="offset points", fontsize=8, color=_INK2)
+    h, lab = axes["Pa"].get_legend_handles_labels()
+    fig.legend(h[1:] + h[:1], lab[1:] + lab[:1], loc="upper left", bbox_to_anchor=(0.045, 0.93), ncol=3, frameon=False, fontsize=10)
+    fig.suptitle(title, x=0.05, ha="left", fontsize=12, color=_INK)
+    fig.savefig(path, dpi=140); plt.close(fig)
+
+
+def plot_production_time(runs, kinds, path, title):
+    """Spec 7.29: production over time, one curve per step. runs: {(kind, state): [(value, t [s], mL/day), ...]};
+    kinds: {kind: ((label, unit), resting value)}. Blue: below the resting value, red: above, grey: rest."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.colors import BoundaryNorm, LinearSegmentedColormap, ListedColormap
+    below = LinearSegmentedColormap.from_list("below", ("#9dc8f7", "#0f4a96"))
+    above = LinearSegmentedColormap.from_list("above", ("#f3b0b0", "#a01f20"))
+    fig, axes = plt.subplots(2, len(kinds), figsize=(15, 8), sharex=True, sharey=True, layout="constrained")
+    for j, (kind, ((label, unit), rest)) in enumerate(kinds.items()):
+        vals = [v for v, _, _ in runs[(kind, "working")]]
+        n_lo, n_hi = sum(v < rest for v in vals), sum(v > rest for v in vals)
+        col = ([below(1.0 - i / max(n_lo - 1, 1)) for i in range(n_lo)] + [_INK2]
+               + [above(i / max(n_hi - 1, 1)) for i in range(n_hi)])
+        for i, st in enumerate(("working", "blocked")):
+            a = axes[i, j]
+            _clean(a)
+            for c, (v, t, q) in zip(col, runs[(kind, st)]):
+                a.plot(t / 60.0, q, color=c, lw=2.0 if v == rest else 1.6, zorder=3 if v == rest else 2)
+            a.set_xlim(-2, 60)
+            a.set_ylim(0, 1300)
+            a.set_title(f"{label}\nautoregulation {st}", fontsize=10, color=_INK, loc="left")
+            if i == 1:
+                a.set_xlabel("time after the start of the change [min]", fontsize=9, color=_INK2)
+            if j == 0:
+                a.set_ylabel("CSF production [mL/day]", fontsize=9, color=_INK2)
+        sm = ScalarMappable(BoundaryNorm(range(len(vals) + 1), len(vals)), ListedColormap(col))
+        cb = fig.colorbar(sm, ax=axes[:, j], shrink=0.7, pad=0.01, aspect=35, ticks=[i + 0.5 for i in range(len(vals))])
+        cb.ax.set_yticklabels([f"{v:g}" if v != rest else f"{v:.4g} (rest)" for v in vals], fontsize=7, color=_INK2)
+        cb.ax.tick_params(length=0)
+        cb.outline.set_visible(False)
+        cb.ax.set_title(f"[{unit}]", fontsize=8, color=_INK2)
+    fig.suptitle(title, fontsize=12, color=_INK, x=0.01, ha="left")
+    fig.savefig(path, dpi=140); plt.close(fig)
+
+
+def plot_production_correlation(points, against, r2, day, path, title):
+    """Spec 7.29: production of every run against each quantity. points: {group: [run, ...]} (at most three groups);
+    against: {key of the run: axis label}; r2: {point set: {key: r^2}}. Filled: autoregulation working, open: blocked."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    fig, axes = plt.subplots(2, 3, figsize=(14, 8.4), sharey=True, layout="constrained")
+    marks = dict(zip(points, ((_BLUE, "o"), (_ORANGE, "s"), (_AQUA, "^"))))
+    for a, (key, label) in zip(axes.ravel(), against.items()):
+        _clean(a)
+        for g, rows in points.items():
+            c, mk = marks[g]
+            for st in ("working", "blocked"):
+                sel = [r for r in rows if r["state"] == st]
+                a.plot([r[key] * (100.0 if key == "CBF" else 1.0) for r in sel], [day * r["prod"] for r in sel], ls="", marker=mk,
+                       ms=7, mew=1.3 if st == "blocked" else 0.8, mec=c if st == "blocked" else "white",
+                       mfc="white" if st == "blocked" else c, zorder=3)
+        a.set_xlabel(label, fontsize=10, color=_INK2)
+        a.set_title("   ".join(f"r\u00b2 = {v[key]:.2f} ({name})" for name, v in r2.items()), fontsize=9, color=_INK, loc="left")
+        a.set_ylim(0, 1300)
+    for a in axes[:, 0]:
+        a.set_ylabel("CSF production [mL/day]", fontsize=10, color=_INK2)
+    a = axes[1, 2]
+    a.axis("off")
+    handles = [Line2D([], [], ls="", marker=mk, color=c, ms=8, label=g) for g, (c, mk) in marks.items()]
+    handles += [Line2D([], [], ls="", marker="o", color=_INK2, ms=8, label="filled: autoregulation working"),
+                Line2D([], [], ls="", marker="o", mec=_INK2, mfc="white", mew=1.3, ms=8, label="open: autoregulation blocked")]
+    a.legend(handles=handles, loc="upper left", frameon=False, fontsize=10)
+    a.text(0.03, 0.42, "Every point is one run in which a single quantity was changed.\nP_c - P_1 over R_f is the production equation "
+                       "itself, so its\nr\u00b2 = 1 without the R_f points is built in, not a finding.\nThe other r\u00b2 values depend on "
+                       "the chosen grid.\nThis describes the model, not physiology.", transform=a.transAxes, va="top", fontsize=9, color=_INK2)
+    fig.suptitle(title, fontsize=12, color=_INK, x=0.01, ha="left")
+    fig.savefig(path, dpi=140); plt.close(fig)

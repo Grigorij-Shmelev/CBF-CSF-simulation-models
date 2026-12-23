@@ -580,6 +580,8 @@ capillary pressure ride on ICP: in a steady state $P_c - P_2 = (R_{vs1} + R_{pv}
 $$q_f = S_1\,\frac{\text{CBF}}{\text{CBF}_n}\qquad\text{(steady state).}$$
 
 Production follows the blood flow, not ICP. It rises in hypercapnia and falls in an occlusion, but hardly changes in an infusion test.
+The formula holds only while the venous resistance is constant and ICP is above the sinus pressure, and the infusion test is spared only
+because autoregulation keeps CBF; Section 4.12 varies one quantity at a time.
 
 ![CSF production, scenarios](outputs/new/new_model_csf_production_scenarios.png)
 
@@ -682,6 +684,50 @@ $V(u) = \text{sign}(u)\,\frac{C_0}{a}\,r^{-1/a}\,\Gamma(1/a)\,P(1/a,\ r|u|^a)$ (
 wherever the transmural pressure comes within 0.5 mmHg of zero; the quadrature used elsewhere loses accuracy at the cusp of $|u|^a$
 there (up to 0.36 mL over a run). No other scenario comes that close.
 
+### 4.12 What CSF production depends on (`python run.py new --production-sweeps`)
+
+With the production equation of Section 4.10 (here called *filtration-driven CSF production*, Ursino & Giannessi 2010, Eq. 2), one
+quantity at a time is moved from rest (10-s ramp, held for 2 h) while everything else stays at its resting value: arterial pressure
+60–140 mmHg, ICP 5–50 mmHg (set by a constant infusion or withdrawal) and four resistances (× 0.5 to × 2). Every point is run with
+autoregulation working and blocked ($G_{aut}$ = 0; the vessels still distend passively): 104 runs. The dashed line is the limit of rigid
+vessels, where production is proportional to CPP.
+
+![production sweeps](outputs/new/new_model_production_sweeps.png)
+
+**Fig. 11.** Steady CSF production when one quantity is changed.
+
+| Production, % of rest | autoregulation working | autoregulation blocked |
+| ------ | ------ | ------ |
+| arterial pressure 60 / 80 / 120 / 140 mmHg | 40.9 / 90.4 / 101.5 / 102.5 | 22.9 / 54.1 / 158.3 / 226.0 |
+| ICP 20 / 30 / 50 mmHg | 98.6 / 87.7 / 35.6 | 71.9 / 49.8 / 19.1 |
+| arteriolar resistance × 0.5 / × 2 | 101.6 / 96.0 | 157.1 / 57.4 |
+| venous resistance × 0.5 / × 2 | 50.0 / 199.4 | 50.2 / 187.7 |
+| formation resistance $R_f$ × 0.5 / × 2 | 187.1 / 51.8 | 174.0 / 54.1 |
+| outflow resistance $1/\alpha$ × 0.5 / × 2 | 100.2 / 99.6 | 104.8 / 91.8 |
+
+In every steady state
+
+$$q_f = \frac{P_c - P_1}{R_f} = \frac{\max(P_2, P_{vs}) - P_2 + (R_{vs1} + R_{pv})\,\text{CBF}}{R_f + R_{12}}.$$
+
+1. **Above the sinus pressure ICP lowers production only through the blood flow.** With autoregulation working, ICP up to 25 mmHg changes production by less
+   than 3 %; above that the arterioles are fully dilated and production falls with CBF. With autoregulation blocked it falls from the
+   start (−28 % at 20 mmHg).
+2. **"Production follows CBF" is not general**: the venous resistance changes production in proportion while CBF stays within 0.3 %.
+3. **Below the sinus pressure** the venous outlet is open and ICP acts directly (+6.8 % at 5 mmHg with CBF +0.4 %).
+4. **The outflow resistance** changes ICP but hardly production, so the infusion test still measures $\alpha$.
+
+![production over time](outputs/new/new_model_production_sweeps_time.png)
+
+**Fig. 12.** Production during the first hour after the change, one curve per step.
+
+![production, correlation](outputs/new/new_model_production_correlation.png)
+
+**Fig. 13.** Steady production of all runs against five quantities. $r^2$ = 1 for $P_c - P_1$ (without the $R_f$ points) is the production
+equation itself, not a finding; the other values depend on the chosen grid.
+
+The steady states are computed twice, by simulation and by solving the steady-state equations directly; the two agree within 0.1 % of
+the resting production. The result describes the model, not physiology: whether CSF production behaves like this needs measured data.
+
 ## 5. Limitations and open questions
 
 1. **No patient data.** All parameters are from Ursino, Vaněk and Štěpáník. The results show direction and size, not
@@ -725,6 +771,7 @@ from `mat_models/` takes the same flags).
 | `python run.py new --csf-production` | only (not in `--all`): constant CSF production vs Ursino's law in sustained 5 % CO2, the LIT, 3 × 5 % CO2 and an MCA occlusion; 63 checks (Q0–Q8); figures `new_model_csf_production.png` and `new_model_csf_production_scenarios.png` (Section 4.10) | 80 s |
 | `python run.py new --limits` | only (not in `--all`): limits of validity, one input swept at a time, every run classified, thresholds by bisection; 9 checks; figure `new_model_limits.png` (Section 4.11); 8 processes | 2 min |
 | `python run.py new --limits-extra` | only (not in `--all`): second part of the limits (epidural pressure, respiration, MCA occlusion with arterial pressure or CO2, arterial pressure × CO2); 7 checks (Section 4.11); figure `new_model_limits_extra.png`; 8 processes | 4 min |
+| `python run.py new --production-sweeps` | only (not in `--all`): what CSF production depends on, one quantity at a time, autoregulation working and blocked; 11 checks (W1–W7); figures `new_model_production_{sweeps,sweeps_time,correlation}.png` (Section 4.12); 8 processes | 20 s |
 | `python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180` | only: the model driven by a measured end-tidal curve (CSV with the header `time_s, etco2`; unit `mmHg`, `kPa` or `percent`, never guessed; onsets in the file's own time); figure `new_model_etco2_csv.png` | |
 | `python tests/test_regression.py` | re-runs every command and compares with the golden outputs exactly | 25–40 min |
 
@@ -774,4 +821,5 @@ runs, as regression bounds). Further stages add their own checks: calibration (K
 in every run, graded and repeatable response, recovery) and E7–E8 (informational: response times). The opt-in production
 comparison has Q0–Q8 (resting state, sustained CO2, LIT plateau and 3 cycles against formulas and predictions, conservation in every
 run, the default path unchanged). The limits study (`--limits`) has L0–L5 (every run classified, the resting points clean, the
-autoregulation point at 80 mmHg, the infusion plateaus against their formula).
+autoregulation point at 80 mmHg, the infusion plateaus against their formula). The production sweeps (`--production-sweeps`) have W1–W7
+(simulated against directly solved steady states, predictions, the general formula, resting points, no broken assumption).
