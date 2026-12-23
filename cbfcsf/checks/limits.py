@@ -45,7 +45,8 @@ SWEEPS = {   # key: (Inputs field, label, unit, resting value, grid, laws, bisec
                  np.array([0.0, 1.5, 3.0, 5.0, 10.0, 15.0, 20.0]), ("constant", "ursino"), 0.5),
     "Pvs": ("Pvs", "dural sinus pressure P_vs", "mmHg", 6.0, np.arange(0.0, 41.0, 5.0), ("constant",), 1.0),
 }
-LAW_LABEL = {"constant": "constant CSF production", "ursino": "Ursino's CSF production law"}
+# filtration-driven CSF production: q_f = max(0, (P_c - P_1) / R_f), adapted from Ursino & Giannessi (2010, Eq. 2)
+LAW_LABEL = {"constant": "constant CSF production", "ursino": "filtration-driven CSF production"}
 
 # ---- second part (spec 7.25) ---------------------------------------------------------------------------------------------
 F_RESP = 0.25                                # respiration frequency [Hz]

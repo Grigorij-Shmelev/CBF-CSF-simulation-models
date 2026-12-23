@@ -4,8 +4,8 @@
 
 One quantity is changed at a time, everything else stays at its resting value: arterial pressure, ICP (through a constant
 infusion or withdrawal) and four resistances. Every point is run with the autoregulation working and blocked (G_aut = 0).
-Production law: option csf_production="ursino", here called filtration-driven CSF production (Ursino & Giannessi 2010,
-Eq. 2): q_f = (P_c - P_1) / R_f. Constant production is a horizontal line and is not swept.
+Option csf_production="ursino": filtration-driven CSF production, q_f = max(0, (P_c - P_1) / R_f), adapted from
+Ursino & Giannessi (2010, Eq. 2). Constant production is a horizontal line and is not swept.
 
 The steady state is computed twice: by simulation (NewModel, not changed) and by solving the steady-state equations
 directly (steady_state()). The second method also gives the infusion rate for a wanted ICP.

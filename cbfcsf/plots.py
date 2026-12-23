@@ -252,7 +252,7 @@ def plot_etco2_onset(series, t_on, t_off, t_next, path, title, volumes=None):
 
 
 def plot_csf_production(cols, path, title):
-    """Spec 7.19: ICP and CSF production over time, one column per scenario, both production laws.
+    """Spec 7.19: ICP and CSF production over time, one column per scenario, constant and filtration-driven.
     cols: list of (scenario title, (start, end) of the intervention [s] or None, lines), lines = list of
     (label, t [s], ICP [mmHg], production [mL/day], style)."""
     import matplotlib

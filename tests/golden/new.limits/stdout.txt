@@ -37,7 +37,7 @@ Values at the end of the run; for a run that stopped (class 1) at the time it st
     280  ok  -                         -                                 1810    +4.7    9.13   11.29  -4.36  0/0         0.181 ( +0.18)  -
     300  ok  -                         -                                 1810    +4.8    9.11   11.46  -4.55  0/0         0.162 ( +0.16)  -
 
-=== mean arterial pressure P_a [mmHg], Ursino's CSF production law ===
+=== mean arterial pressure P_a [mmHg], filtration-driven CSF production ===
 status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
 the 1800-s hold. flips: changes of the switches venous collapse / resorption / production during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
 Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
@@ -100,7 +100,7 @@ Values at the end of the run; for a run that stopped (class 1) at the time it st
      15   2  q_in < 0 @ 147 s          -                                 1810  -100.0  145.83  145.83 -16.42  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
      20   2  q_in < 0 @ 99 s           -                                 1810  -100.0  191.29  191.29 -16.42  0/0         1.000 ( +1.00)  CBF off +-10 %, ICP > 40, CPP < 50, V_v < 0
 
-=== infusion rate into the lumbar compartment [mL/min], Ursino's CSF production law ===
+=== infusion rate into the lumbar compartment [mL/min], filtration-driven CSF production ===
 status: ok / 2 = assumption violated / 1 = model breaks; first event and its time after the start of the ramp. CBF, ICP, CBV at the end of
 the 1800-s hold. flips: changes of the switches venous collapse / resorption / production during the hold. C/Cn min: smallest compliance (raw curve). * = not settled.
 Values at the end of the run; for a run that stopped (class 1) at the time it stopped, given in 'end'.
@@ -141,7 +141,7 @@ mean arterial pressure P_a [mmHg], constant CSF production: grid 20 to 300
   valid  low end: none;  high end: none
   runs   low end: none;  high end: none
 
-mean arterial pressure P_a [mmHg], Ursino's CSF production law: grid 20 to 300
+mean arterial pressure P_a [mmHg], filtration-driven CSF production: grid 20 to 300
   valid  low end: none;  high end: none
   runs   low end: none;  high end: none
 
@@ -153,7 +153,7 @@ infusion rate into the lumbar compartment [mL/min], constant CSF production: gri
   valid  low end: none;  high end: 9.69 +- 0.31 (first: 2: q_in < 0 (arterial inflow reversed) @ 400 s)
   runs   low end: none;  high end: none
 
-infusion rate into the lumbar compartment [mL/min], Ursino's CSF production law: grid 0 to 20
+infusion rate into the lumbar compartment [mL/min], filtration-driven CSF production: grid 0 to 20
   valid  low end: none;  high end: 10.31 +- 0.31 (first: 2: q_in < 0 (arterial inflow reversed) @ 336 s)
   runs   low end: none;  high end: none
 

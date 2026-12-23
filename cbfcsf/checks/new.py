@@ -14,7 +14,7 @@ Usage (from the repository root; the old form `python new_model.py [flags]` from
     python run.py new --etco2           # only: end-tidal-shaped CO2 input, PLACEHOLDER shape, spec 7.17 (not in --all)
     python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180
                                         # only: a measured end-tidal curve (CSV header, columns: time_s, etco2)
-    python run.py new --csf-production  # only: constant CSF production vs Ursino's law, spec 7.19 (not in --all)
+    python run.py new --csf-production  # only: constant vs filtration-driven CSF production, spec 7.19 (not in --all)
     python run.py new --limits          # only: limits of validity, one input swept at a time, spec 7.23 (not in --all)
     python run.py new --limits-extra    # only: second part (epidural, respiration, occlusion + MAP/CO2, MAP x CO2), 7.25
     python run.py new --production-sweeps  # only: what CSF production depends on, one quantity at a time, 7.29 (not in --all)
@@ -959,17 +959,18 @@ def main_etco2(argv, parts=None):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# Eighth step (spec 7.19): CSF production by Ursino's law. Opt-in: not in the default run, not in --all.
+# Eighth step (spec 7.19): filtration-driven CSF production, q_f = max(0, (P_c - P_1) / R_f), adapted from Ursino &
+# Giannessi (2010, Eq. 2); option csf_production="ursino". Opt-in: not in the default run, not in --all.
 # ----------------------------------------------------------------------------------------------------------------------
 CSF_FLAG = "--csf-production"
-CSF_LABEL = {"constant": "constant production", "ursino": "Ursino's law"}
+CSF_LABEL = {"constant": "constant production", "ursino": "filtration-driven production"}
 CSF_REST_KEYS = ("P1_n", "P2_n", "Pc_n", "Pv_n", "PN_n", "Pk_n", "R_n", "R_rest", "V_n", "u_n", "c_sp_scale")
 LIT_RATE = 1.5 / 60.0           # [mL/s]
 DAY = 86400.0
 
 
 def production(r, m):
-    """CSF production q_f(t) [mL/s] of a run: the output q_f with Ursino's law, S1 with constant production."""
+    """CSF production q_f(t) [mL/s] of a run: the output q_f if filtration-driven, S1 if constant."""
     return r["q_f"] if "q_f" in r else np.full(len(r["t"]), m.S1)
 
 
@@ -1009,7 +1010,7 @@ def icp_min_after_last(case):
 
 
 def test_csf_production(rep):
-    """Q0-Q8 (spec 7.19): constant production vs Ursino's law."""
+    """Q0-Q8 (spec 7.19): constant vs filtration-driven CSF production."""
     rep5 = Report()
     cases = {law: csf_case(rep5, law) for law in CSF_PRODUCTION}
     mc, mu = cases["constant"]["m"], cases["ursino"]["m"]
@@ -1072,12 +1073,13 @@ def test_csf_production(rep):
 
 
 def print_csf_table(cases):
-    """One comparison table of the two laws (spec 7.19)."""
+    """One comparison table of constant and filtration-driven production (spec 7.19)."""
     mu = cases["ursino"]["m"]
-    print("\n=== Constant CSF production vs Ursino's law (spec 7.19) ===")
-    print(f"Ursino's law: q_f = max(0, (P_c - P_1) / R_f) into the ventricles (Ursino: P_ic instead of P_1); the produced CSF "
-          f"is not\ntaken from the blood. R_f calibrated so that q_f = S1 = {mu.S1 * DAY:.0f} mL/day at rest: R_f = "
-          f"{mu.R_f:.1f} mmHg s/mL (Ursino's {URSINO_R_F:.0f} would give\n{(mu.Pc_n - mu.P1_n) / URSINO_R_F * DAY:.1f} mL/day "
+    print("\n=== Constant vs filtration-driven CSF production (spec 7.19) ===")
+    print(f"Filtration-driven CSF production, q_f = max(0, (P_c - P_1) / R_f), adapted from Ursino & Giannessi (2010, Eq. 2); "
+          f"option value\n\"ursino\". It enters the ventricles (Ursino: P_ic instead of P_1); the produced CSF is not "
+          f"taken from the blood. R_f\ncalibrated so that q_f = S1 = {mu.S1 * DAY:.0f} mL/day at rest: R_f = "
+          f"{mu.R_f:.1f} mmHg s/mL (Ursino's {URSINO_R_F:.0f} would give {(mu.Pc_n - mu.P1_n) / URSINO_R_F * DAY:.1f} mL/day "
           f"at rest).")
 
     def at(r, i, key):
@@ -1109,15 +1111,15 @@ def print_csf_table(cases):
                                                             / production(c["stroke"], c["m"])[c["stroke"]["marks"][0]] - 1), 1),
         ("  stressed CBV change at its end [mL]", lambda c: dcbv(c["stroke"]), 2),
     ]
-    print(f"{'':<58}{'constant':>10}{'Ursino':>10}{'difference':>12}")
+    print(f"{'':<58}{'constant':>10}{'filtration-driven':>19}{'difference':>12}")
     for name, fn, d in rows:
         a, b = fn(cases["constant"]), fn(cases["ursino"])
-        print(f"{name:<58}{a:>10.{d}f}{b:>10.{d}f}{b - a:>+12.{d}f}")
+        print(f"{name:<58}{a:>10.{d}f}{b:>19.{d}f}{b - a:>+12.{d}f}")
 
 
 def step_csf_production():
     """python run.py new --csf-production (spec 7.19): checks Q0-Q8, comparison table, volume tables, two figures."""
-    print("=== CSF production: constant vs Ursino's law (spec 7.19). Opt-in: not part of the default run, not part of --all ===")
+    print("=== CSF production: constant vs filtration-driven (spec 7.19). Opt-in: not part of the default run, not part of --all ===")
     rep = Report()
     cases = test_csf_production(rep)
     n_fail = rep.show()
@@ -1133,8 +1135,8 @@ def step_csf_production():
                for law in CSF_PRODUCTION]
     plot_etco2(series, list(zip(proto.onsets, proto.offsets)), {}, path,
                f"New model: 5 % CO2, {proto.n_cycles} x {proto.t_inhale:g} s with {proto.t_air:g} s of air, end-tidal-shaped "
-               f"input (PLACEHOLDER, tau {proto.tau_on:g} s). Constant CSF production (solid)\nvs Ursino's law (dashed). "
-               f"Inhalations shaded. Pa = 100 mmHg. Bottom panel: volume changes from rest, both laws.", volumes=volumes)
+               f"input (PLACEHOLDER, tau {proto.tau_on:g} s). Constant (solid) vs\nfiltration-driven CSF production (dashed). "
+               f"Inhalations shaded. Pa = 100 mmHg. Bottom panel: volume changes from rest, both runs.", volumes=volumes)
     print(f"\nFigure saved: {path}")
     path = os.path.join(out_dir("new"), "new_model_csf_production_scenarios.png")
     cols = []
@@ -1143,8 +1145,8 @@ def step_csf_production():
         lines = [(CSF_LABEL[law], cases[law][key]["t"], cases[law][key]["ICP"],
                   production(cases[law][key], cases[law]["m"]) * DAY, styles[law]) for law in CSF_PRODUCTION]
         cols.append((name, cases["constant"][key]["span"], lines))
-    plot_csf_production(cols, path, "New model: ICP and CSF production, constant production (solid) vs Ursino's law "
-                                    "(dashed). Intervention shaded")
+    plot_csf_production(cols, path, "New model: ICP and CSF production, constant (solid) vs filtration-driven "
+                                    "production (dashed). Intervention shaded")
     print(f"Figure saved: {path}")
     return n_fail
 

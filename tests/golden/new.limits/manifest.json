@@ -249,17 +249,17 @@
   ]
  },
  "files": {
-  "new_model_limits.png": "34a7051e2b99fce346bdb51c537401c5ab370e89827bb12c169d1f235d1a2afa"
+  "new_model_limits.png": "80d87c736cc20f5c3e256b3f8968e874df250a6f72c54dda4be895a548943ce7"
  },
  "id": "new.limits",
  "rc": 0,
- "runtime_s": 144.3,
+ "runtime_s": 118.6,
  "texts": {
   "main:fig/00:new_model_limits.png/ax0/axes": {
    "legend": [
     "constant CSF production",
     "not settled at the end",
-    "Ursino's CSF production law"
+    "filtration-driven CSF production"
    ],
    "scale": [
     "linear",
@@ -297,7 +297,7 @@
   "main:fig/00:new_model_limits.png/ax0/line2/style": {
    "alpha": null,
    "color": "#ff7f0eff",
-   "label": "Ursino's CSF production law",
+   "label": "filtration-driven CSF production",
    "ls": "--",
    "lw": 1.5,
    "marker": "s",
@@ -363,8 +363,8 @@
     "steady ICP, constant production: P_vs + (S1 + I)/alpha",
     "constant CSF production",
     "not valid (constant CSF production)",
-    "Ursino's CSF production law",
-    "not valid (Ursino's CSF production law)"
+    "filtration-driven CSF production",
+    "not valid (filtration-driven CSF production)"
    ],
    "scale": [
     "linear",
@@ -402,7 +402,7 @@
   "main:fig/00:new_model_limits.png/ax2/line2/style": {
    "alpha": null,
    "color": "#ff7f0eff",
-   "label": "Ursino's CSF production law",
+   "label": "filtration-driven CSF production",
    "ls": "--",
    "lw": 1.5,
    "marker": "s",
@@ -426,7 +426,7 @@
   },
   "main:fig/00:new_model_limits.png/ax2/patch3/style": {
    "fc": "#ff7f0e21",
-   "label": "not valid (Ursino's CSF production law)",
+   "label": "not valid (filtration-driven CSF production)",
    "type": "Rectangle"
   },
   "main:fig/00:new_model_limits.png/ax2/patch4/style": {
@@ -505,7 +505,7 @@
    ],
    "suptitle": "New model: one input changed at a time (120 s rest, 10-s ramp, 1800-s hold). Shaded: not valid (an assumption of the model violated, or the model breaks)"
   },
-  "main:fig/00:new_model_limits.png/png_sha256": "34a7051e2b99fce346bdb51c537401c5ab370e89827bb12c169d1f235d1a2afa"
+  "main:fig/00:new_model_limits.png/png_sha256": "80d87c736cc20f5c3e256b3f8968e874df250a6f72c54dda4be895a548943ce7"
  },
  "variant": "new",
  "workers": {

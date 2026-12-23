@@ -20,7 +20,8 @@ python run.py new --rest --co2 --lit    only these parts of the default run
 python run.py new --all                 + calibration, sensitivity, options, LIT fit, parameter sensitivity (~20 min)
 python run.py new --etco2               only: 5 % CO2 3 x 3 min, end-tidal-shaped input (placeholder shape; not in --all; ~30 s)
 python run.py new --etco2-csv FILE ...  only: the model driven by a measured end-tidal curve (--etco2-unit, --cycles; see --help)
-python run.py new --csf-production      only: constant CSF production vs Ursino's pressure-dependent law (not in --all; ~1.5 min)
+python run.py new --csf-production      only: constant vs filtration-driven CSF production, q_f = max(0, (P_c - P_1)/R_f),
+                                        adapted from Ursino & Giannessi (2010, Eq. 2) (not in --all; ~1 min)
 python run.py new --limits              only: limits of validity, one input swept at a time (not in --all; ~2 min, 8 processes)
 python run.py new --limits-extra        only: second part (epidural, respiration, occlusion + MAP/CO2, MAP x CO2; ~4 min)
 python run.py new --production-sweeps   only: what CSF production depends on, one quantity at a time (~20 s, 8 processes)

@@ -250,7 +250,7 @@ basal flow, no flow through the anastomoses ($P_m = P_r$), CSF production = reso
 
 **Key fact:** in any steady state ICP $= P_{vs} + (S_1 + I)/\alpha$, **whatever the blood volume is**. Blood volume changes
 move ICP only temporarily, until resorption has removed or replaced the displaced CSF. (This holds for constant production, the
-default. With the option of Section 4.10 production follows CBF, and a lasting change of CBF moves ICP too.)
+default. With filtration-driven production, the option of Section 4.10, production follows CBF, and a lasting change of CBF moves ICP too.)
 
 Why the spinal storage is scaled: Vaněk's own model stores volume also in its venous walls ($C_{1b}$, $C_{2b}$), which do not
 exist here. Scaling his three spinal compliances by one factor gives the storage of Ursino's model at rest. It changes ICP, not
@@ -289,7 +289,7 @@ keyword, e.g. `NewModel(kC_scale=3.0)`; the resting state is then recomputed.
 | $C_{min}$ | `C_min_frac` | 0.05 $C_n$ | unknown | bound against a negative compliance |
 | Total CBV at rest | `CBV_total_n` | 56 mL | placeholder | 4 mL/100 g × 1400 g, not from the project sources; sets the % output only |
 | $s_C$ | `kC_scale` | 1 | option | off by default (Section 4.9) |
-| CSF production law | `csf_production` | `"constant"` | option | `"ursino"`: $q_f = \max(0, (P_c - P_1)/R_f)$ (Section 4.10) |
+| CSF production | `csf_production` | `"constant"` | option | `"ursino"`: filtration-driven CSF production, $q_f = \max(0, (P_c - P_1)/R_f)$, adapted from Ursino & Giannessi (2010, Eq. 2) (Section 4.10) |
 | $R_f$ | `R_f` (only with `"ursino"`) | 2286.7 mmHg·s/mL | derived | $(P_{c,n} - P_{1,n})/S_1$: production $S_1$ at rest (Ursino's Table 1 value 2380 would give 528 mL/day) |
 
 Note on $b_{CO_2}$: the printed Eq. 23 of Ursino & Giannessi reads differently from their text and from their own code. The
@@ -563,21 +563,54 @@ the infusion starts and stops, and fits three numbers with their standard errors
 The data come from the model itself, so this is the best case: the standard errors measure noise, not model error. Only real
 recordings can show the real uncertainty.
 
-### 4.10 CSF production by Ursino's law (option, `python run.py new --csf-production`)
+### 4.10 Filtration-driven CSF production (option, `python run.py new --csf-production`)
 
-By default CSF production is constant ($S_1$ = 550 mL/day, as in Vaněk). The option `NewModel(csf_production="ursino")` replaces it
-by Ursino's law (Ursino & Giannessi 2010, Eq. 2), production by filtration from the capillaries:
+**The idea.** By default the model produces CSF at a constant rate ($S_1$ = 550 mL/day, as in Vaněk), whatever happens to the blood
+flow or to ICP. The option `NewModel(csf_production="ursino")` lets pressure drive it instead: fluid is filtered from the capillaries
+into the ventricles, and the more the capillary pressure exceeds the ventricular pressure, the more CSF is produced. This text calls it
+**filtration-driven CSF production**. It is a modelling assumption, not an established physiological law.
 
-$$q_f = \max\!\Big(0,\ \frac{P_c - P_1}{R_f}\Big),\qquad \dot V_1 = q_f - F_{12} + I_1,\qquad R_f = \frac{P_{c,n} - P_{1,n}}{S_1} = 2286.7\ \text{mmHg}\cdot\text{s/mL}.$$
+**The equation**, adapted from Ursino & Giannessi (2010, Eq. 2):
 
-Differences from the paper: the ventricular pressure $P_1$ instead of the intracranial pressure (production enters the ventricles),
-$R_f$ calibrated so that production at rest stays 550 mL/day (Ursino: 2380), and the produced CSF is not taken from the capillary
-blood (0.05 % of CBF), so that the resting state is exactly the same for both laws.
+$$q_f = \max\!\Big(0,\ \frac{P_c - P_1}{R_f}\Big),\qquad \dot V_1 = q_f - F_{12} + I_1,\qquad R_f = \frac{P_{c,n} - P_{1,n}}{S_1}.$$
 
-**What the law does in this model.** Whenever ICP is above the sinus pressure the venous outlet is collapsed, so the venous and the
-capillary pressure ride on ICP: in a steady state $P_c - P_2 = (R_{vs1} + R_{pv})\,\text{CBF}$. ICP cancels from $P_c - P_1$, and
+The maximum with 0 means that production stops, and never reverses, when the ventricular pressure exceeds the capillary pressure. In the
+volume balance of the ventricles, $q_f$ takes the place of the constant $S_1$ in Eq. (11). The index $n$ marks the value at rest.
 
-$$q_f = S_1\,\frac{\text{CBF}}{\text{CBF}_n}\qquad\text{(steady state).}$$
+| Symbol | Meaning | Unit | At rest | Source | In the code |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| $q_f$ | CSF production: flow of new CSF into the ventricles | mL/s | 0.00637 (= 550 mL/day) | the equation above | `NewModel._flows()`, output `q_f` |
+| $P_c$ | capillary pressure | mmHg | 25.05 | solved at every instant from the flow balance | `solve_algebraic()`; at rest `_calibrate()` |
+| $P_1$ | CSF pressure in the ventricles | mmHg | 10.49 | solved at every instant from the rigid-skull condition | `solve_algebraic()`; at rest `_calibrate()` |
+| $P_2$ | CSF pressure in the cranial subarachnoid space, called ICP here | mmHg | 9.47 | solved at every instant from the rigid-skull condition | `solve_algebraic()`; at rest `_calibrate()` |
+| $R_f$ | resistance to CSF formation | mmHg·s/mL | 2286.7 | **calibrated** so that $q_f = S_1$ at rest (Ursino & Giannessi, Table 1: 2380, which would give 528.4 mL/day here) | `_calibrate()`, `R_f` |
+| $S_1$ | constant CSF production | mL/s | 0.00637 (= 550 mL/day) | Vaněk | `S1` |
+| $V_1$ | CSF volume in the ventricles | mL | 30 | Štěpáník's MATLAB code | state `y[5]` of `rhs()`, `V10` |
+| $F_{12}$ | CSF flow from the ventricles to the subarachnoid space, $(P_1 - P_2)/R_{12}$ | mL/s | 0.00637 | Eq. (9) | `_flows()`, output `F12` |
+| $R_{12}$ | resistance of that path | mmHg·s/mL | 160 | Vaněk Tab. 6.2.1 | `R12` |
+| $I_1$ | infusion into the ventricles | mL/s | 0 (in every scenario here) | input | `Inputs.infusion` |
+| $P_{vs}$ | pressure in the dural sinuses | mmHg | 6 | Ursino & Giannessi, Table 1 | `Inputs.Pvs` |
+| $R_{pv}$, $R_{vs1}$ | resistances of the veins and of their collapsed outlet | mmHg·s/mL | 0.880, 0.366 | Ursino & Giannessi, Table 1 | `R_pv`, `R_vs1` |
+| CBF | total cerebral blood flow | mL/s | 12.5 | Ursino & Giannessi | output `CBF` |
+
+**Three differences from the paper** (all three are choices of this work):
+- $P_1$ is used instead of the intracranial pressure, because this model has separate ventricles and the new CSF enters there;
+- $R_f$ is calibrated, so that both kinds of production start from exactly the same resting state;
+- the produced CSF is not subtracted from the capillary blood. It is 0.05 % of CBF.
+
+**What is known and what is not.** The form of the equation comes from the paper, $R_f$ is calibrated to the resting production, and whether
+human CSF production really follows this pressure difference is unknown: no measurement was used. Constant production stays the default.
+
+**What it does in this model.** One might expect that a high ICP pushes against the filtration and lowers production. Here it hardly
+does, as long as autoregulation keeps the blood flow, because the capillary pressure rises together with ICP. Whenever ICP is above the
+sinus pressure, it partly collapses the outlet of the veins, and blood can leave only against ICP. The venous pressure, and the
+capillary pressure behind it, therefore sit on top of ICP. In a steady state (without infusion into the ventricles, $F_{12} = q_f$):
+
+$$P_c - P_2 = (R_{vs1} + R_{pv})\,\text{CBF},\qquad P_1 - P_2 = R_{12}\,q_f.$$
+
+Subtracting the two removes ICP. With $P_c - P_1 = R_f\,q_f$ this gives
+
+$$q_f = \frac{R_{vs1} + R_{pv}}{R_f + R_{12}}\,\text{CBF} = S_1\,\frac{\text{CBF}}{\text{CBF}_n}\qquad\text{(steady state).}$$
 
 Production follows the blood flow, not ICP. It rises in hypercapnia and falls in an occlusion, but hardly changes in an infusion test.
 The formula holds only while the venous resistance is constant and ICP is above the sinus pressure, and the infusion test is spared only
@@ -585,10 +618,10 @@ because autoregulation keeps CBF; Section 4.12 varies one quantity at a time.
 
 ![CSF production, scenarios](outputs/new/new_model_csf_production_scenarios.png)
 
-**Fig. 7.** ICP (top) and CSF production (bottom) with constant production (solid) and Ursino's law (dashed): 5 % CO2 held for
+**Fig. 7.** ICP (top) and CSF production (bottom) with constant (solid) and filtration-driven production (dashed): 5 % CO2 held for
 50 min, the infusion test, and a 30-min MCA occlusion (shaded).
 
-| | constant | Ursino's law |
+| | constant | filtration-driven |
 | ------ | ------ | ------ |
 | 5 % CO2 held 50 min: production at the end | 550 mL/day | 724.5 mL/day (+31.7 %) |
 | ICP at the end (rest 9.47 mmHg) | 9.50 mmHg | 10.58 mmHg |
@@ -604,18 +637,18 @@ because autoregulation keeps CBF; Section 4.12 varies one quantity at a time.
    test still measures the resorption conductance $\alpha$.
 3. **Repeated hypercapnia:** the extra production during the inhalations fills part of the CSF deficit, so the undershoot after
    the last inhalation is 0.67 instead of 1.03 mmHg below rest.
-4. **Blood volume barely depends on the law** (at most 0.1 mL).
+4. **Blood volume barely depends on the kind of production** (at most 0.1 mL).
 
 ![CSF production, 3 cycles](outputs/new/new_model_csf_production.png)
 
-**Fig. 8.** Three 3-min inhalations of 5 % CO2 (end-tidal-shaped placeholder input), constant production (solid) vs Ursino's law
-(dashed). Bottom panel: volume changes of both runs.
+**Fig. 8.** Three 3-min inhalations of 5 % CO2 (end-tidal-shaped placeholder input), constant (solid) vs filtration-driven
+production (dashed). Bottom panel: volume changes of both runs.
 
 ### 4.11 Limits of validity (`python run.py new --limits`)
 
 To find where the model stops working, one input at a time is moved from rest (10-s ramp) and held for 30 min: mean arterial
 pressure 20–300 mmHg, $P_{aCO_2}$ 15–100 mmHg, lumbar infusion 0–20 mL/min and sinus pressure 0–40 mmHg; arterial pressure and
-infusion also with Ursino's production law. The range is deliberately wider than physiology. The model is not changed; every run is
+infusion also with filtration-driven CSF production (Section 4.10). The range is deliberately wider than physiology. The model is not changed; every run is
 checked on its 1-s output grid for three classes of events:
 1. **the model breaks:** the solver fails or stalls (more than 150 000 right-hand-side evaluations; normal runs need 3 000–14 000),
    NaN, a conservation check fails (rigid skull, algebraic residual, CSF bookkeeping), a symmetric input gives an asymmetric solution,
@@ -635,7 +668,7 @@ after 30 min; dotted: the analytic steady ICP.
 | ------ | ------ | ------ | ------ |
 | arterial pressure 20–300 mmHg | whole range | nothing (CBF −99 % at 20, +4.8 % at 300 mmHg) | whole range |
 | $P_{aCO_2}$ 15–100 mmHg | ≥ 19.4 ± 0.6 mmHg | the venous-outlet and resorption switches chatter | 18.1 ± 0.6 mmHg (below: the solver stalls, in some runs after the left–right symmetry has broken) |
-| infusion 0–20 mL/min | ≤ 9.7 ± 0.3 mL/min (10.3 with Ursino's law) | arterial inflow reverses: ICP has reached the arterial node pressure (≈ 96 mmHg) | whole range |
+| infusion 0–20 mL/min | ≤ 9.7 ± 0.3 mL/min (10.3 with filtration-driven production) | arterial inflow reverses: ICP has reached the arterial node pressure (≈ 96 mmHg) | whole range |
 | sinus pressure 0–40 mmHg | whole range | nothing (at ≥ 30 mmHg ICP is not settled after 30 min) | whole range |
 
 What this shows:
@@ -686,9 +719,8 @@ there (up to 0.36 mL over a run). No other scenario comes that close.
 
 ### 4.12 What CSF production depends on (`python run.py new --production-sweeps`)
 
-With the production equation of Section 4.10 (here called *filtration-driven CSF production*, Ursino & Giannessi 2010, Eq. 2), one
-quantity at a time is moved from rest (10-s ramp, held for 2 h) while everything else stays at its resting value: arterial pressure
-60–140 mmHg, ICP 5–50 mmHg (set by a constant infusion or withdrawal) and four resistances (× 0.5 to × 2). Every point is run with
+With filtration-driven CSF production (Section 4.10), one quantity at a time is moved from rest (10-s ramp, held for 2 h) while
+everything else stays at its resting value: arterial pressure 60–140 mmHg, ICP 5–50 mmHg (set by a constant infusion or withdrawal) and four resistances (× 0.5 to × 2). Every point is run with
 autoregulation working and blocked ($G_{aut}$ = 0; the vessels still distend passively): 104 runs. The dashed line is the limit of rigid
 vessels, where production is proportional to CPP.
 
@@ -768,7 +800,7 @@ from `mat_models/` takes the same flags).
 | `python run.py new --fit-csv FILE --rate 1.5 --t-on 300 --t-off 900` | fit a measured LIT (CSV with the header `time_s, pressure_mmHg`) | |
 | `python run.py new --all` | default + calibrate + sensitivity + options + fit + params | 20 min |
 | `python run.py new --etco2` | only (not in `--all`): repeated 5 % CO2 with the end-tidal-shaped input (placeholder shape), the 10 s ramps for comparison, sweeps of $\tau$ and of the air interval; 51 checks; volume balance table; figures (with a volume panel) `new_model_etco2.png` and `new_model_etco2_cycle1.png` (Section 4.2.1) | 30 s |
-| `python run.py new --csf-production` | only (not in `--all`): constant CSF production vs Ursino's law in sustained 5 % CO2, the LIT, 3 × 5 % CO2 and an MCA occlusion; 63 checks (Q0–Q8); figures `new_model_csf_production.png` and `new_model_csf_production_scenarios.png` (Section 4.10) | 80 s |
+| `python run.py new --csf-production` | only (not in `--all`): constant vs filtration-driven CSF production in sustained 5 % CO2, the LIT, 3 × 5 % CO2 and an MCA occlusion; 63 checks (Q0–Q8); figures `new_model_csf_production.png` and `new_model_csf_production_scenarios.png` (Section 4.10) | 1 min |
 | `python run.py new --limits` | only (not in `--all`): limits of validity, one input swept at a time, every run classified, thresholds by bisection; 9 checks; figure `new_model_limits.png` (Section 4.11); 8 processes | 2 min |
 | `python run.py new --limits-extra` | only (not in `--all`): second part of the limits (epidural pressure, respiration, MCA occlusion with arterial pressure or CO2, arterial pressure × CO2); 7 checks (Section 4.11); figure `new_model_limits_extra.png`; 8 processes | 4 min |
 | `python run.py new --production-sweeps` | only (not in `--all`): what CSF production depends on, one quantity at a time, autoregulation working and blocked; 11 checks (W1–W7); figures `new_model_production_{sweeps,sweeps_time,correlation}.png` (Section 4.12); 8 processes | 20 s |

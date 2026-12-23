@@ -22,8 +22,9 @@ States (18)
 Algebraic unknowns, solved at every call (spec 3.5.6)
     z = [P_1, P_2, P_c, P_N,L, P_N,R]
 
-CSF production (spec 7.19): constant S_1 by default; csf_production="ursino" gives Ursino's law
-q_f = max(0, (P_c - P_1) / R_f) with R_f calibrated so that q_f = S_1 at rest.
+CSF production (spec 7.19): constant S_1 by default; csf_production="ursino" gives filtration-driven CSF production,
+q_f = max(0, (P_c - P_1) / R_f), adapted from Ursino & Giannessi (2010, Eq. 2): P_1 instead of their P_ic, and R_f
+calibrated so that q_f = S_1 at rest.
 
 Units: mmHg, mL, s.
 """
@@ -115,7 +116,7 @@ class NewModel:
 
         # Switchable options (spec 7.10). Defaults reproduce the model without them exactly.
         self.kC_scale = 1.0        # width of the C(x) sigmoid relative to Ursino's. 1 = Ursino
-        self.csf_production = "constant"   # CSF production law (spec 7.19): "constant" = S1, "ursino" = Ursino's Eq. 2
+        self.csf_production = "constant"   # CSF production (spec 7.19): "constant" = S1, "ursino" = filtration-driven
         # Outputs (spec 7.10)
         self.CBV_total_n = 56.0    # total CBV at rest [mL]. PLACEHOLDER: 4 mL/100 g x 1400 g, not from the project sources
         self.r_MCA_n, self.k_MCA = 0.14, 12.0   # MCA radius at rest [cm] and rigidity (Ursino Table 1, Eq. 20)
@@ -162,7 +163,8 @@ class NewModel:
         self.V_n = self.C_n * (self.Pk_n - self.Pout_a_n)                # arterial stressed volumes at rest
         self.u_n = self.Pv_n - self.Pout_v_n - self.P_v1                 # venous law reference
         if self.csf_production == "ursino":
-            # Ursino's law with the ventricular pressure P_1 (Ursino: P_ic); q_f = S1 at rest, resting state unchanged.
+            # Filtration-driven production with the ventricular pressure P_1 (Ursino: P_ic); q_f = S1 at rest, resting state
+            # unchanged.
             # The produced CSF is not taken from the capillary node (spec 7.19, choice b), as for constant production.
             self.R_f = (self.Pc_n - self.P1_n) / self.S1
 
