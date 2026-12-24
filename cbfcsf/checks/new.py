@@ -72,6 +72,12 @@ def dcbv(r):
     return r["Vblood"][r["marks"][1]] - r["Vblood"][r["marks"][0]]
 
 
+def steady_production(m, cbf):
+    """CSF production [mL/s] in a steady state with total flow cbf [mL/s] (spec 7.34): S1 if constant, S1 * CBF / CBF_rest
+    if filtration-driven (while the bridging veins are collapsed, ICP > P_vs)."""
+    return m.S1 * cbf / m.q_n_total if m.csf_production == "ursino" else m.S1
+
+
 def test_rest(rep, m):
     r = m.simulate(Inputs(), 600.0, t_eval=np.linspace(0, 600, 601))
     rep.check("T1 rest: max |ICP - 9.47|", np.max(np.abs(r["ICP"] - m.P2_n)), 0, 0.05, "mmHg")
@@ -128,10 +134,10 @@ def test_pulsatile(rep, m):
 def test_lit(rep, m):
     """Lumbar infusion test: 1.5 mL/min into compartment 5 for 10 min (Vanek thesis p. 62)."""
     rate, t_on, t_off, t_end = 1.5 / 60.0, 120.0, 720.0, 3120.0
-    plateau = m.Pvs_n + (m.S1 + rate) / m.alpha
 
     long = m.simulate(Inputs(infusion=lambda t: np.array([0, 0, 0, 0, rate])), 5000.0, t_eval=[5000.0], max_step=20.0)
-    rep.check("L1 LIT plateau: |ICP - 23.11|", abs(long["ICP"][-1] - plateau), 0, 0.1, "mmHg")
+    plateau = m.Pvs_n + (steady_production(m, long["CBF"][-1]) + rate) / m.alpha      # production + infusion = resorption
+    rep.check(f"L1 LIT plateau: |ICP - {plateau:.2f}|", abs(long["ICP"][-1] - plateau), 0, 0.1, "mmHg")
     plateau_sim = float(long["ICP"][-1])
 
     inf = lambda t: np.array([0, 0, 0, 0, pulse(t, t_on, t_off, t_end, 0, rate, 5)])
@@ -161,7 +167,8 @@ def test_stroke(rep, m):
     rep.check("S3 right-side flows: max |change|", np.max(np.abs(q1[2:] / q0[2:] - 1)), 0, 0.05, "rel")
     rep.check("S3 rest_L flow: |change|", abs(q1[1] / q0[1] - 1), 0, 0.10, "rel")
     rep.check("S4 total CBF", r["CBF"][i1] / r["CBF"][i0] - 1, -0.30, -0.10, "rel")
-    rep.check("S5 ICP at end of occlusion", r["ICP"][i1] - r["ICP"][i0], -0.5, 0.5, "mmHg")
+    steady = m.Pvs_n + steady_production(m, r["CBF"][i1]) / m.alpha      # ICP where production = resorption (spec 7.34)
+    rep.check("S5 ICP at end of occlusion - steady state", r["ICP"][i1] - steady, -0.5, 0.5, "mmHg")
     back = after_reopening(r, q0, i0, i2)
     rep.check("S6 after reopening: max |change|", back, 0, 0.02, "rel")
     common_checks(rep, "stroke", r, symmetric=False)
@@ -960,7 +967,8 @@ def main_etco2(argv, parts=None):
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Eighth step (spec 7.19): filtration-driven CSF production, q_f = max(0, (P_c - P_1) / R_f), adapted from Ursino &
-# Giannessi (2010, Eq. 2); option csf_production="ursino". Opt-in: not in the default run, not in --all.
+# Giannessi (2010, Eq. 2), against constant production. Both are named explicitly here, whatever the default of NewModel is
+# (filtration-driven since 23 Dec 2026, spec 7.34). Opt-in: not in the default run, not in --all.
 # ----------------------------------------------------------------------------------------------------------------------
 CSF_FLAG = "--csf-production"
 CSF_LABEL = {"constant": "constant production", "ursino": "filtration-driven production"}
@@ -1058,10 +1066,12 @@ def test_csf_production(rep):
     r = cases["ursino"]["stroke"]
     i0, i1, _ = r["marks"]
     rep.info("Q4 ursino: production change, end of occlusion", float(r["q_f"][i1] / r["q_f"][i0] - 1), -0.30, -0.23, "rel")
-    # Q6: the option's default path is the default model
-    rd = run_sustained_co2(NewModel())
-    d6 = max(float(np.max(np.abs(v - rc[k]))) for k, v in rd.items() if isinstance(v, np.ndarray))
-    rep.check("Q6 csf_production='constant' vs default, max |diff|", d6, 0, 0, "")
+    # Q6: naming the default production explicitly changes nothing
+    md = NewModel()
+    rd = run_sustained_co2(md)
+    same = cases[md.csf_production]["co2"]
+    d6 = max(float(np.max(np.abs(v - same[k]))) for k, v in rd.items() if isinstance(v, np.ndarray))
+    rep.check(f"Q6 csf_production='{md.csf_production}' vs default, max |diff|", d6, 0, 0, "")
     # Q8 (info): input check
     try:
         NewModel(csf_production="x")

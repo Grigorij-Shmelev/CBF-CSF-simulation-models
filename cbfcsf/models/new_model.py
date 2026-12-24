@@ -22,9 +22,9 @@ States (18)
 Algebraic unknowns, solved at every call (spec 3.5.6)
     z = [P_1, P_2, P_c, P_N,L, P_N,R]
 
-CSF production (spec 7.19): constant S_1 by default; csf_production="ursino" gives filtration-driven CSF production,
-q_f = max(0, (P_c - P_1) / R_f), adapted from Ursino & Giannessi (2010, Eq. 2): P_1 instead of their P_ic, and R_f
-calibrated so that q_f = S_1 at rest.
+CSF production (spec 7.19, 7.34): filtration-driven by default (csf_production="ursino"), q_f = max(0, (P_c - P_1) / R_f),
+adapted from Ursino & Giannessi (2010, Eq. 2): P_1 instead of their P_ic, and R_f calibrated so that q_f = S_1 at rest.
+csf_production="constant" gives the constant rate S_1. Both have the same resting state.
 
 Units: mmHg, mL, s.
 """
@@ -114,9 +114,10 @@ class NewModel:
         self.Pa_n = 100.0
         self.k_E = k_E                                          # Ursino's elastance coefficient, storage target only
 
-        # Switchable options (spec 7.10). Defaults reproduce the model without them exactly.
+        # Switchable options (spec 7.10, 7.19)
         self.kC_scale = 1.0        # width of the C(x) sigmoid relative to Ursino's. 1 = Ursino
-        self.csf_production = "constant"   # CSF production (spec 7.19): "constant" = S1, "ursino" = filtration-driven
+        self.csf_production = "ursino"     # CSF production: "ursino" = filtration-driven (default since 23 Dec 2026,
+        #                                    provisional, spec 7.34), "constant" = S1
         # Outputs (spec 7.10)
         self.CBV_total_n = 56.0    # total CBV at rest [mL]. PLACEHOLDER: 4 mL/100 g x 1400 g, not from the project sources
         self.r_MCA_n, self.k_MCA = 0.14, 12.0   # MCA radius at rest [cm] and rigidity (Ursino Table 1, Eq. 20)

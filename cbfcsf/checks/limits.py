@@ -38,6 +38,8 @@ FLIP_MAX = 4                                 # more switch changes than this dur
 FLOW_TOL = 1e-9                              # a flow below -FLOW_TOL [mL/s] runs against its assumed direction
 WORKERS = 8
 
+# laws = kinds of CSF production. PaCO2, P_vs and the whole second part run with constant production only, which is not the
+# default of NewModel any more (filtration-driven since 23 Dec 2026, spec 7.34).
 SWEEPS = {   # key: (Inputs field, label, unit, resting value, grid, laws, bisection tolerance)
     "Pa": ("Pa", "mean arterial pressure P_a", "mmHg", 100.0, np.arange(20.0, 301.0, 20.0), ("constant", "ursino"), 1.0),
     "PaCO2": ("PaCO2", "arterial CO2 pressure P_aCO2", "mmHg", 40.0, np.arange(15.0, 101.0, 5.0), ("constant",), 1.0),
