@@ -33,3 +33,7 @@ outputs/coupling/ursino_to_vanek_D80.csv
 Capnometry_and_MRI_data/
 # NotebookLM source pack: quotes the supervisor meetings, local only
 notebooklm/
+
+# Figures drawn from measured recordings of volunteers: local only
+outputs/new/measured/
+outputs/new/new_model_etco2_csv.png
