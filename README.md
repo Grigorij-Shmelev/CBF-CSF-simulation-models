@@ -15,7 +15,7 @@ Python 3.14, packages in `requirements.txt` (`pip install -r requirements.txt`).
 
 ```
 python run.py --list                    models, flags and experiments
-python run.py new                       new 0D model: default run (all scenarios, cross-checks, figures; ~2 min)
+python run.py new                       new 0D model: default run (all scenarios, cross-checks, figures; ~30 s)
 python run.py new --rest --co2 --lit    only these parts of the default run
 python run.py new --all                 + calibration, sensitivity, options, LIT fit, parameter sensitivity (~20 min)
 python run.py new --etco2               only: 5 % CO2 3 x 3 min, end-tidal-shaped input (placeholder shape; not in --all; ~30 s)
@@ -26,6 +26,8 @@ python run.py new --limits              only: limits of validity, one input swep
 python run.py new --limits-extra        only: second part (epidural, respiration, occlusion + MAP/CO2, MAP x CO2; ~4 min)
 python run.py new --production-sweeps   only: what CSF production depends on, one quantity at a time (~20 s, 8 processes)
 python run.py ui                        interactive window for the new model: sliders, Run, compare (guide: docs/ui_guide.md)
+python tools/explain_numbers.py         prints the numbers needed to follow the new model by hand (resting state step by step, one
+                                        evaluation of the equations, the scenarios over time; writes no file)
 python run.py ursino --all              Ursino 2010: baseline, steal figure, node-pressure check
 python run.py vanek --all               Vanek 2015: baseline, lumbar infusion test
 python run.py stepanik --all            Stepanik: baseline, lumbar infusion test
@@ -41,6 +43,7 @@ Figures and tables go to `outputs/<model>/` (new, ursino, vanek, stepanik, compa
 | `cbfcsf/checks/` | the checks of each model (`new.py`: tests of the new model and its main run) |
 | `cbfcsf/` | `crosscheck.py` (new model vs the source codes), `fit_lit.py` (LIT fitting tool), `plots.py`, `ui.py` (interactive window), `common/` (shared helpers), `cli.py` (behind `run.py`) |
 | `experiments/` | analyses (not checks) |
+| `tools/` | `explain_numbers.py`: the new model with real numbers, step by step |
 | `mat_models/` | thin wrappers: every old command still works |
 | `tests/` | `test_regression.py`: re-runs every command and compares with `tests/golden/` exactly |
 
@@ -190,7 +193,7 @@ This repository contains core mathematical model definitions, standalone clinica
 
 ##### 2. Integrated Multi-Scale & Benchmarking Pipelines
 *   **`VU_unified_brain_model.py`**
-    *   **Description:** Primary 28-ODE sequential multi-scale pipeline coupling Ursino's active vascular engine ($\Delta V_{\mathrm{blood}}, P_v$) as dynamic boundary conditions into Vaněk's 5-compartment CSF solver. Supports combined clinical stress tests (ICA occlusion, hypercapnia, lumbar infusion) and exports standardized CSV datasets formatted for David's PC-MRI validation pipeline.
+    *   **Description:** Primary 28-ODE sequential multi-scale pipeline coupling Ursino's active vascular engine ($\Delta V_{\mathrm{blood}}, P_v$) as dynamic boundary conditions into Vaněk's 5-compartment CSF solver. Supports combined clinical stress tests (ICA occlusion, hypercapnia, lumbar infusion) and exports standardized CSV datasets formatted for a PC-MRI validation pipeline.
     *   **Usage:** Execute via `python VU_unified_brain_model.py`.
 *   **`unified_brain_model.py`**: removed on 20 Nov 2026 (initial prototype, superseded by `VU_unified_brain_model.py`; its outputs stay in `outputs/coupling/`).
 *   **`compare_all_models.py`**

@@ -4,6 +4,8 @@
 
 All numbers below come from the current code: `python run.py new` and its stages (Section 6). The regression test
 `tests/test_regression.py` checks that they do not change. *(inference)* marks an interpretation, not a code result.
+"Ursino's code" and "Vaněk's code" mean the Python implementations of the two published models in this repository
+(`cbfcsf/models/ursino_2010.py`, `vanek_2015.py`), not the authors' own programs.
 
 > **Summary**
 >
@@ -16,8 +18,8 @@ All numbers below come from the current code: `python run.py new` and its stages
 > 3. **The resting state uses literature values only, nothing is fitted:** ICP 9.47 mmHg, CBF 12.5 mL/s, stressed blood volume 14.2 mL.
 > 4. **The three required scenarios.** 5 % CO2: CBF +31.6 %, stressed CBV +3.5 mL. Lumbar infusion test (1.5 mL/min for 10 min):
 >    CBV **rises** by 0.9 mL. Left MCA occlusion (30 min): residual flow 12 % of rest in the territory, CBV −2.5 mL.
-> 5. **It agrees with the code of the source models** on the scenarios each of them can run: within 0.3 percentage points of
->    Ursino's code in flow (MCA occlusion, 5 % CO2, arterial pressure 100 → 80 mmHg; 1.3 points at 60 mmHg CO2) and within 9 % of
+> 5. **It agrees with the source models** (as implemented in this repository) on the scenarios each of them can run: within 0.3 percentage
+>    points of Ursino's code in flow (MCA occlusion, 5 % CO2, arterial pressure 100 → 80 mmHg; 1.3 points at 60 mmHg CO2) and within 9 % of
 >    Vaněk's code in the ICP rise after 5 min of infusion.
 > 6. **CSF production is driven by filtration, for now.** The more the capillary pressure exceeds the ventricular pressure, the more
 >    CSF is produced; in practice production follows blood flow, so a lasting change of CBF also moves ICP. This is a provisional
@@ -27,10 +29,24 @@ All numbers below come from the current code: `python run.py new` and its stages
 
 ---
 
+## How to read this model
+
+Begin with the diagram (Fig. 1): blood is black, CSF is blue, and every bulge stores something. The rest follows from three kinds of equations:
+a flow is a pressure difference divided by a resistance; a volume changes by inflow minus outflow; a wall law says which pressure belongs to a
+volume. **What a symbol means**, its unit and its name in the code: Table 1 in [Section 2](#2-variable-declaration). **Where a number comes from**
+(literature, computed at rest, chosen, or only a placeholder): the parameter table in [Section 3.7](#37-parameters). For a first reading take the
+summary, Fig. 1, [Section 3.1](#31-why-the-states-are-volumes-and-icp-is-solved) (why ICP is solved and not integrated),
+[Section 3.6](#36-resting-state-newmodel_calibrate) (how the resting pressures follow from each other) and the results in
+[Section 4.1](#41-overview). `python tools/explain_numbers.py` prints the resting state step by step and one evaluation of the equations with all
+intermediate values, so that both can be followed by hand.
+
+Abbreviations: CBF, CBV = cerebral blood flow, cerebral blood volume; CSF = cerebrospinal fluid; ICP = intracranial pressure; SAS = subarachnoid
+space; MCA, ICA = middle cerebral, internal carotid artery; LIT = lumbar infusion test.
+
 ## 1. Purpose and requirements
 
-The model simulates the **time course of the intracranial volumes** (cerebral blood volume CBV, CSF volume, brain volume)
-together with ICP and the regional blood flows, in three scenarios:
+The model simulates the **time course of the intracranial volumes** (cerebral blood volume CBV and CSF volume; the volume of the brain is
+assumed constant) together with ICP and the regional blood flows, in three scenarios:
 
 | Scenario | Question | Minimal mechanism needed |
 | ------ | ------ | ------ |
@@ -62,7 +78,9 @@ separate file, `cbfcsf/models/new_model.py`.
 **Fig. 1.** Hydraulic analog of the new model as implemented in `cbfcsf/models/new_model.py` (drawn in the style of
 Ursino & Giannessi 2010, Fig. 1). Every bulge is one state: a blood volume inside the skull, a CSF pressure in the spinal
 canal. Junctions without a bulge are algebraic nodes. The skull is rigid and has no compliance of its own; the cranial
-SAS fills the space around the vessels, and its pressure $P_2$ (= ICP) is algebraic too. Black: blood; blue: CSF.
+SAS fills the space around the vessels, and its pressure $P_2$ (= ICP) is algebraic too. Black: blood; blue: CSF. An open circle is a
+connection to the SAS ($P_2$) or to the capillaries ($P_c$): CSF production $q_f$ is driven by the capillary pressure through $R_f$, but its volume is
+not taken from the blood (Section 4.10).
 
 **Table 1.** Symbols, code names, meanings and units. $k \in \lbrace mL, rL, mR, rR \rbrace$ ($m$ = MCA territory, $r$ = rest of brain;
 $L$, $R$ = side); $S \in \lbrace L, R \rbrace$.
@@ -94,18 +112,23 @@ $L$, $R$ = side); $S \in \lbrace L, R \rbrace$.
 | $q^{in}_k$, $q_k$ | `q_in`, `q_k` | inflow into and outflow from compartment $k$; $q_k$ is sensed by the controllers | mL/s |
 | $q^c_S$ | `q_c` | anastomotic flow rest → MCA territory of side $S$ | mL/s |
 | $q_{ICA,S}$, $q_{pv}$, $q_{vs}$ | `q_ICA`, `q_pv`, `q_vs` | ICA inflow; capillary → venous; venous → sinus | mL/s |
-| $F_{12} \dots F_{45}$, $F_{out}$ | `F12`, `F23`, `F_out` | CSF flows along the chain; resorption into the sinus | mL/s |
+| $F_{23}$, $F_{out}$ | `F23`, `F_out` | CSF flow from the skull into the spinal canal; resorption into the sinus | mL/s |
+| $F_{12}$, $F_{34}$, $F_{45}$ | `F12`; `F34`, `F45` | other CSF flows along the chain. Used inside `_flows()` and `rhs()`, not among the outputs of `observe()` | mL/s |
 | $q_f$ | `q_f` | CSF production: flow of new CSF into the ventricles (0.00637 at rest = 550 mL/day) | mL/s |
 | CBF | `CBF` | total flow $\sum_k q_k$ | mL/s |
-| $V_{blood}$ | `Vblood` | stressed CBV $= \sum_k V_k + V_v$ | mL |
+| $V_{blood}$ | `Vblood`; at rest `Vblood0` | stressed CBV $= \sum_k V_k + V_v$; its arterial part is `Va_total` | mL |
+| – | `Vcranial` | $V_{blood} + V_1 + V_2$, constant because the skull is rigid (checked in every run) | mL |
+| $\Delta V_{spinal}$, $\Delta V_{CSF}$ | `dVspinal`, `dVcsf` | change of the spinal and of the whole CSF volume. The absolute spinal volume is not modelled | mL |
+| – | `csf_net_in` | $\int (q_f + \sum I - F_{out})\,dt$; must equal $\Delta V_{CSF}$ (checked in every run; $\sum I$ is `I_total`) | mL |
 | CBV % | `CBV_pct` | change of $V_{blood}$ in % of a total CBV at rest (placeholder 56 mL) | % |
-| $v_{MCA}$ | `v_MCA` | flow velocity in the MCA (as a transcranial Doppler would see it) | cm/s |
+| $v_{MCA}$, $r_{MCA}$ | `v_MCA`, `r_MCA` | flow velocity in the MCA (as a transcranial Doppler would see it) and its radius | cm/s, cm |
+| – | `res` | largest residual of the five algebraic equations | mL/s |
 | **Variable elements** | | | |
 | $C_k(x_k)$ | `C` | arteriolar compliance, sigmoid of $x_k = x_{CO_2,k} - x_{aut,k}$ | mL/mmHg |
 | $R_k$ | `R` | arteriolar resistance $R_{n,k}(V_{n,k}/V_k)^2$ | mmHg·s/mL |
 | $P_v - P_2$ | `wv` | venous transmural pressure, grows exponentially with $V_v$ | mmHg |
 | $C_{3C}, C_{4T}, C_{5L}$ | `wall_compliance(...)` | spinal wall compliances, fall with the transmural pressure | mL/mmHg |
-| $R_{vs}$ | – | collapsible outlet (Starling resistor): drains to $\max(P_2, P_{vs})$ | mmHg·s/mL |
+| $R_{vs1}$ | `R_vs1` | resistance of the collapsible outlet (Starling resistor), which drains to $\max(P_2, P_{vs})$; the resistance itself is constant | mmHg·s/mL |
 
 ## 3. Methods
 
@@ -153,7 +176,7 @@ $$R_k = R_{n,k}\left(\frac{V_{n,k}}{V_k}\right)^{2} \qquad (3)$$
 
 Venous compartment (Ursino Eq. 11–12 integrated: $C_v = 1/(k_{ven} u)$ gives an exponential law):
 
-$$P_v = P_2 + P_{v1} + u_n e^{ k_{ven}(V_v - V_{vn})}, \qquad u_n = P_{v,n} - P_{2,n} - P_{v1} = 7.07\ \text{mmHg} \qquad (4)$$
+$$P_v = P_2 + P_{v1} + u_n e^{ k_{ven}(V_v - V_{vn})}, \qquad u_n = P_{v,n} - P_{2,n} - P_{v1} = 7.075\ \text{mmHg} \qquad (4)$$
 
 The vein stiffens as it fills.
 
@@ -218,7 +241,7 @@ $P_1 = P_2 + R_{12}(q_f + I_1)$.
 
 For given states, all five equations are **linear** in $z$, apart from three switches: whether the outlet veins are collapsed
 ($P_2 \ge P_{vs}$), whether resorption is active ($P_2 > P_{vs}$) and whether CSF is produced ($P_c > P_1$). So every evaluation of the right-hand side solves one
-5 × 5 linear system, and repeats it if a switch changed (at most 4 times). In all scenario runs the switches were self-consistent.
+5 × 5 linear system, and solves again if the solution contradicts an assumed switch (at most 4 solves in all). In all scenario runs the switches were self-consistent.
 
 **Fig. 2.** What happens at every evaluation of the right-hand side:
 
@@ -274,18 +297,21 @@ keyword, e.g. `NewModel(kC_scale=3.0)`; the resting state is then recomputed.
 | $\tau_{aut}$, $G_{aut}$ | `tau_aut`, `G_aut` | 20 s, 0.9 | known | Ursino Table 1 |
 | $\tau_{CO_2}$, $G_{CO_2}$ | `tau_CO2`, `G_CO2` | 40 s, 4.0 | known | Ursino Table 1 |
 | $\text{sat}_1$, $\text{sat}_2$ | `sat1`, `sat2` | 7, 0.4 | known (sat1 doubtful) | Ursino Table 1 |
-| $k_{CO_2}$, $b_{CO_2}$, $P_{aCO_2,n}$ | `k_CO2`, `b_CO2`, `PaCO2_n` | 15, −0.5, 40 mmHg | known | Ursino Table 1 and text (see note) |
+| $k_{CO_2}$, $P_{aCO_2,n}$ | `k_CO2`, `PaCO2_n` | 15, 40 mmHg | known | Ursino Table 1 |
+| $b_{CO_2}$ | `b_CO2` | −0.5 | known (sign: see note) | Ursino, text on p. 961; Table 1 prints +0.5 |
 | $R_{pv}$, $R_{vs1}$ | `R_pv`, `R_vs1` | 0.880, 0.366 | known | Ursino Table 1 |
 | $k_{ven}$, $P_{v1}$ | `k_ven`, `P_v1` | 0.155 mL⁻¹, −2.5 mmHg | known | Ursino Table 1 |
-| $P_{vs}$ | `Pvs_n` | 6 mmHg | known | Ursino Table 1 |
+| $P_{vs}$ at rest | `Pvs_n` | 6 mmHg | known | Ursino Table 1 |
+| $P_a$ at rest | `Pa_n` | 100 mmHg | known | Ursino p. 962 |
 | $q_n$, $C_n$ (totals) | `q_n_total`, `C_n_total` | 12.5 mL/s, 0.200 | known | Ursino Table 1 |
 | Territory weights (MCA, rest) | `w` | 0.30, 0.20 per side | known | Ursino Table 1 ($W_{MCA}$; $W_{ACA2}+W_{PCA2}$) |
-| $R_{ICA}$, $R_{MCA}$ | `R_ICA`, `R_MCA` | 0.569, 1.44 | known | Hagen–Poiseuille with Ursino's geometry |
+| $R_{ICA}$, $R_{MCA}$ | `R_ICA`, `R_MCA` | 0.569, 1.44 | derived | Hagen–Poiseuille, $R = 8\eta l/(\pi r^4)$, with Ursino's Table 1: radius 0.205 and 0.14 cm, length 13.15 and 7.25 cm, viscosity 0.04 Poise |
 | $R_c$ (MCA ↔ rest) | `R_c` | 56 | known | Ursino's $R_{c,am}$ = 105 and $R_{c,pm}$ = 120 in parallel |
 | $k_E$ | `k_E` | 0.077 mL⁻¹ | known | Ursino Table 1 (storage target only) |
 | $r_{MCA,n}$, $k_{MCA}$ | `r_MCA_n`, `k_MCA` | 0.14 cm, 12 | known | Ursino Table 1, Eq. 19–20 (output $v_{MCA}$ only) |
 | $R_{12}$, $R_{23}$, $R_{34}$, $R_{45}$ | `R12` … `R45` | 160, 0.30, 0.40, 0.30 | known | Vaněk Tab. 6.2.1 |
-| $C^0_{3C}$, $C^0_{4T}$, $C^0_{5L}$ | `C3C0`, `C4T0`, `C5L0` | 1.125, 1.5, 2.25 (× $s$) | known | Vaněk Tab. 6.2.1 |
+| $C^0_{3C}$, $C^0_{4T}$, $C^0_{5L}$ | `C3C0`, `C4T0`, `C5L0` | 1.125, 1.5, 2.25, each × $s$ | known × derived | Vaněk Tab. 6.2.1; the attributes hold the scaled values 2.351, 3.134, 4.702 |
+| $s$ | `c_sp_scale` | 2.090 | derived | storage at rest $= 1/(k_E P_{2,n})$ (Section 3.6); 1 gives Vaněk's values |
 | $a$, $r$ (spinal walls) | `a_sp`, `r_sp` | 0.6, 0.6 | unknown | Štěpáník's MATLAB code only |
 | $S_1$ | `S1` | 550 mL/day | known | Vaněk; CSF production at rest |
 | $\alpha$ | `alpha` | 0.11 mL·min⁻¹·mmHg⁻¹ | known, estimable | Štěpáník's MATLAB code; $1/\alpha$ is the outflow resistance of a LIT |
@@ -295,13 +321,15 @@ keyword, e.g. `NewModel(kC_scale=3.0)`; the resting state is then recomputed.
 | $R_{com}$ | `R_com` | 15 | unknown | start value: Ursino's ACoA (14.9); matters only for an ICA occlusion |
 | $V_{vn}$ | `V_vn` | 4.5 mL | unknown | Ursino "4–5 mL"; shifts $V_v$ by a constant |
 | $C_{min}$ | `C_min_frac` | 0.05 $C_n$ | unknown | bound against a negative compliance |
+| – | `Pc_target` | 25 mmHg | not used | Ursino's basal capillary pressure (p. 962), kept only for comparison with $P_c$ = 25.05 |
 | Total CBV at rest | `CBV_total_n` | 56 mL | placeholder | 4 mL/100 g × 1400 g, not from the project sources; sets the % output only |
 | $s_C$ | `kC_scale` | 1 | option | off by default (Section 4.9) |
 | CSF production | `csf_production` | `"ursino"` | decided, provisional | `"ursino"`: filtration-driven, $q_f = \max(0, (P_c - P_1)/R_f)$, adapted from Ursino & Giannessi (2010, Eq. 2); option `"constant"`: $q_f = S_1$ (Section 4.10) |
 | $R_f$ | `R_f` (not with `"constant"`) | 2286.7 mmHg·s/mL | derived | $(P_{c,n} - P_{1,n})/S_1$: production $S_1$ at rest (Ursino's Table 1 value 2380 would give 528 mL/day) |
 
-Note on $b_{CO_2}$: the printed Eq. 23 of Ursino & Giannessi reads differently from their text and from their own code. The
-form used here follows the text ($A \approx 1$ at rest). The literal reading changes no scenario result.
+Note on $b_{CO_2}$: Ursino & Giannessi print $b_{CO_2}$ = +0.5 (Table 1) and place it outside the bracket of their Eq. 23, which would give $A$ = 0.62
+at rest. Their text (p. 961) says that $A$ stays close to 1 while the flow is above about half of normal. Eq. (14) with $b_{CO_2}$ = −0.5 follows the text,
+here and in `ursino_2010.py`. The literal reading changes no scenario result.
 
 ### 3.8 Scenarios, solver and checks
 
@@ -316,8 +344,9 @@ form used here follows the text ($A \approx 1$ at rest). The literal reading cha
 | Pulsatile | $P_a = 100 + 10\sin(2\pi\cdot 1.2 t)$ for 30 s |
 | Repeated 5 % CO2, end-tidal-shaped (opt-in, `--etco2`) | 3 × 180 s of 5 % CO2 from 120 s with 90 s of air between them (an upper bound; the exact value is not known yet), 1200 s of air after; run to 2040 s. Input: the inhaled-gas schedule through a first-order lag, $\tau$ = 20 s, plateau 47.5 mmHg (**placeholder shape**, Section 4.2.1); compared with the same schedule with 10 s ramps; sweeps $\tau$ = 5, 20, 40 s and air 30, 60, 90 s |
 
-Solver: `scipy.integrate.solve_ivp`, Radau, rtol $10^{-7}$, atol $10^{-9}$, maximum step 5 s (pulsatile run: rtol $10^{-6}$,
-atol $10^{-8}$, maximum step 0.02 s).
+Solver: `scipy.integrate.solve_ivp`, Radau, rtol $10^{-7}$, atol $10^{-9}$, maximum step 5 s in the scenarios. Exceptions: rest (no
+maximum), the infusion plateau (20 s), the runs behind the $s_C$ table and the $P_a$ 100 → 80 comparison (2 s); pulsatile runs: rtol $10^{-6}$, atol $10^{-8}$,
+maximum step 0.02 s (sine) and 0.01 s (recorded waveform); LIT fit: rtol $10^{-6}$, atol $10^{-8}$, 10 s.
 
 The bounds of the scenario checks were written down before each scenario was coded; those of the later cross-checks X3,
 X4 and X2c after exploratory runs, so they are regression bounds around a known agreement. Every run is checked for:
@@ -470,9 +499,9 @@ blockage is downstream of the node.
 
 No value of $R_{com}$ repairs the distribution. A third (basilar) inlet would; it is proposed, not implemented.
 
-### 4.6 Comparison with the code of the source models
+### 4.6 Comparison with the source models
 
-Each source model can run some of the scenarios. The new model was run against their code (`cbfcsf/crosscheck.py`):
+Each source model can run some of the scenarios. The new model was compared with their Python implementations in this repository (`cbfcsf/crosscheck.py`):
 
 | Scenario | Quantity | New model | Source model code | Check |
 | ------ | ------ | ------ | ------ | ------ |
@@ -599,7 +628,7 @@ constant production, $q_f = S_1$. The index $n$ marks the value at rest.
 | $R_f$ | resistance to CSF formation | mmHg·s/mL | 2286.7 | **calibrated** so that $q_f = S_1$ at rest (Ursino & Giannessi, Table 1: 2380, which would give 528.4 mL/day here) | `_calibrate()`, `R_f` |
 | $S_1$ | CSF production at rest; with the option, at all times | mL/s | 0.00637 (= 550 mL/day) | Vaněk | `S1` |
 | $V_1$ | CSF volume in the ventricles | mL | 30 | Štěpáník's MATLAB code | state `y[5]` of `rhs()`, `V10` |
-| $F_{12}$ | CSF flow from the ventricles to the subarachnoid space, $(P_1 - P_2)/R_{12}$ | mL/s | 0.00637 | Eq. (9) | `_flows()`, output `F12` |
+| $F_{12}$ | CSF flow from the ventricles to the subarachnoid space, $(P_1 - P_2)/R_{12}$ | mL/s | 0.00637 | Eq. (9) | `F12` inside `_flows()` |
 | $R_{12}$ | resistance of that path | mmHg·s/mL | 160 | Vaněk Tab. 6.2.1 | `R12` |
 | $I_1$ | infusion into the ventricles | mL/s | 0 (in every scenario here) | input | `Inputs.infusion` |
 | $P_{vs}$ | pressure in the dural sinuses | mmHg | 6 | Ursino & Giannessi, Table 1 | `Inputs.Pvs` |
@@ -740,7 +769,7 @@ there (up to 0.36 mL over a run). No other scenario comes that close.
 With filtration-driven CSF production (the default, Section 4.10), one quantity at a time is moved from rest (10-s ramp, held for 2 h) while
 everything else stays at its resting value: arterial pressure 60–140 mmHg, ICP 5–50 mmHg (set by a constant infusion or withdrawal) and four resistances (× 0.5 to × 2). Every point is run with
 autoregulation working and blocked ($G_{aut}$ = 0; the vessels still distend passively): 104 runs. The dashed line is the limit of rigid
-vessels, where production is proportional to CPP.
+vessels, where production is proportional to the perfusion pressure $P_a - \text{ICP}$.
 
 ![production sweeps](outputs/new/new_model_production_sweeps.png)
 
@@ -760,8 +789,8 @@ In every steady state
 $$q_f = \frac{P_c - P_1}{R_f} = \frac{\max(P_2, P_{vs}) - P_2 + (R_{vs1} + R_{pv})\,\text{CBF}}{R_f + R_{12}}.$$
 
 1. **Above the sinus pressure ICP lowers production only through the blood flow.** With autoregulation working, ICP up to 25 mmHg changes production by less
-   than 3 %; above that the arterioles are fully dilated and production falls with CBF. With autoregulation blocked it falls from the
-   start (−28 % at 20 mmHg).
+   than 3 %; at about 30 mmHg the arterioles are fully dilated, and from there on production falls steeply with CBF. With autoregulation
+   blocked it falls from the start (−28 % at 20 mmHg).
 2. **"Production follows CBF" is not general**: the venous resistance changes production in proportion while CBF stays within 0.3 %.
 3. **Below the sinus pressure** the venous outlet is open and ICP acts directly (+6.8 % at 5 mmHg with CBF +0.4 %).
 4. **The outflow resistance** changes ICP but hardly production, so the infusion test still measures $\alpha$.
@@ -823,7 +852,7 @@ How to install and use it, what each control means and eight experiments with th
    An end-tidal-shaped input removes the jump but makes the response slower: 90 % of the CBF rise takes at least about 64 s for any
    input, set by $\tau_{CO_2}$ (Section 4.2.1). Whether that is too slow needs measured response times.
 7. **The storage equals Ursino's only at rest.** Vaněk's wall law falls faster with pressure: at 22 mmHg (end of the LIT) the
-   model has 0.26 mL/mmHg against Ursino's 0.58.
+   model has 0.27 mL/mmHg against Ursino's 0.58.
 8. **Brain volume is constant:** no edema and no tissue damage, so the stroke is fully reversible.
 9. **Not every volume drives the dynamics.** Only the arterial volumes do ($P = V/C$, $R \propto 1/V^2$). The venous
    resting volume $V_{vn}$ is an arbitrary offset. With the blood walls facing the SAS only, $V_1$ stays at 30 mL and $V_2$ is
@@ -838,7 +867,7 @@ from `mat_models/` takes the same flags).
 
 | Command | What it does | Time |
 | ------ | ------ | ------ |
-| `python run.py new` | default run: rest, CO2 60 mmHg, 5 % CO2, LIT, MCA and ICA occlusion, pulsatile input, cross-checks, outputs; 77 checks; figures `outputs/new/new_model_{co2,co2_5pct,lit,stroke,ica}.png` | 2 min |
+| `python run.py new` | default run: rest, CO2 60 mmHg, 5 % CO2, LIT, MCA and ICA occlusion, pulsatile input, cross-checks, outputs; 77 checks; figures `outputs/new/new_model_{co2,co2_5pct,lit,stroke,ica}.png` | 30 s |
 | `python run.py new --rest --co2 --lit …` | only these parts of the default run (`--help` lists them) | |
 | `python run.py new --calibrate` | + Vaněk's raw spinal compliances, pulse check with Štěpáník's data file (needs the local file) | 3 min |
 | `python run.py new --sensitivity` | + test of $\varphi_v$ | 7 min |
@@ -856,7 +885,10 @@ from `mat_models/` takes the same flags).
 | `python run.py ui --selftest` | 43 checks of the window without a display (U0–U6); 8 processes | 20 s |
 | `python run.py ui --screenshot` | the figure `docs/ui_screenshot.png` (Fig. 14) | 9 s |
 | `python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180` | only: the model driven by a measured end-tidal curve (CSV with the header `time_s, etco2`; unit `mmHg`, `kPa` or `percent`, never guessed; onsets in the file's own time); figure `new_model_etco2_csv.png` | |
+| `python tools/explain_numbers.py` | prints the numbers needed to follow the model by hand: every symbol at rest, the walls, the algebraic system, the resting state step by step, one evaluation of `rhs()` with all intermediate values, the scenarios over time; 5 checks; writes no file. `--section 5` prints one part, `--all` adds the long studies (sweeps, limits, sensitivity, fit) | 20 s; `--all` 12 min |
 | `python tests/test_regression.py` | re-runs every command and compares with the golden outputs exactly | 25–40 min |
+
+The times are approximate, for one computer with 16 threads.
 
 Where to find each part in the code:
 
@@ -872,6 +904,7 @@ Where to find each part in the code:
 | `NewModel.simulate()`, `observe()` | integration; outputs (ICP, CBF, CBV, `CBV_pct`, `v_MCA`, CSF volumes) |
 | `cbfcsf/checks/new.py` | the scenarios, the checks and their bounds, `main()` |
 | `cbfcsf/common/signals.py` | input signals; `EtCO2Protocol`, `etco2_curve()`, `read_etco2_csv()` (Section 4.2.1) |
+| `cbfcsf/common/physics.py` | wall law of the spinal canal (Eq. 5), its volume in closed form (Section 4.11), Hagen–Poiseuille resistance |
 | `cbfcsf/crosscheck.py` | the runs of Ursino's and Vaněk's code used in Section 4.6 |
 | `cbfcsf/fit_lit.py` | LIT fitting tool |
 | `cbfcsf/ui.py` | interactive window: `run_case()` computes one run, `Window` draws the controls and panels (Section 4.13); checks in `cbfcsf/checks/ui.py` |

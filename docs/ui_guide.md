@@ -132,7 +132,7 @@ The values at rest are those of the calibrated model; `python run.py new --rest`
 | $\tau_{aut}$, $\tau_{CO_2}$ | how fast they react | s | 20, 40 | Ursino & Giannessi, Table 1 | `tau_aut`, `tau_CO2` |
 | $G_{aut}$, $G_{CO_2}$ | gains | – | 0.9, 4.0 | Ursino & Giannessi, Table 1 | `G_aut`, `G_CO2` |
 | $A$ | switches the CO2 reaction off when the flow falls below about half (ischemia) | – | 1.00 | Ursino & Giannessi, Eq. 23 | `rhs()` |
-| $k_{CO_2}$, $b_{CO_2}$ | steepness and position of that switch | – | 15, −0.5 | Ursino & Giannessi, Table 1 and text | `k_CO2`, `b_CO2` |
+| $k_{CO_2}$, $b_{CO_2}$ | steepness and position of that switch | – | 15, −0.5 | Ursino & Giannessi: Table 1 (15) and the text on p. 961 (−0.5; Table 1 prints +0.5) | `k_CO2`, `b_CO2` |
 | $V$, $V_n$ | blood volume that stretches the arterioles of one territory, now and at rest | mL | 2.91 (MCA), 1.94 (rest of the hemisphere) | Eq. 4 at rest | states `y[0:4]`; `V_n` |
 | $C(x)$ | compliance (softness) of these arterioles; at most 1.4 times the resting value | mL/mmHg | 0.060, 0.040 | Ursino & Giannessi, Eq. 24–26, Table 1 | `_wall()`, output `C` |
 | $P_k$ | pressure in these arterioles | mmHg | 58.04 | computed | `_flows()`, output `Pk` |
@@ -214,7 +214,7 @@ Scenario **Lumbar infusion test**, duration 60 min. Infusion 1.5 mL/min, then 3 
 | stressed blood volume | +0.93 mL | −1.44 mL |
 
 **Expect:** ICP climbs to a plateau. At 1.5 mL/min the brain does not notice, at 3 mL/min blood flow and production fall. **Why:** ICP rises until resorption carries the extra fluid (Eq. 10). A high ICP lowers the pressure that
-drives blood through the brain. Up to an ICP of about 25 mmHg autoregulation makes up for it; above that the arterioles are fully widened and the flow falls. Because production falls too, doubling the
+drives blood through the brain. Up to an ICP of about 25 mmHg autoregulation makes up for it; at about 30 mmHg the arterioles are fully widened, and from there on the flow falls steeply. Because production falls too, doubling the
 infusion does not quite double the rise of ICP (+26.2 instead of 2 × 13.6 mmHg).
 
 ### 6.3 Which kind of CSF production? Look at the undershoot

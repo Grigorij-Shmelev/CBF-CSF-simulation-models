@@ -1,4 +1,4 @@
-"""Input signals."""
+"""Input signals: functions of time t [s] that drive the models (ramps, pulses, end-tidal CO2 curves, measured data)."""
 import csv
 from dataclasses import dataclass
 
@@ -7,18 +7,22 @@ from scipy.interpolate import PchipInterpolator
 
 
 def pchip(t, signals):
-    """Shape-preserving PCHIP interpolator of every signal sampled on the grid t: {name: f(t)}."""
+    """Smooth curve through samples: a PCHIP interpolator (piecewise cubic, no overshoot between the samples) for every signal.
+    t: increasing sample times [s]; signals: {name: samples}. Returns {name: f(t)}, each in the unit of its samples."""
     return {k: PchipInterpolator(t, v) for k, v in signals.items()}
 
 
 def ramp(t, pts):
-    """Piecewise-linear signal through pts = [(t0, v0), (t1, v1), ...]."""
+    """Value at time t [s] of the straight lines through pts = [(t0, v0), (t1, v1), ...]; constant before and after them.
+    Unit: that of the values v."""
     tt, vv = zip(*pts)
     return float(np.interp(t, tt, vv))
 
 
 def pulse(t, t_on, t_off, t_end, base, level, rise):
-    """Scenario input: base, ramp to level in `rise` s from t_on, hold, ramp back from t_off, base until t_end."""
+    """One intervention, value at time t [s] (spec 7.1, 7.3): `base` until t_on, straight line to `level` within `rise` seconds,
+    `level` until t_off, straight line back within `rise` seconds, `base` until t_end. Unit: that of base and level.
+    Used for PaCO2 [mmHg], the infusion rate [mL/s] and the factor on the resistance of an occluded artery [-]."""
     return ramp(t, [(0, base), (t_on, base), (t_on + rise, level), (t_off, level), (t_off + rise, base), (t_end, base)])
 
 
@@ -44,18 +48,22 @@ class EtCO2Protocol:
 
     @property
     def onsets(self):
+        """Start times of the inhalations [s]: t_rest + k (t_inhale + t_air), k = 0, 1, ..."""
         return tuple(self.t_rest + k * (self.t_inhale + self.t_air) for k in range(self.n_cycles))
 
     @property
     def offsets(self):
+        """End times of the inhalations [s]: onset + t_inhale."""
         return tuple(t + self.t_inhale for t in self.onsets)
 
     @property
     def t_end(self):
+        """End of the run [s]: last offset + t_after."""
         return self.offsets[-1] + self.t_after
 
 
 def _scalar_or_array(out):
+    """A float for a single time, the array for an array of times."""
     return float(out) if np.ndim(out) == 0 else out
 
 
@@ -88,7 +96,8 @@ def etco2_curve(proto=EtCO2Protocol()):
 
 
 def etco2_step(proto=EtCO2Protocol(), rise=10.0):
-    """The current switch-like input on the same schedule, for comparison: linear ramps of `rise` s (as pulse())."""
+    """PaCO2(t) [mmHg] with straight ramps of `rise` seconds on the same schedule (as pulse()): the switch-like input of the CO2
+    step scenarios, for comparison with etco2_curve() (spec 7.17)."""
     pts = [(0.0, proto.P0)]
     for on, off in zip(proto.onsets, proto.offsets):
         pts += [(on, proto.P0), (on + rise, proto.P0 + proto.dP), (off, proto.P0 + proto.dP), (off + rise, proto.P0)]
@@ -117,7 +126,7 @@ class EtCO2Data:
     dropped: int         # non-finite or unreadable samples that were dropped
 
     def to_model_time(self, t_csv, pad=120.0):
-        """Model time of a CSV time: t = 0 lies `pad` s before the first sample."""
+        """Model time [s] of a time in the CSV's clock: t_csv - t_first + pad, so t = 0 lies `pad` s before the first sample."""
         return np.asarray(t_csv, float) - self.t[0] + pad
 
     def function(self, pad=120.0, gap=0.0):
