@@ -51,6 +51,22 @@ SC_STROKE = "Stroke: left MCA occluded 30 min, then reopened"
 SC_ICA = "Left ICA occluded 30 min, then reopened"
 
 
+# Inputs of the scenarios (also used by the interactive window, cbfcsf/ui.py): rest, ramp at t_on, hold, ramp back at t_off
+def co2_input(level, t_on, t_off, t_end):
+    """PaCO2(t) [mmHg]: 40, then `level` between t_on and t_off [s], with 10-s ramps."""
+    return lambda t: pulse(t, t_on, t_off, t_end, 40, level, 10)
+
+
+def lit_input(rate, t_on, t_off, t_end):
+    """Infusion [mL/s] into the CSF compartments 1..5: `rate` into the lumbar one between t_on and t_off [s], 5-s ramps."""
+    return lambda t: np.array([0, 0, 0, 0, pulse(t, t_on, t_off, t_end, 0, rate, 5)])
+
+
+def occlusion_input(t_on, t_off, t_end):
+    """Occlusion of the left MCA: its resistance x 1000 between t_on and t_off [s], with 5-s ramps."""
+    return lambda t: np.array([pulse(t, t_on, t_off, t_end, 1, 1000, 5), 1.0, 1.0, 1.0])
+
+
 def common_checks(rep, tag, r, symmetric=True):
     """T2 rigid skull, T3 algebraic residual, T7 CSF bookkeeping (= L5, applied to every run), T4 symmetry."""
     rep.check(f"{tag} T2 rigid skull: max |dV_cranial|", np.max(np.abs(r["Vcranial"] - r["Vcranial"][0])), 0, 1e-3, "mL")
@@ -91,7 +107,7 @@ def test_rest(rep, m):
 
 def test_co2(rep, m):
     t_on, t_off, t_end = 120.0, 720.0, 3600.0
-    pco2 = lambda t: pulse(t, t_on, t_off, t_end, 40, 60, 10)
+    pco2 = co2_input(60, t_on, t_off, t_end)
     r = m.simulate(Inputs(PaCO2=pco2), t_end, t_eval=np.linspace(0, t_end, 3601), max_step=5.0)
     t = r["t"]
     i0, i1, i2 = marks(t, t_on, t_off)
@@ -140,7 +156,7 @@ def test_lit(rep, m):
     rep.check(f"L1 LIT plateau: |ICP - {plateau:.2f}|", abs(long["ICP"][-1] - plateau), 0, 0.1, "mmHg")
     plateau_sim = float(long["ICP"][-1])
 
-    inf = lambda t: np.array([0, 0, 0, 0, pulse(t, t_on, t_off, t_end, 0, rate, 5)])
+    inf = lit_input(rate, t_on, t_off, t_end)
     r = m.simulate(Inputs(infusion=inf), t_end, t_eval=np.linspace(0, t_end, 3121), max_step=5.0)
     t = r["t"]
     i0, i1, i2 = marks(t, t_on, t_off)
@@ -157,7 +173,7 @@ def test_lit(rep, m):
 def test_stroke(rep, m):
     """Occlusion of the left MCA: R_MCA,L x 1000 for 30 min, then reopened."""
     t_on, t_off, t_end = 120.0, 1920.0, 3120.0
-    occ = lambda t: np.array([pulse(t, t_on, t_off, t_end, 1, 1000, 5), 1.0, 1.0, 1.0])
+    occ = occlusion_input(t_on, t_off, t_end)
     r = m.simulate(Inputs(occlusion=occ), t_end, t_eval=np.linspace(0, t_end, 3121), max_step=5.0)
     t = r["t"]
     i0, i1, i2 = marks(t, t_on, t_off)
@@ -179,7 +195,7 @@ def test_stroke(rep, m):
 def test_co2_5pct(rep, m):
     """5 % CO2 inhalation, taken as PaCO2 = 47.5 mmHg (student's figure, not from the project sources)."""
     t_on, t_off, t_end = 120.0, 720.0, 1920.0
-    pco2 = lambda t: pulse(t, t_on, t_off, t_end, 40, 47.5, 10)
+    pco2 = co2_input(47.5, t_on, t_off, t_end)
     r = m.simulate(Inputs(PaCO2=pco2), t_end, t_eval=np.linspace(0, t_end, 1921), max_step=5.0)
     t = r["t"]
     i0, i1, i2 = marks(t, t_on, t_off)

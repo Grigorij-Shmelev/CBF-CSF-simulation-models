@@ -1,4 +1,5 @@
-"""Command line of the repository: python run.py --list | python run.py <model> [flags] | python run.py exp <name> [args].
+"""Command line of the repository: python run.py --list | python run.py <model> [flags] | python run.py ui |
+python run.py exp <name> [args].
 
 Every old command still works from mat_models/ (thin wrappers); this is the same code behind one entry point.
 All figures and tables go to outputs/<model>/.
@@ -104,6 +105,13 @@ def parser():
         for flag, text in flags:
             p.add_argument(f"--{flag}", action="store_true", help=text)
         p.add_argument("--all", action="store_true", help="all of the above")
+    p = sub.add_parser("ui", help="interactive window for the new model", description="Interactive window for the new model "
+                       "(guide: docs/ui_guide.md): set the parameters, Run, keep the run as reference, change one thing, run "
+                       "again and compare. Needs a display; the two flags below do not.")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--selftest", action="store_true", help="U0-U6: the window against simulate() and recorded results, "
+                   "without a display; under 1 min")
+    g.add_argument("--screenshot", action="store_true", help="write docs/ui_screenshot.png, without a display")
     p = sub.add_parser("exp", help="run an analysis script of experiments/", description="Run experiments/<name>.py "
                        "with the given arguments. --list shows them.")
     p.add_argument("name", choices=sorted(EXPERIMENTS))
@@ -123,6 +131,9 @@ def show_list():
     print(f"    --{'limits':<14}only: limits of validity, one input swept at a time (spec 7.23; not in --all), 8 processes")
     print(f"    --{'limits-extra':<14}only: second part: epidural, respiration, occlusion + MAP/CO2, MAP x CO2 (spec 7.25)")
     print(f"    --{'production-sweeps':<14} only: what CSF production depends on, one quantity at a time (spec 7.29), 8 processes")
+    print("python run.py ui                     interactive window for the new model (guide: docs/ui_guide.md)")
+    print(f"    --{'selftest':<14}checks of the window without a display, under 1 min")
+    print(f"    --{'screenshot':<14}write docs/ui_screenshot.png")
     for model, flags in SMALL.items():
         print(f"python run.py {model} [flags]")
         for flag, text in flags:
@@ -192,6 +203,9 @@ def main(argv=None):
         return 0
     if a.model == "new":
         return 1 if run_new(a) else 0
+    if a.model == "ui":
+        from cbfcsf.ui import main as run_ui
+        return 1 if run_ui(selftest=a.selftest, shot=a.screenshot) else 0
     if a.model == "exp":
         return run_experiment(a.name, a.args)
     return run_small(a.model, a)

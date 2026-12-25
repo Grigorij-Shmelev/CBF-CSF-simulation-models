@@ -10,6 +10,9 @@ __pycache__/
 .Rhistory
 .vscode/
 
+# Figures and tables saved from the interactive window (python run.py ui)
+outputs/ui/
+
 # Project instructions for the assistant: kept local (quotes from supervisor meetings)
 CLAUDE.md
 

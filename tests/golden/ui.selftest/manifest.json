@@ -1,0 +1,18 @@
+{
+ "argv": [
+  "@run.py",
+  "ui",
+  "--selftest"
+ ],
+ "arrays": {},
+ "files": {},
+ "id": "ui.selftest",
+ "rc": 0,
+ "runtime_s": 22.4,
+ "texts": {},
+ "variant": "new",
+ "workers": {
+  "count": 5,
+  "sha256": "ffb6261eaccf4df35f536f8d21594e1f0baad0958e6a3728600cd6010f8c9a03"
+ }
+}

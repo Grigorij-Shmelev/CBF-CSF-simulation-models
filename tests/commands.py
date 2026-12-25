@@ -65,6 +65,8 @@ COMMANDS = [
         stderr_unordered=True),                                     # spec 7.23, opt-in; alone: 8 worker processes
     Cmd("new.production_sweeps", new_only("@run.py", "new", "--production-sweeps"), masks=(T_SWEEPS,), exclusive=True,
         stderr_unordered=True),                                     # spec 7.29, opt-in; alone: 8 worker processes
+    Cmd("ui.selftest", new_only("@run.py", "ui", "--selftest"), exclusive=True, stderr_unordered=True),
+    # the interactive window without a display (spec 7.31); alone: 8 worker processes
     # ---- Ursino ---------------------------------------------------------------------------------------------------
     Cmd("ursino.baseline", new(["@run.py", "ursino", "--baseline"], M + "ursino_2010_model.py")),
     Cmd("ursino.steal", new(["@run.py", "ursino", "--steal"], M + "urs_steal_test.py")),

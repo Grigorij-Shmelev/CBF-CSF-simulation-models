@@ -1,0 +1,49 @@
+=== Interactive window: checks without a display (spec 7.31) ===
+
+test                                                 value  bound                           result
+U0 co2 (start-up): vs simulate(), max diff      5.3668e-06  [0, 1e-05] mmHg|mL   PASS
+U0 rest: vs simulate(), max diff                9.5164e-09  [0, 5e-05] mmHg|mL   PASS
+U0 etco2: vs simulate(), max diff               3.6096e-06  [0, 5e-05] mmHg|mL   PASS
+U0 lit: vs simulate(), max diff                 3.8283e-06  [0, 5e-05] mmHg|mL   PASS
+U0 mca: vs simulate(), max diff                 2.9958e-06  [0, 5e-05] mmHg|mL   PASS
+U1 rest: resting ICP                                9.4722  [9.472, 9.473] mmHg      PASS
+U1 rest: max |ICP - 9.472|                      4.4489e-11  [0, 0.0001] mmHg      PASS
+U1 rest: max |CBF change|                        8.793e-12  [0, 0.001] %         PASS
+U2a CO2 47.5: CBF change = 31.6                     31.605  [31.54, 31.66] %         PASS
+U2a CO2 47.5: stressed CBV change = 3.54             3.536  [3.534, 3.546] mL        PASS
+U2a CO2 47.5: highest ICP = 12.35                   12.352  [12.34, 12.36] mmHg      PASS
+U2a CO2 47.5: ICP at its end = 11.27                11.272  [11.26, 11.28] mmHg      PASS
+U2b CO2 60: CBF change = 51                         51.003  [50.94, 51.06] %         PASS
+U2b CO2 60: stressed CBV change = 5.78              5.7751  [5.774, 5.786] mL        PASS
+U2b CO2 60: highest ICP = 14.66                      14.66  [14.65, 14.67] mmHg      PASS
+U2c LIT 10 min: ICP at its end = 22.26              22.261  [22.25, 22.27] mmHg      PASS
+U2c LIT 10 min: stressed CBV change = 0.88         0.87592  [0.874, 0.886] mL        PASS
+U2d MCA occlusion: territory flow = 12.2              12.2  [12.14, 12.26] %         PASS
+U2d MCA occlusion: CBF change = -26.4              -26.394  [-26.46, -26.34] %         PASS
+U2d MCA occlusion: CBV change = -2.49              -2.4877  [-2.496, -2.484] mL        PASS
+U2d MCA occlusion: ICP at its end = 8.46            8.4642  [8.454, 8.466] mmHg      PASS
+U2e MAP 60, 2 h: CBF, % of rest = 40.9              40.926  [40.8, 41] %         PASS
+U2e MAP 80, 2 h: CBF, % of rest = 90.4              90.412  [90.3, 90.5] %         PASS
+U2f sinus pressure 15, 30 min: ICP = 18.45          18.453  [18.43, 18.47] mmHg      PASS
+U2f sinus pressure 15, 30 min: CBF change = -1.1     -1.0981  [-1.2, -1] %         PASS
+U3 constant: 5 % CO2 50 min, ICP = 9.5              9.5027  [9.49, 9.51] mmHg      PASS
+U3 constant: 5 % CO2 50 min, production = 550          550  [549.5, 550.5] mL/day    PASS
+U3 constant: LIT plateau, 83 min = 23.11            23.109  [23.1, 23.12] mmHg      PASS
+U3 constant: 3 x CO2, lowest ICP afterwards = 8.45       8.447  [8.44, 8.46] mmHg      PASS
+U3 constant: MCA occlusion, ICP change = -0.18    -0.17735  [-0.19, -0.17] mmHg      PASS
+U3 ursino: 5 % CO2 50 min, ICP = 10.58              10.584  [10.57, 10.59] mmHg      PASS
+U3 ursino: 5 % CO2 50 min, production = 724.5       724.52  [724, 725] mL/day    PASS
+U3 ursino: LIT plateau, 83 min = 23.04              23.037  [23.03, 23.05] mmHg      PASS
+U3 ursino: 3 x CO2, lowest ICP afterwards = 8.8       8.805  [8.79, 8.81] mmHg      PASS
+U3 ursino: MCA occlusion, ICP change = -1.01        -1.008  [-1.02, -1] mmHg      PASS
+U3 constant: MCA occlusion, territory flow = 12.1      12.052  [12, 12.2] %         PASS
+U4 blocked, ICP raised to 20: ICP = 20                  20  [19.95, 20.05] mmHg      PASS
+U4 blocked, ICP raised to 20: production = 71.9      71.929  [71.4, 72.4] %         PASS
+U4 blocked, MAP 120: production = 158.3             158.33  [157.8, 158.8] %         PASS
+U4 working, MAP 120: production = 101.5             101.54  [101, 102] %         PASS
+U5 window: failed expectations                           0  [0, 0]           PASS
+U5 saved CSV vs plotted series, max diff        4.9944e-08  [0, 1e-06]           PASS
+U6 class-1/2 events in 18 runs                           0  [0, 0]           PASS
+
+43 pass/fail checks, 0 failed; 0 informational
+Right-hand-side evaluations per run: 3129 to 17314
