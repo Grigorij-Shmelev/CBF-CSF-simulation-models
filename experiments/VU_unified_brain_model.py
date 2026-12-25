@@ -137,7 +137,7 @@ class UnifiedBrainModel:
     def export_mri_validation_data(self, results, output_csv_path="mri_validation_dataset_v2.csv"):
         """
         Exports simulation results in a clean, standardized CSV structure formatted 
-        specifically for David's MRI validation pipeline.
+        specifically for an MRI validation pipeline.
         """
         df = pd.DataFrame({
             'time_s': results['t_v'],
