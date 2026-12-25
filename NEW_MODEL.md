@@ -343,6 +343,7 @@ here and in `ursino_2010.py`. The literal reading changes no scenario result.
 | ICA occlusion | $R_{ICA,L}$ × 1000, same timing |
 | Pulsatile | $P_a = 100 + 10\sin(2\pi\cdot 1.2 t)$ for 30 s |
 | Repeated 5 % CO2, end-tidal-shaped (opt-in, `--etco2`) | 3 × 180 s of 5 % CO2 from 120 s with 90 s of air between them (an upper bound; the exact value is not known yet), 1200 s of air after; run to 2040 s. Input: the inhaled-gas schedule through a first-order lag, $\tau$ = 20 s, plateau 47.5 mmHg (**placeholder shape**, Section 4.2.1); compared with the same schedule with 10 s ramps; sweeps $\tau$ = 5, 20, 40 s and air 30, 60, 90 s |
+| Repeated 5 % CO2, measured population values (opt-in, `--etco2-preset`) | 5 × 180 s of 5 % CO2 from 120 s with 180 s of air between them, 1200 s of air after; run to 2940 s; two sets of measured values and, for comparison, the placeholder values on both schedules (Section 4.2.2) |
 
 Solver: `scipy.integrate.solve_ivp`, Radau, rtol $10^{-7}$, atol $10^{-9}$, maximum step 5 s in the scenarios. Exceptions: rest (no
 maximum), the infusion plateau (20 s), the runs behind the $s_C$ table and the $P_a$ 100 → 80 comparison (2 s); pulsatile runs: rtol $10^{-6}$, atol $10^{-8}$,
@@ -356,7 +357,8 @@ X4 and X2c after exploratory runs, so they are regression bounds around a known 
 - left–right symmetry where the inputs are symmetric.
 
 The default run has **77 pass/fail checks, all pass, plus 5 informational rows** (Appendix A). The opt-in run
-`python run.py new --etco2` has its own **51 pass/fail checks, all pass, plus 4 informational rows** (Section 4.2.1).
+`python run.py new --etco2` has its own **51 pass/fail checks, all pass, plus 4 informational rows** (Section 4.2.1); `--etco2-preset all`
+has 45 (Section 4.2.2) and `--etco2-capno synthetic` 53 plus 1 informational row (Section 4.2.3), all pass.
 
 ## 4. Results
 
@@ -401,8 +403,8 @@ schedule $u(t)$ (a square wave, 40 or 47.5 mmHg) through a first-order lag, in c
 
 $$P_{aCO_2}(t) = u + \big(P_{aCO_2}(t_s) - u\big)\,e^{-(t - t_s)/\tau},\qquad \tau = 20\ \text{s on the rise and on the decay}.$$
 
-**The shape, $\tau$ and the plateau are placeholders** (from no source). A measured end-tidal curve replaces them through
-`--etco2-csv` without code changes. End-tidal CO2 is taken as arterial CO2 (an assumption). Air between inhalations: 90 s, an upper
+**The shape, $\tau$ and the plateau are placeholders** (from no source). Measured values can be used instead: population values with
+`--etco2-preset` (Section 4.2.2), one person's recording with `--etco2-capno` (Section 4.2.3) or any other curve with `--etco2-csv`. End-tidal CO2 is taken as arterial CO2 (an assumption). Air between inhalations: 90 s, an upper
 bound; the exact value is not known yet.
 
 ![end-tidal CO2](outputs/new/new_model_etco2.png)
@@ -447,6 +449,101 @@ What this shows:
    spinal canal, so the spinal pressure and ICP are below rest. Production refills it with the time constant storage / $\alpha$ ≈
    1.37 / 0.0018 ≈ 750 s (12.5 min): 0.24 mL are still missing at the end of the run.
 6. CBV rises by 3.58 mL in cycle 1 (6.4 % of the placeholder 56 mL); `v_MCA` and CBV reach 90 % of their rise within 3 s of CBF.
+
+#### 4.2.2 Measured values for the input (opt-in: `python run.py new --etco2-preset all`)
+
+The placeholder values of Section 4.2.1 come from no source. End-tidal CO2 has since been measured in 12 volunteers who breathed 5 % CO2 and air in
+turns (**measured by J. Šmíd, ČVUT, unpublished**). This option puts his population values into the same curve and shows what changes. The longer schedule is the one of
+these measurements, not of the MRI test of Section 4.2.1. **The default stays the placeholder**; whether, and with which set of values, it is replaced is still open.
+
+| Quantity | Symbol, unit | `placeholder` (default) | `smid_median` | `smid_lmem` |
+| ------ | ------ | ------ | ------ | ------ |
+| end-tidal CO2 at rest | $P_{et,0}$ [mmHg] | 40 | 41.11 | 41.11 |
+| rise of the plateau above rest | $\Delta P_{et}$ [mmHg] | 7.5 | 10.79 | 9.68 |
+| plateau | $P_{et,0} + \Delta P_{et}$ [mmHg] | 47.5 | 51.90 | 50.79 |
+| time constant in CO2 | $\tau_{on}$ [s] | 20 | 47.2 | 60.6 |
+| time constant in air | $\tau_{off}$ [s] | 20 | 33.3 | 44.3 |
+| schedule, after 120 s of rest | | 3 × (180 s CO2 + 90 s air) | 5 × (180 s CO2 + 180 s air) | 5 × (180 s CO2 + 180 s air) |
+| where the values come from | | no source | mean at rest; **medians** of exponential fits to 45 inhalations | mean at rest; a **linear mixed-effects model** of the same fits (ceiling 50.787 mmHg) |
+
+The values are in `ETCO2_PRESETS` (`cbfcsf/common/signals.py`). With $t_s$ the last switch of the gas, the curve (`etco2_curve()`) is
+
+$$P_{aCO_2}(t) = u + \big(P_{aCO_2}(t_s) - u\big)\,e^{-(t - t_s)/\tau},\qquad (u, \tau) = \begin{cases}(P_{et,0} + \Delta P_{et},\ \tau_{on}) & \text{while CO2 is inhaled}\\ (P_{et,0},\ \tau_{off}) & \text{in air}\end{cases}$$
+
+Eq. 14 reacts to the ratio $P_{aCO_2}/P_{aCO_2,n}$, so the model is built with $P_{aCO_2,n} = P_{et,0}$ and starts at rest. After the last inhalation the model breathes air for 1200 s (my choice), long
+enough to see ICP return.
+
+| | placeholder | placeholder values on the measured schedule | `smid_median` | `smid_lmem` |
+| ------ | ------ | ------ | ------ | ------ |
+| input: $t_{90}$ in inhalation 1 | 46.0 s | 46.0 s | 100.1 s | 116.6 s |
+| **CBF: $t_{90}$ in inhalation 1** | **88.5 s** | 88.5 s | **120.8 s** | **131.7 s** |
+| CBF: rise at the end of inhalation 1 | +31.0 % | +31.0 % | +39.7 % | +35.0 % |
+| CBF left at the start of inhalation 2, % of the rise | 11.6 % | 1.3 % | 3.0 % | 5.5 % |
+| CBV: rise in inhalation 1 | +3.58 mL | +3.58 mL | +4.65 mL | +4.08 mL |
+| **ICP: highest** (in inhalation 1; rest 9.47 mmHg) | **12.33 mmHg** | 12.33 mmHg | **13.40 mmHg** | **12.85 mmHg** |
+| ICP: lowest after the last inhalation (time after its end) | 8.80 mmHg (170 s) | 8.77 mmHg (168 s) | 8.60 mmHg (202 s) | 8.73 mmHg (232 s) |
+| **ICP undershoot** (rest minus lowest) | **0.67 mmHg** | 0.70 mmHg | **0.87 mmHg** | **0.74 mmHg** |
+
+![measured values](outputs/new/new_model_etco2_presets.png)
+
+**Fig. 3d.** Five 3-min inhalations of 5 % CO2 (shaded). Blue: medians; red: mixed model; dashed: the placeholder values on the same schedule. Measured values: J. Šmíd, ČVUT, unpublished.
+
+![measured values, inhalation 1](outputs/new/new_model_etco2_presets_cycle1.png)
+
+**Fig. 3e.** The first inhalation. Dots: $t_{90}$ of each curve; dotted line: 60 s after the start.
+
+What this shows:
+1. **The response becomes slower, because the input is slower.** CBF needs 121 s (medians) or 132 s (mixed model) instead of 88 s to reach 90 % of its rise. Most of this time is in the input: its own $t_{90}$ is 100 and 117 s.
+   *By hand:* three time constants are enough: the input follows the gas with $\tau_{on}$, $x_{CO_2}$ follows the input with $\tau_{CO_2}$ = 40 s, and CBF goes with $x_{CO_2} + \tau_{aut}\dot x_{CO_2}$, $\tau_{aut}$ = 20 s
+   (point 1 of Section 4.2.1). The share of the final rise reached at time $t$ after the start is then
+
+   $$y(t) = 1 - \frac{\tau_{on} - \tau_{aut}}{\tau_{on} - \tau_{CO_2}}\,e^{-t/\tau_{on}} + \frac{\tau_{CO_2} - \tau_{aut}}{\tau_{on} - \tau_{CO_2}}\,e^{-t/\tau_{CO_2}},$$
+
+   and $y(t_{90}) = 0.9\,y(180\ \text{s})$ gives 88.3, 124.3 and 134.2 s, within 3 % of the model (`t90_by_hand()`). The rest is nonlinearity (the logarithm in Eq. 14, the saturation of the arterioles), which the formula leaves out: with a 50 times smaller CO2 rise model and formula agree within 1 s.
+2. **The response becomes larger, because more CO2 arrives.** After 3 min the input is 10.6 mmHg (medians) or 9.2 mmHg (mixed model) above rest instead of 7.5. More blood enters the rigid skull, and the highest ICP is 1.1 or 0.5 mmHg higher.
+3. **The undershoot gets 0.1–0.2 mmHg deeper.** A higher ICP during the inhalations drives out more CSF, and this is missing afterwards (point 5 of Section 4.2.1). The longer schedule alone adds only 0.03 mmHg.
+4. **3 min of air are nearly enough:** 3.0 % (medians) or 5.5 % (mixed model) of the CBF rise is left at the next inhalation, against 11.6 % with the placeholder and 90 s of air.
+
+**How certain are the measured values?** The medians lie inside the 95 % confidence intervals of the mixed model ($\tau_{on}$ 45.5–75.7 s, plateau 49.48–52.09 mmHg), so the difference between the two sets is no larger than the
+uncertainty of the values. With the two limits of $\tau_{on}$ alone, everything else as in `smid_lmem`, $t_{90}$ of CBF is 120 and 139 s. Any other values can be tried in the same way (from the main folder):
+
+```python
+from dataclasses import replace
+from cbfcsf.checks.new import etco2_metrics, run_etco2
+from cbfcsf.common.signals import ETCO2_PRESETS, etco2_curve
+from cbfcsf.models.new_model import NewModel
+
+for tau in (45.518, 75.714):                                             # the two limits of tau_on [s]
+    p = replace(ETCO2_PRESETS["smid_lmem"], tau_on=tau)
+    r = run_etco2(NewModel(PaCO2_n=p.P0), etco2_curve(p), p.t_end)
+    print(tau, etco2_metrics(r["t"], r["CBF"], p.onsets, p.t_inhale)[0]["rest"]["t90"])
+```
+
+Not included: the slow drift of the resting value during the measurement, the delay after each switch of the gas, and the spread between people. The run has 45 pass/fail checks (PR0–PR7), all pass. The bounds for $t_{90}$,
+the CBF rise, the highest ICP and the undershoot were predicted with a small, separately written model and written down before the code.
+
+#### 4.2.3 A recording as the input (opt-in: `python run.py new --etco2-capno PATH`)
+
+The model can also be driven by the recording of one person. The reader takes three things from the files: the CO2 curve, the times at which the gas was switched, and the resting value of that person.
+**No recording is part of this repository**, and the figures of such runs go to `outputs/new/measured/`, which git ignores.
+
+| Form | Files | Function (`cbfcsf/common/signals.py`) |
+| ------ | ------ | ------ |
+| raw export | `.xlsx` with the columns `Time`, `EtCO2(mmHg)`, `Pulse(bmp)`, and a list of events `capno-events.csv` (`Event,Time`; events `start`, `CO2`, `air`) in the same folder or given with `--etco2-events` | `read_capno_xlsx()` |
+| one file per phase | `NAME_baseline.csv`, `NAME_co2-0.csv`, `NAME_air-0.csv`, `NAME_co2-1.csv`, … with the header `time,etco2_mmhg,respiration_rate`; PATH is the common beginning `…/NAME` | `read_capno_phases()` |
+
+Rules:
+- **Unit:** mmHg only. An export in % is refused, because the factor between the two differs from day to day and is not in the file.
+- **Missing samples:** 0 (a dropout), an empty cell, or a value outside 15–65 mmHg. They are left out; the curve between the valid samples is a monotone cubic interpolation (PCHIP).
+- **Gaps** between valid samples: up to 30 s bridged; longer ones bridged too, but the inhalation is marked and its $t_{50}$, $t_{90}$ must not be used; more than 120 s ends the recording.
+- **Switches of the gas:** from the list of events. Each must fall on the start of a short loss of the pulse signal (the pulse oximeter is taken off the finger at the switch), within one sampling period; otherwise the program stops, because
+  the list belongs to another recording.
+- **Rest:** $P_{et,0} = \frac{1}{N}\sum_{i=1}^{N} P_{et,i}$ over the $N$ valid samples of the baseline (at most the first 120 s of a raw export); the model is built with $P_{aCO_2,n} = P_{et,0}$. All rises are counted from this resting state.
+- **Not done:** smoothing, removal of outliers inside 15–65 mmHg, use of the respiratory rate.
+
+`--etco2-capno synthetic` checks the reader on made-up files with planted faults: 53 pass/fail checks (RD1–RD10), all pass, and 1 informational row, which lies outside its bound (CBF 2.2 %, bound 2 %). The reason shows that **the resting value is the sensitive number:** if a person's CO2 at rest
+were perfectly constant, every sample would be rounded the same way by the display (steps of 0.73 mmHg). In the made-up recording $P_{et,0}$ is therefore 0.23 mmHg too low and CBF up to 2.2 % of its resting value off; with the true resting value it is 1.2 %. A resting value
+that varies averages the steps out.
 
 ### 4.3 Lumbar infusion test
 
@@ -850,7 +947,8 @@ How to install and use it, what each control means and eight experiments with th
 6. **The CO2 response is switch-like and saturates.** It has a fast onset (78 % of the response to 60 mmHg after 10 s) and saturation above
    about 55 mmHg, both inherited from Ursino's steep sigmoid. $s_C$ trades the onset against autoregulation (Section 4.9).
    An end-tidal-shaped input removes the jump but makes the response slower: 90 % of the CBF rise takes at least about 64 s for any
-   input, set by $\tau_{CO_2}$ (Section 4.2.1). Whether that is too slow needs measured response times.
+   input, set by $\tau_{CO_2}$ (Section 4.2.1); with measured end-tidal values it is 121–132 s (Section 4.2.2). Whether that is too slow needs
+   measured response times of the blood flow.
 7. **The storage equals Ursino's only at rest.** Vaněk's wall law falls faster with pressure: at 22 mmHg (end of the LIT) the
    model has 0.27 mL/mmHg against Ursino's 0.58.
 8. **Brain volume is constant:** no edema and no tissue damage, so the stroke is fully reversible.
@@ -885,6 +983,9 @@ from `mat_models/` takes the same flags).
 | `python run.py ui --selftest` | 43 checks of the window without a display (U0–U6); 8 processes | 20 s |
 | `python run.py ui --screenshot` | the figure `docs/ui_screenshot.png` (Fig. 14) | 9 s |
 | `python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180` | only: the model driven by a measured end-tidal curve (CSV with the header `time_s, etco2`; unit `mmHg`, `kPa` or `percent`, never guessed; onsets in the file's own time); figure `new_model_etco2_csv.png` | |
+| `python run.py new --etco2-preset all` | only: repeated 5 % CO2 with measured population values against the placeholder; 45 checks; figures `new_model_etco2_presets.png` and `new_model_etco2_presets_cycle1.png` (Section 4.2.2). `placeholder`, `smid_median` or `smid_lmem` instead of `all`: one set, with the table of every inhalation, the volume balance and the figure `new_model_etco2_NAME.png` | 25 s |
+| `python run.py new --etco2-capno PATH` | only: the model driven by one recording of the capnometer (raw `.xlsx` or phase files, Section 4.2.3); figure in `outputs/new/measured/` (not in the repository) | 30 s |
+| `python run.py new --etco2-capno synthetic` | only: the checks of the reader on made-up files, no data needed | 40 s |
 | `python tools/explain_numbers.py` | prints the numbers needed to follow the model by hand: every symbol at rest, the walls, the algebraic system, the resting state step by step, one evaluation of `rhs()` with all intermediate values, the scenarios over time; 5 checks; writes no file. `--section 5` prints one part, `--all` adds the long studies (sweeps, limits, sensitivity, fit) | 20 s; `--all` 12 min |
 | `python tests/test_regression.py` | re-runs every command and compares with the golden outputs exactly | 25–40 min |
 
@@ -903,7 +1004,8 @@ Where to find each part in the code:
 | `NewModel.rhs()` | the differential equations, Eq. 10–14 |
 | `NewModel.simulate()`, `observe()` | integration; outputs (ICP, CBF, CBV, `CBV_pct`, `v_MCA`, CSF volumes) |
 | `cbfcsf/checks/new.py` | the scenarios, the checks and their bounds, `main()` |
-| `cbfcsf/common/signals.py` | input signals; `EtCO2Protocol`, `etco2_curve()`, `read_etco2_csv()` (Section 4.2.1) |
+| `cbfcsf/common/signals.py` | input signals; `EtCO2Protocol`, `etco2_curve()`, `read_etco2_csv()` (Section 4.2.1); `ETCO2_PRESETS` (Section 4.2.2); `CapnoRecording`, `read_capno_xlsx()`, `read_capno_phases()` (Section 4.2.3) |
+| `cbfcsf/checks/etco2_data.py` | the runs and checks with measured CO2 (Sections 4.2.2, 4.2.3) |
 | `cbfcsf/common/physics.py` | wall law of the spinal canal (Eq. 5), its volume in closed form (Section 4.11), Hagen–Poiseuille resistance |
 | `cbfcsf/crosscheck.py` | the runs of Ursino's and Vaněk's code used in Section 4.6 |
 | `cbfcsf/fit_lit.py` | LIT fitting tool |
@@ -935,7 +1037,9 @@ References:
 The bounds and the expected behaviour were written down before each scenario was coded (X3, X4 and X2c: after exploratory
 runs, as regression bounds). Further stages add their own checks: calibration (K1, K2), the $\varphi_v$ test, options
 (S0–S2) and fit (F1–F4). The opt-in end-tidal run has E0–E6 (input function, CSV reader, conservation
-in every run, graded and repeatable response, recovery) and E7–E8 (informational: response times). The opt-in production
+in every run, graded and repeatable response, recovery) and E7–E8 (informational: response times). The runs with measured CO2 have PR0–PR7 (the
+placeholder unchanged, the input against its formula, conservation, predictions for $t_{90}$, CBF and ICP, recovery) and RD1–RD10 (the reader on made-up files with
+planted faults, and their effect on the result). The opt-in production
 comparison has Q0–Q8 (resting state, sustained CO2, LIT plateau and 3 cycles against formulas and predictions, conservation in every
 run, naming the default explicitly changes nothing). The limits study (`--limits`) has L0–L5 (every run classified, the resting points clean, the
 autoregulation point at 80 mmHg, the infusion plateaus against their formula). The production sweeps (`--production-sweeps`) have W1–W7
