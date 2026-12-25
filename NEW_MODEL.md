@@ -1,6 +1,6 @@
 # A new 0D model of cerebral blood volume and CSF dynamics
 
-*Model description and README · Bachelor's thesis: 0D model of cerebral blood flow and CSF dynamics · state of 23 December 2026 (branch `new-model`)*
+*Model description and README · Bachelor's thesis: 0D model of cerebral blood flow and CSF dynamics · state of 25 December 2026 (branch `new-model`)*
 
 All numbers below come from the current code: `python run.py new` and its stages (Section 6). The regression test
 `tests/test_regression.py` checks that they do not change. *(inference)* marks an interpretation, not a code result.
@@ -778,6 +778,33 @@ equation itself, not a finding; the other values depend on the chosen grid.
 The steady states are computed twice, by simulation and by solving the steady-state equations directly; the two agree within 0.1 % of
 the resting production. The result describes the model, not physiology: whether CSF production behaves like this needs measured data.
 
+### 4.13 Interactive exploration (`python run.py ui`)
+
+A window for trying the model without writing code: set the conditions with sliders, press Run, keep the result as a grey reference, change one
+thing, run again and compare. It is meant for the question "what does this parameter do?", where a table of results is hard to read.
+
+![Interactive window](docs/ui_screenshot.png)
+
+**Fig. 14.** The window with three inhalations of CO2 (shaded): filtration-driven CSF production (coloured) against constant production (grey,
+dashed). Blood flow and volume are almost the same, but ICP falls less below its resting value afterwards (lowest 8.80 instead of 8.45 mmHg).
+
+**What can be changed:** the scenario (rest, CO2 step, 3 × CO2 with the end-tidal shape, lumbar infusion test, left MCA occlusion), arterial pressure, $P_{aCO_2}$,
+infusion rate, sinus pressure, duration, the gains of autoregulation and of the CO2 reaction (× 0 to × 2), and the kind of CSF production.
+
+**Every run starts from the same calibrated resting state** (Section 3.6). A slider is a disturbance that starts at 2 min, or a changed strength of the reaction; it never creates a
+person with another resting state. The gains can be changed freely for this reason: in Eq. (13) and (14) they multiply terms that are zero at rest, so the resting state does not depend on them. The two kinds of CSF production share the resting
+state because $R_f$ is calibrated to it (Section 4.10). A steady point set in the window (arterial pressure, or ICP raised by an infusion) is therefore the same as in the production
+sweeps (Section 4.12), where autoregulation "blocked" is the gain × 0. The four resistances of the sweeps are not in the window.
+
+**Is it the same model?** The window calls `NewModel` unchanged. `python run.py ui --selftest` runs 43 checks without a display, all pass: the integration against `simulate()` in all
+five scenarios (largest difference 5e-6 mmHg, mL/s or mL), the resting state, and the recorded results of the CO2, infusion and occlusion scenarios, of both kinds of production, and of three
+points of the production sweeps. Every run is also tested with the criteria of Section 4.11, and the window says so in red when an assumption is violated or the model breaks.
+
+**A limit found with it:** a raised autoregulation gain makes the model break at high arterial pressure. In steps of 20 mmHg (20-min runs), × 1.5 worked up to 200 mmHg, × 1.75 broke at 200 and × 2 from 180 mmHg on.
+The literature value (× 1) is not affected.
+
+How to install and use it, what each control means and eight experiments with their results: **[docs/ui_guide.md](docs/ui_guide.md)**.
+
 ## 5. Limitations and open questions
 
 1. **CSF production is an assumption.** Whether it follows filtration, stays constant or does something else in humans is not settled by
@@ -825,6 +852,9 @@ from `mat_models/` takes the same flags).
 | `python run.py new --limits` | only (not in `--all`): limits of validity, one input swept at a time, every run classified, thresholds by bisection; 9 checks; figure `new_model_limits.png` (Section 4.11); 8 processes | 2 min |
 | `python run.py new --limits-extra` | only (not in `--all`): second part of the limits (epidural pressure, respiration, MCA occlusion with arterial pressure or CO2, arterial pressure × CO2); 7 checks (Section 4.11); figure `new_model_limits_extra.png`; 8 processes | 4 min |
 | `python run.py new --production-sweeps` | only (not in `--all`): what CSF production depends on, one quantity at a time, autoregulation working and blocked; 11 checks (W1–W7); figures `new_model_production_{sweeps,sweeps_time,correlation}.png` (Section 4.12); 8 processes | 20 s |
+| `python run.py ui` | interactive window (Section 4.13, guide `docs/ui_guide.md`); saves to `outputs/ui/` (not in the repository) | 1–6 s per run |
+| `python run.py ui --selftest` | 43 checks of the window without a display (U0–U6); 8 processes | 20 s |
+| `python run.py ui --screenshot` | the figure `docs/ui_screenshot.png` (Fig. 14) | 9 s |
 | `python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180` | only: the model driven by a measured end-tidal curve (CSV with the header `time_s, etco2`; unit `mmHg`, `kPa` or `percent`, never guessed; onsets in the file's own time); figure `new_model_etco2_csv.png` | |
 | `python tests/test_regression.py` | re-runs every command and compares with the golden outputs exactly | 25–40 min |
 
@@ -844,6 +874,7 @@ Where to find each part in the code:
 | `cbfcsf/common/signals.py` | input signals; `EtCO2Protocol`, `etco2_curve()`, `read_etco2_csv()` (Section 4.2.1) |
 | `cbfcsf/crosscheck.py` | the runs of Ursino's and Vaněk's code used in Section 4.6 |
 | `cbfcsf/fit_lit.py` | LIT fitting tool |
+| `cbfcsf/ui.py` | interactive window: `run_case()` computes one run, `Window` draws the controls and panels (Section 4.13); checks in `cbfcsf/checks/ui.py` |
 | `cbfcsf/plots.py` | figures |
 
 References:
@@ -875,4 +906,5 @@ in every run, graded and repeatable response, recovery) and E7–E8 (information
 comparison has Q0–Q8 (resting state, sustained CO2, LIT plateau and 3 cycles against formulas and predictions, conservation in every
 run, naming the default explicitly changes nothing). The limits study (`--limits`) has L0–L5 (every run classified, the resting points clean, the
 autoregulation point at 80 mmHg, the infusion plateaus against their formula). The production sweeps (`--production-sweeps`) have W1–W7
-(simulated against directly solved steady states, predictions, the general formula, resting points, no broken assumption).
+(simulated against directly solved steady states, predictions, the general formula, resting points, no broken assumption). The interactive
+window (`python run.py ui --selftest`) has U0–U6 (Section 4.13).

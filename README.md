@@ -25,6 +25,7 @@ python run.py new --csf-production      only: constant vs filtration-driven CSF 
 python run.py new --limits              only: limits of validity, one input swept at a time (not in --all; ~2 min, 8 processes)
 python run.py new --limits-extra        only: second part (epidural, respiration, occlusion + MAP/CO2, MAP x CO2; ~4 min)
 python run.py new --production-sweeps   only: what CSF production depends on, one quantity at a time (~20 s, 8 processes)
+python run.py ui                        interactive window for the new model: sliders, Run, compare (guide: docs/ui_guide.md)
 python run.py ursino --all              Ursino 2010: baseline, steal figure, node-pressure check
 python run.py vanek --all               Vanek 2015: baseline, lumbar infusion test
 python run.py stepanik --all            Stepanik: baseline, lumbar infusion test
@@ -32,13 +33,13 @@ python run.py exp <name> [args]         analyses in experiments/
 python run.py <model> --help            every flag explained
 ```
 
-Figures and tables go to `outputs/<model>/` (new, ursino, vanek, stepanik, compare, coupling).
+Figures and tables go to `outputs/<model>/` (new, ursino, vanek, stepanik, compare, coupling); the interactive window saves to `outputs/ui/` (not in the repository).
 
 | Folder | Content |
 | ------ | ------ |
 | `cbfcsf/models/` | `ursino_2010.py`, `vanek_2015.py`, `stepanik_2009.py`, `new_model.py` (`Inputs`, `NewModel`) |
 | `cbfcsf/checks/` | the checks of each model (`new.py`: tests of the new model and its main run) |
-| `cbfcsf/` | `crosscheck.py` (new model vs the source codes), `fit_lit.py` (LIT fitting tool), `plots.py`, `common/` (shared helpers), `cli.py` (behind `run.py`) |
+| `cbfcsf/` | `crosscheck.py` (new model vs the source codes), `fit_lit.py` (LIT fitting tool), `plots.py`, `ui.py` (interactive window), `common/` (shared helpers), `cli.py` (behind `run.py`) |
 | `experiments/` | analyses (not checks) |
 | `mat_models/` | thin wrappers: every old command still works |
 | `tests/` | `test_regression.py`: re-runs every command and compares with `tests/golden/` exactly |
