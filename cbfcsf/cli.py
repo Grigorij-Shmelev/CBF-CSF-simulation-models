@@ -84,6 +84,16 @@ def parser():
     g.add_argument("--cycle-length", metavar="S", help="inhalation length of --etco2-csv [s] (default 180)")
     g.add_argument("--barometric", metavar="MMHG", help="barometric pressure P_B for --etco2-unit percent [mmHg] "
                    "(default 760)")
+    g = p.add_argument_group("opt-in, end-tidal CO2 from measurements (spec 7.36, 7.37): each runs on its own, not with other "
+                             "flags; not part of the default run or of --all")
+    g.add_argument("--etco2-preset", choices=("placeholder", "smid_median", "smid_lmem", "all"), help="PR0-PR7: repeated 5 %% CO2 "
+                   "with a named set of input values. placeholder = the default of every scenario; smid_median, smid_lmem = population "
+                   "values measured by J. Smid, CVUT, unpublished (medians; linear mixed-effects model); all = side by side, about 25 s")
+    g.add_argument("--etco2-capno", metavar="PATH", help="the model driven by one recording of the capnometer: a raw export in mmHg "
+                   "(.xlsx) or the common beginning of the phase files (.../sub-XXX). 'synthetic' = checks RD1-RD10 of the reader, no "
+                   "data needed. Figure: outputs/new/measured/ (not tracked by git)")
+    g.add_argument("--etco2-events", metavar="FILE", help="list of events of a raw export (CSV: Event,Time); default: "
+                   "capno-events.csv in the folder of the export")
     g = p.add_argument_group("opt-in comparison (spec 7.19): runs on its own, not with other flags; not part of the "
                              "default run or of --all")
     g.add_argument("--csf-production", action="store_true", help="Q0-Q8: constant CSF production (option "
@@ -127,6 +137,9 @@ def show_list():
     print(f"    --{'etco2':<14}only: end-tidal-shaped 5 % CO2 input, PLACEHOLDER shape (spec 7.17; not in --all), about 30 s")
     print(f"    --{'etco2-csv FILE':<14} only: a measured end-tidal curve (--etco2-unit, --cycles, --cycle-length, "
           f"--barometric)")
+    print(f"    --{'etco2-preset P':<14} only: measured population values against the placeholder; P = all, smid_median, smid_lmem, "
+          f"placeholder (spec 7.37), about 25 s")
+    print(f"    --{'etco2-capno F':<14}only: a recording of the capnometer (raw .xlsx or phase files; 'synthetic' = checks; spec 7.36)")
     print(f"    --{'csf-production':<14} only: constant vs filtration-driven CSF production (spec 7.19; not in --all), about 1 min")
     print(f"    --{'limits':<14}only: limits of validity, one input swept at a time (spec 7.23; not in --all), 8 processes")
     print(f"    --{'limits-extra':<14}only: second part: epidural, respiration, occlusion + MAP/CO2, MAP x CO2 (spec 7.25)")
@@ -161,7 +174,7 @@ def run_new(a):
         argv.append("--limits-extra")
     if a.production_sweeps:
         argv.append("--production-sweeps")
-    for opt in ("etco2_csv", "etco2_unit", "cycles", "cycle_length", "barometric"):
+    for opt in ("etco2_csv", "etco2_unit", "cycles", "cycle_length", "barometric", "etco2_preset", "etco2_capno", "etco2_events"):
         if getattr(a, opt) is not None:
             argv += [f"--{opt.replace('_', '-')}", getattr(a, opt)]
     parts = [flag.replace("-", "_") for flag, _ in NEW_PARTS if getattr(a, flag.replace("-", "_"))]

@@ -1,6 +1,10 @@
 """Input signals: functions of time t [s] that drive the models (ramps, pulses, end-tidal CO2 curves, measured data)."""
 import csv
+import os
+import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass
+from datetime import datetime
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -60,6 +64,20 @@ class EtCO2Protocol:
     def t_end(self):
         """End of the run [s]: last offset + t_after."""
         return self.offsets[-1] + self.t_after
+
+
+# Named sets of values (spec 7.37). "placeholder" is the default of every scenario; the other two are an option.
+# Measured by J. Smid (CVUT, unpublished): 12 volunteers, 45 inhalations of 5 % CO2, exponential fits of the end-tidal curve.
+#   smid_median: rest 41.11 mmHg (mean of the volunteers); medians of the rise 10.79 mmHg, time constant 47.2 s (rise), 33.3 s (fall)
+#   smid_lmem:   the same rest; linear mixed-effects model: ceiling 50.787 mmHg, time constant 60.616 s (rise), 16.344 s less (fall)
+# Schedule: his protocol A, 2 min of air, then 5 x (3 min CO2 + 3 min air). t_after stays 1200 s (the measurement stops after 180 s).
+# Not included: the slow drift of the resting level, the spread between people, the delay after each switch of the gas.
+PROTOCOL_A = dict(t_rest=120.0, n_cycles=5, t_inhale=180.0, t_air=180.0)
+ETCO2_PRESETS = {
+    "placeholder": EtCO2Protocol(),
+    "smid_median": EtCO2Protocol(P0=41.11, dP=10.79, tau_on=47.2, tau_off=33.3, **PROTOCOL_A),
+    "smid_lmem": EtCO2Protocol(P0=41.11, dP=50.787 - 41.11, tau_on=60.616, tau_off=60.616 - 16.344, **PROTOCOL_A),
+}
 
 
 def _scalar_or_array(out):
@@ -201,3 +219,165 @@ def write_etco2_csv(path, t, p):
         fh.write("time_s,etco2\n")
         for ti, pi in zip(t, p):
             fh.write(f"{ti:.3f},{pi:.12f}\n")
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Recordings of the capnometer (spec 7.36): raw export (.xlsx) with its list of events, or one CSV file per phase
+# ----------------------------------------------------------------------------------------------------------------------
+CAPNO_RANGE = (15.0, 65.0)     # valid end-tidal CO2 [mmHg]; anything else, also the 0 of a dropout, is a missing sample
+CAPNO_MAX_GAP = 30.0           # longest gap that is bridged without marking the cycle [s]
+CAPNO_END_GAP = 120.0          # a longer gap ends the recording [s]
+CAPNO_BASELINE = 120.0         # longest baseline of a raw export [s]
+CAPNO_TIME = "%m/%d/%Y %H:%M:%S"                # time format of the list of events
+_DAY0 = datetime(1899, 12, 30)                  # day 0 of the date numbers in a spreadsheet
+_XLSX = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+@dataclass
+class CapnoRecording(EtCO2Data):
+    """A recording read by read_capno_xlsx() or read_capno_phases(). t = 0 [s] is the start of the baseline; `baseline` is the mean
+    of its valid samples [mmHg]; `dropped` counts the missing samples."""
+    onsets: tuple        # start of every inhalation of CO2 [s]
+    offsets: tuple       # end of every inhalation [s]
+    gaps: tuple          # (last valid time before the gap, length) [s] of every gap longer than CAPNO_MAX_GAP
+    dt: float            # sampling period [s]
+    baseline_sd: float = 0.0                     # standard deviation of the valid samples of the baseline [mmHg]
+
+    def function(self, pad=120.0, gap=0.0):
+        """PaCO2(t) in model time [mmHg], as in EtCO2Data, but the pad before the first sample holds the baseline: a single first
+        sample can lie a few mmHg off, and the model would not start at rest."""
+        held = EtCO2Data(np.r_[self.t[0] - self.dt, self.t], np.r_[self.baseline, self.p], self.baseline, 0)
+        return held.function(pad - self.dt, gap)
+
+    def marked_cycles(self):
+        """Numbers (1, 2, ...) of the inhalations touched by a long gap: their t50 and t90 must not be used."""
+        return [k + 1 for k, (on, off) in enumerate(zip(self.onsets, self.offsets))
+                if any(t < off and t + length > on for t, length in self.gaps)]
+
+
+def _capno_recording(path, t, p, onsets, offsets, t_baseline, dt):
+    """Rules 3, 4, 8 of spec 7.36, common to both forms: drop missing samples, find the gaps, cut at a gap that ends the recording."""
+    ok = (p >= CAPNO_RANGE[0]) & (p <= CAPNO_RANGE[1])              # False for nan
+    tv, pv = t[ok], p[ok]
+    if len(tv) < 2:
+        raise ValueError(f"{path}: fewer than 2 valid samples")
+    step = np.diff(tv)
+    if (step <= 0).any():
+        raise ValueError(f"{path}: the times are not increasing")
+    if (step > CAPNO_END_GAP).any():
+        n = int(np.argmax(step > CAPNO_END_GAP)) + 1
+        tv, pv, step = tv[:n], pv[:n], step[:n - 1]
+    if not onsets:
+        raise ValueError(f"{path}: no inhalation of CO2 found")
+    if offsets[-1] > tv[-1] + dt + 1e-6:
+        raise ValueError(f"{path}: the last inhalation ends at {offsets[-1]:g} s, but the valid samples end at {tv[-1]:g} s")
+    base = tv < t_baseline
+    if not base.any():
+        raise ValueError(f"{path}: no valid sample in the baseline")
+    gaps = tuple((float(a), float(b)) for a, b in zip(tv[:-1], step) if b > CAPNO_MAX_GAP)
+    dropped = int((~ok & (t <= tv[-1])).sum())
+    return CapnoRecording(tv, pv, float(pv[base].mean()), dropped, tuple(onsets), tuple(offsets), gaps, dt, float(pv[base].std()))
+
+
+def _xlsx_rows(path):
+    """Rows of the first sheet of an .xlsx file as {column letter: text}. Such a file is a zip archive of XML files, so the standard
+    library is enough. A cell of type "s" holds the number of a text in the list of shared strings."""
+    with zipfile.ZipFile(path) as z:
+        strings = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            strings = ["".join(x.text or "" for x in si.iter(_XLSX + "t"))
+                       for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(_XLSX + "si")]
+        rows = []
+        for row in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter(_XLSX + "row"):
+            cells = {}
+            for c in row.iter(_XLSX + "c"):
+                v = c.find(_XLSX + "v")
+                if v is not None and v.text:
+                    cells[c.get("r").rstrip("0123456789")] = strings[int(v.text)] if c.get("t") == "s" else v.text
+            if cells:
+                rows.append(cells)
+    return rows
+
+
+def read_capno_xlsx(path, events=None):
+    """Raw export of the capnometer (spec 7.36): first sheet with the columns Time (date number), EtCO2(mmHg), Pulse(bmp).
+    events: CSV with the columns Event, Time (start, CO2, air, ...); None = capno-events.csv in the same folder. Every switch of the
+    gas (CO2, air) must fall on the start of a run of zero pulse, within one sampling period: the oximeter was taken off the finger
+    for a moment at the switch. Otherwise the list belongs to another recording, and a ValueError is raised."""
+    rows = _xlsx_rows(path)
+    col = {text.strip(): letter for letter, text in rows[0].items()} if rows else {}
+    if "EtCO2(mmHg)" not in col:
+        hint = (" This is the export in %: use the export in mmHg of the same recording (the factor between them changes from day to "
+                "day)." if "EtCO2(%)" in col else "")
+        raise ValueError(f"{path}: no column 'EtCO2(mmHg)'; found {', '.join(col) or 'nothing'}.{hint}")
+    for name in ("Time", "Pulse(bmp)"):
+        if name not in col:
+            raise ValueError(f"{path}: no column {name!r}; found {', '.join(col)}")
+
+    def column(name):
+        return np.array([float(r.get(col[name], "nan")) for r in rows[1:]])
+    t, p, pulse = column("Time") * 86400.0, column("EtCO2(mmHg)"), column("Pulse(bmp)")
+
+    events = events or os.path.join(os.path.dirname(path), "capno-events.csv")
+    with open(events, newline="") as fh:
+        marks = sorted(((datetime.strptime(r["Time"].strip(), CAPNO_TIME) - _DAY0).total_seconds(), r["Event"].strip())
+                       for r in csv.DictReader(fh))
+    t0 = next((x for x, name in marks if name == "start"), t[0])     # the clock starts with the baseline
+    t = np.round(t - t0, 3)
+    if np.isnan(t).any():
+        raise ValueError(f"{path}: a row without a time")
+    dt = float(np.median(np.diff(t)))
+    marks = [(round(x - t0, 3), name) for x, name in marks]
+
+    zero = pulse == 0
+    off_finger = t[zero & ~np.r_[False, zero[:-1]]]                  # starts of the runs of zero pulse
+    onsets, offsets = [], []
+    for x, name in marks:
+        if name not in ("CO2", "air"):
+            continue
+        if not (np.abs(off_finger - x) <= dt + 1e-6).any():
+            raise ValueError(f"{events}: event {name!r} at {x:g} s has no zero pulse within {dt:g} s in {path}; the list does not "
+                             f"belong to this recording")
+        if name == "CO2" and len(onsets) == len(offsets):
+            onsets.append(x)
+        elif name == "air" and len(offsets) < len(onsets):
+            offsets.append(x)
+        else:
+            raise ValueError(f"{events}: CO2 and air do not alternate at {x:g} s")
+    if len(offsets) < len(onsets):
+        raise ValueError(f"{events}: no 'air' after the last 'CO2'")
+    later = [x for x, _ in marks if x > 0]
+    used = t >= 0
+    return _capno_recording(path, t[used], p[used], onsets, offsets, min(later + [CAPNO_BASELINE]), dt)
+
+
+def read_capno_phases(prefix):
+    """Phase files of one volunteer (spec 7.36): <prefix>_baseline.csv, <prefix>_co2-0.csv, <prefix>_air-0.csv, <prefix>_co2-1.csv,
+    ... with the header time,etco2_mmhg,respiration_rate; the time starts at 0 in every file. The files are joined end to end: the
+    next phase starts one sampling period after the last sample."""
+    def phase(name):
+        path = f"{prefix}_{name}.csv"
+        with open(path, newline="") as fh:
+            rows = [r for r in csv.reader(fh) if any(c.strip() for c in r)]
+        if not rows or [c.strip() for c in rows[0]] != ["time", "etco2_mmhg", "respiration_rate"]:
+            raise ValueError(f"{path}: the header must be 'time,etco2_mmhg,respiration_rate'")
+        a = np.array([[float(c) if c.strip() else np.nan for c in r[:2]] for r in rows[1:]])
+        return a[:, 0] - a[0, 0], a[:, 1]
+
+    tb, pb = phase("baseline")
+    dt = float(np.median(np.diff(tb)))
+    t, p, end = [tb], [pb], tb[-1] + dt
+    t_baseline, onsets, offsets, k = end, [], [], 0
+    while os.path.exists(f"{prefix}_co2-{k}.csv"):
+        for name, starts in (("co2", onsets), ("air", offsets)):
+            if name == "air" and not os.path.exists(f"{prefix}_air-{k}.csv"):
+                starts.append(end)
+                continue
+            tk, pk = phase(f"{name}-{k}")
+            starts.append(end)
+            t.append(end + tk)
+            p.append(pk)
+            end = end + tk[-1] + dt
+        k += 1
+    return _capno_recording(prefix, np.round(np.concatenate(t), 3), np.concatenate(p), np.round(onsets, 3).tolist(),
+                            np.round(offsets, 3).tolist(), t_baseline, dt)

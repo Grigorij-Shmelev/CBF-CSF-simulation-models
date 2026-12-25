@@ -215,12 +215,13 @@ def plot_etco2(series, spans, marks, path, title, xlabel="time [s]", volumes=Non
     fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
 
 
-def plot_etco2_onset(series, t_on, t_off, t_next, path, title, volumes=None):
+def plot_etco2_onset(series, t_on, t_off, t_next, path, title, volumes=None, legend=None):
     """Spec 7.17: close-up of cycle 1 on a time axis that starts at its onset (a new function).
     series: list of (label, x, panels, style, t90) with x, panels and style as in plot_etco2() and t90 = {panel index:
     t90 in s after the onset}, drawn as a dot on the curve. Shown: 20 s before the onset to the next onset (t_next);
     the inhalation is shaded and a dotted line marks 60 s after the onset.
-    volumes (spec 7.22): a 6th panel of volume changes, as in plot_etco2(); None = five panels."""
+    volumes (spec 7.22): a 6th panel of volume changes, as in plot_etco2(); None = five panels.
+    legend: place of the legend, keywords of Axes.legend(); None = bottom centre of the first panel."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -244,7 +245,7 @@ def plot_etco2_onset(series, t_on, t_off, t_next, path, title, volumes=None):
         a.set_ylabel(yl); a.grid(alpha=0.3)
     ax[1].annotate("60 s", (60.0, 0.04), xycoords=("data", "axes fraction"), fontsize=8, color="0.3", ha="left",
                    va="bottom", xytext=(3, 0), textcoords="offset points")
-    ax[0].legend(fontsize=8, loc="lower center", bbox_to_anchor=(0.45, 0.02))
+    ax[0].legend(fontsize=8, **(legend or dict(loc="lower center", bbox_to_anchor=(0.45, 0.02))))
     ax[-1].set_xlabel("time after the onset of inhalation 1 [s]")
     ax[-1].set_xlim(lo, hi)
     fig.suptitle(title, fontsize=10)

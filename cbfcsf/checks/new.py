@@ -14,6 +14,8 @@ Usage (from the repository root; the old form `python new_model.py [flags]` from
     python run.py new --etco2           # only: end-tidal-shaped CO2 input, PLACEHOLDER shape, spec 7.17 (not in --all)
     python run.py new --etco2-csv FILE --etco2-unit mmHg --cycles 120,390,660 --cycle-length 180
                                         # only: a measured end-tidal curve (CSV header, columns: time_s, etco2)
+    python run.py new --etco2-preset all  # only: measured population values against the placeholder, spec 7.37 (not in --all)
+    python run.py new --etco2-capno PATH  # only: the model driven by a recording of the capnometer, spec 7.36 (not in --all)
     python run.py new --csf-production  # only: constant vs filtration-driven CSF production, spec 7.19 (not in --all)
     python run.py new --limits          # only: limits of validity, one input swept at a time, spec 7.23 (not in --all)
     python run.py new --limits-extra    # only: second part (epidural, respiration, occlusion + MAP/CO2, MAP x CO2), 7.25
@@ -382,6 +384,9 @@ def main(argv=(), parts=None):
         return main_limits(argv, parts)
     if CSF_FLAG in argv:                      # opt-in comparison of spec 7.19: runs on its own, not with other flags
         return main_csf_production(argv, parts)
+    if any(a in ("--etco2-preset", "--etco2-capno", "--etco2-events") for a in argv):     # opt-in, spec 7.36, 7.37: on its own
+        from cbfcsf.checks.etco2_data import main_etco2_data
+        return main_etco2_data(argv, parts)
     if any(a in ETCO2_FLAGS for a in argv):   # opt-in scenario of spec 7.17: runs on its own, not with other flags
         return main_etco2(argv, parts)
     do_cal = "--calibrate" in argv or "--all" in argv
@@ -663,14 +668,15 @@ def _first_crossing(t, z, thr):
     return float(t[i - 1] + (thr - z[i - 1]) / (z[i] - z[i - 1]) * (t[i] - t[i - 1]))
 
 
-def etco2_metrics(t, y, onsets, length):
+def etco2_metrics(t, y, onsets, length, y_rest=None):
     """Metric of spec 7.17 for one signal, per cycle k (window [t_k, t_k + length]). Two references: 'rest' = the value
     1 s before the FIRST onset (primary, all cycles), 'own' = the value 1 s before this onset. peak = maximum in the
     window; t50, t90 = first time after t_k at which y - ref reaches 50 / 90 % of peak - ref (s after t_k); flag = the
     peak is the last sample of the window (still rising). Also the share of the rise reached at t_k + 60 s and the rise
     during the last 30 s of the window (both in % of the cycle's rise). residual = y(t_k - 1 s) - rest, as a fraction
-    of the cycle-1 rise."""
-    y_rest = float(np.interp(onsets[0] - 1.0, t, y))
+    of the cycle-1 rise. y_rest: another value for the reference 'rest' (recordings: the resting state, spec 7.36)."""
+    if y_rest is None:
+        y_rest = float(np.interp(onsets[0] - 1.0, t, y))
     out = []
     for tk in onsets:
         w = (t >= tk - 1e-9) & (t <= tk + length + 1e-9)
